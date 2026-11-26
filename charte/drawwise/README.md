@@ -27,6 +27,8 @@ L'identité reprend les **couleurs des tirages** : le bleu nuit des émissions, 
 | Numéros, alertes | `rouge-boule` | `#DE0214` |
 | Texte clair | `creme` | `#F5EDDD` |
 | Texte secondaire | `gris-ticket` | `#B9BFCC` |
+| Boules de numéros | `blanc-boule` | `#FFFFFF` |
+| Numéros froids, graphiques | `bleu-froid` | `#3B7BD9` |
 
 Contraste : or sur nuit 11,7:1, crème sur nuit 15,4:1. Le rouge sert aux numéros sur boule blanche, pas au texte sur fond sombre.
 

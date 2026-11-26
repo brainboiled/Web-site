@@ -6,8 +6,9 @@
 - Accueil BrainBoiled en 9 langues (/, /fr/, /de/ …)
 - Page d'attente pour chaque appli pas encore publiée (/<appli>/, /<appli>/fr/ …)
 - Migration du site FlowDay (dépôt flowday-legal) vers /flowday/, si son chemin est donné
-- Politiques de confidentialité des applis : tools/legal/<appli>/privacy.<langue>.html
-  -> /<appli>/privacy/ (anglais) et /<appli>/<langue>/privacy/
+- Pages légales des applis : tools/legal/<appli>/<privacy|terms|delete-account>.<langue>.html
+  -> /<appli>/<page>/ (anglais) et /<appli>/<langue>/<page>/
+  (conditions et suppression générées par tools/legal/make_terms.py)
 - sitemap.xml
 
 Tout est statique (GitHub Pages). La mise en forme vient de /assets/css/brainboiled.css.
@@ -163,8 +164,9 @@ def build_home():
 
 # ---------------------------------------------------------------- pages d'attente
 def privacy_link(slug, lang):
-    p = privacy_path(slug, lang)
-    return f'<p style="text-align:center"><a href="{p}">{PRIVACY_LABEL[lang]}</a></p>\n  ' if p else ""
+    links = [(legal_path(slug, lang, k), LABELS[k].get(lang, LABELS[k]["en"])) for k in LEGAL_KINDS]
+    links = [f'<a href="{p}">{t}</a>' for p, t in links if p]
+    return (f'<p style="text-align:center">{" · ".join(links)}</p>\n  ') if links else ""
 
 
 def build_placeholders():
@@ -212,36 +214,48 @@ PRIVACY_LABEL = {
 }
 
 
-def privacy_langs(slug):
-    """langues dans lesquelles la politique de l'appli existe (fichiers tools/legal/<slug>/privacy.<l>.html)"""
+sys.path.insert(0, LEGAL_DIR)
+from terms_common import C as _LEGAL_C  # noqa: E402
+
+LEGAL_KINDS = ["privacy", "terms", "delete-account"]
+LABELS = {"privacy": PRIVACY_LABEL,
+          "terms": {l: v["terms_label"] for l, v in _LEGAL_C.items()},
+          "delete-account": {l: v["delete_label"] for l, v in _LEGAL_C.items()}}
+
+
+def legal_langs(slug, kind="privacy"):
+    """langues dans lesquelles la page existe (fichiers tools/legal/<slug>/<kind>.<l>.html)"""
     d = os.path.join(LEGAL_DIR, slug)
     if not os.path.isdir(d):
         return []
-    return [l for l in ALL_LANGS if os.path.exists(os.path.join(d, f"privacy.{l}.html"))]
+    return [l for l in ALL_LANGS if os.path.exists(os.path.join(d, f"{kind}.{l}.html"))]
 
 
-def privacy_path(slug, lang):
-    """chemin de la politique dans la langue demandée, sinon en anglais"""
-    langs = privacy_langs(slug)
+def legal_path(slug, lang, kind="privacy"):
+    """chemin de la page dans la langue demandée, sinon en anglais"""
+    langs = legal_langs(slug, kind)
     if not langs:
         return None
     l = lang if lang in langs else ("en" if "en" in langs else langs[0])
-    return f"/{slug}/{lp(l)}privacy/"
+    return f"/{slug}/{lp(l)}{kind}/"
 
 
-def build_privacy():
+def privacy_path(slug, lang):
+    return legal_path(slug, lang, "privacy")
+
+
+def build_legal():
     for a in APPS:
         s = a["slug"]
-        # Une appli à pages propres (FlowDay) garde ses pages, sauf la politique si elle est
-        # tenue dans tools/legal/<appli>/.
-        if s in OWN_PAGES and not os.path.isdir(os.path.join(LEGAL_DIR, s)):
-            continue
-        langs = privacy_langs(s)
-        paths = {l: f"/{s}/{lp(l)}privacy/" for l in langs}
-        for lang in langs:
-            body = open(os.path.join(LEGAL_DIR, s, f"privacy.{lang}.html"), encoding="utf-8").read()
-            title = f"{PRIVACY_LABEL[lang]} — {a['name']}"
-            page = head(lang, title, title, paths[lang], paths, app=s) + f"""
+        for kind in LEGAL_KINDS:
+            # Une appli à pages propres (FlowDay) garde ses pages, sauf celles tenues dans tools/legal/<appli>/.
+            langs = legal_langs(s, kind)
+            paths = {l: f"/{s}/{lp(l)}{kind}/" for l in langs}
+            for lang in langs:
+                body = open(os.path.join(LEGAL_DIR, s, f"{kind}.{lang}.html"), encoding="utf-8").read()
+                label = LABELS[kind].get(lang, LABELS[kind]["en"])
+                title = f"{label} — {a['name']}"
+                page = head(lang, title, title, paths[lang], paths, app=s) + f"""
 <body data-app="{s}" class="app-page legal">
 {topbar(lang, paths, app=s)}
 <main class="wrap">
@@ -251,7 +265,7 @@ def build_privacy():
 </body>
 </html>
 """
-            write(f"{s}/{lp(lang)}privacy/index.html", page)
+                write(f"{s}/{lp(lang)}{kind}/index.html", page)
 
 
 # ---------------------------------------------------------------- migration FlowDay
@@ -294,7 +308,7 @@ def sitemap():
 if __name__ == "__main__":
     build_home()
     build_placeholders()
-    build_privacy()
+    build_legal()
     if len(sys.argv) > 1:
         migrate_flowday(sys.argv[1])
     else:

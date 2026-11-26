@@ -9,14 +9,14 @@ Source du logo : création Canva « Identité visuelle Brainboiled ». Les fichi
 
 ## 1. Le nom
 
-- **BrainBoiled** dans tous les textes : un seul mot, B et B majuscules, comme les applis (FlowDay, MorseTree, RingWise). Jamais « Brainboiled », « brainboiled » ni « Brain Boiled » en deux mots, jamais « BB ».
+- **BrainBoiled** dans tous les textes : un seul mot, B et B majuscules, comme les applis (FlowDay, MorseTree, RingWise, DrawWise, PingWise). Jamais « Brainboiled », « brainboiled » ni « Brain Boiled » en deux mots, jamais « BB ».
 - Le logo (création Canva) s'écrit aussi « BrainBoiled ». Les fichiers du site en sont des exports : on ne le redessine jamais.
 - « brain » + « boiled » : un cerveau en ébullition, qui bouillonne d'idées.
 - Les adresses web et mail restent en minuscules (brainboiled.com).
 - Domaines : **brainboiled.com** (site) et **brainboiled.app** (redirige vers le .com).
-- Noms des applis, à écrire exactement ainsi, dans toutes les langues : **FlowDay**, **Diafra**, **Origins**, **MorseTree**, **RingWise**.
-- Adresses mail (toutes redirigées vers la même boîte par Cloudflare Email Routing) : contact@brainboiled.com pour le studio, et une adresse par appli : flowday@, diafra@, origins@, morsetree@, ringwise@brainboiled.com. Chaque appli affiche la sienne sur son site et dans sa fiche Play Store.
-- Identifiants d'applis : `com.brainboiled.<appli>` pour toutes les nouvelles applis (FlowDay garde `fr.flowday`, MorseTree `fr.MorseTree` : un identifiant publié ne change plus).
+- Noms des applis, à écrire exactement ainsi, dans toutes les langues : **FlowDay**, **Diafra**, **Origins**, **MorseTree**, **RingWise**, **DrawWise**, **PingWise**.
+- Adresses mail (toutes redirigées vers la même boîte par Cloudflare Email Routing) : contact@brainboiled.com pour le studio, et une adresse par appli : flowday@, diafra@, origins@, morsetree@, ringwise@, drawwise@, pingwise@brainboiled.com. Chaque appli affiche la sienne sur son site et dans sa fiche Play Store.
+- Identifiants d'applis, Android et iOS : `com.BrainBoiled.<Appli>` (com.BrainBoiled.FlowDay, …Diafra, …Origins, …MorseTree, …RingWise, …DrawWise, …PingWise). FlowDay est republiée sous `com.BrainBoiled.FlowDay` : l'ancienne fiche `fr.flowday` n'est plus mise en avant nulle part sur le site.
 
 ## 2. La signature
 
@@ -119,7 +119,7 @@ Chaque appli a sa personnalité, mais toutes suivent les mêmes règles. C'est c
   - `brainboiled.com/<appli>/` (présentation), `/<appli>/privacy/` (confidentialité), `/<appli>/terms/` (conditions), `/<appli>/delete-account/` (suppression des données), dans chaque langue de l'appli (`/<appli>/fr/privacy/`…).
 - **La charte** : un dossier `charte/<appli>/` avec `README.md` (même plan : nom, logo, couleurs, typo, formes, ton, visuels du store, éditeur) et `tokens.json`.
 
-### Les cinq applis
+### Les applis
 
 | Appli | Fond | Signature | Secondaire | Police de titre | Symbole |
 |---|---|---|---|---|---|
@@ -128,6 +128,8 @@ Chaque appli a sa personnalité, mais toutes suivent les mêmes règles. C'est c
 | **Origins** | Nuit cosmique `#0B0E1C` | Or gravé `#D9B25F` | Lavande stellaire `#AEB8E6` | IM Fell English | Galaxie dorée dans un médaillon gravé |
 | **MorseTree** | Graphite `#11151E` | Vert diode `#3DDC84` | Or antenne `#E6C56F` | Rajdhani Bold | Antenne, trait rouge et point vert |
 | **RingWise** | Charbon `#161A20` | Orange mouche `#FF6A2B` | Crème carton `#F3F0E4` | Barlow Condensed Bold | Cible noire et crème, mouche orange |
+| **DrawWise** | Nuit `#0B1630` | Or étoile `#FFCA2E` | Rouge boule `#DE0214` | Barlow Condensed Bold | Boules 7, 14, 21 sur des barres, étoile dorée |
+| **PingWise** | Bleu nuit `#06125E` (appli : blanc) | Corail `#FF2D50` | Bleu vif `#0069FF` | Barlow Condensed Bold | Raquette corail à barres de stats, balle bleue |
 
 Les deux ors (Diafra et Origins) restent distincts : l'or de Diafra est vif et chaud sur un brun, celui d'Origins est patiné, sur un bleu nuit, avec une police à l'ancienne.
 

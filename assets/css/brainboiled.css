@@ -100,6 +100,17 @@
   --app-titre:"Barlow Condensed",var(--font-brand); --app-titre-graisse:700; --app-titre-espace:.01em;
 }
 
+[data-app="drawwise"]{
+  --app-fond:#0B1630; --app-fond-2:#060E22; --app-surface:#062F6A; --app-trait:rgba(255,202,46,.18);
+  --app-texte:#F5EDDD; --app-gris:#B9BFCC; --app-accent:#FFCA2E; --app-accent-2:#DE0214; --app-sur-accent:#0B1630;
+  --app-titre:"Barlow Condensed",var(--font-brand); --app-titre-graisse:700; --app-titre-espace:.01em;
+}
+[data-app="pingwise"]{
+  --app-fond:#06125E; --app-fond-2:#030A3A; --app-surface:#0A1EAF; --app-trait:rgba(255,255,255,.16);
+  --app-texte:#FFFFFF; --app-gris:#C9D3F5; --app-accent:#FF2D50; --app-accent-2:#0069FF; --app-sur-accent:#FFFFFF;
+  --app-titre:"Barlow Condensed",var(--font-brand); --app-titre-graisse:700; --app-titre-espace:.01em;
+}
+
 /* ---------- Base ---------- */
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -229,3 +240,4 @@ img{max-width:100%;height:auto}
   .brandmark .by{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.app-note{text-align:center;color:var(--app-gris);font-size:.92rem;margin:-8px auto 22px;max-width:560px}

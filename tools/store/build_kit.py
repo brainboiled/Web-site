@@ -154,6 +154,10 @@ Les captures sont des rendus réels de l'appli (code de l'appli exécuté avec d
     pw = os.path.join(visuels, 'paywall_en.png')
     if os.path.exists(pw):
         rgb_copy(pw, os.path.join(c, 'achat-capture-revue.png'))
+    promo = os.path.join(repo, 'store/visuels/achat-promo-1024.png')
+    if k.get('iap') and os.path.exists(promo):
+        rgb_copy(promo, os.path.join(c, 'achat-image-promo-1024x1024.png'), (1024, 1024))
+        check_image(os.path.join(c, 'achat-image-promo-1024x1024.png'), (1024, 1024), alpha_ok=False)
     write(os.path.join(c, 'informations-generales.md'), f"""
 # Informations générales — {app}
 
@@ -223,7 +227,7 @@ Langue principale : {LANG_NAME[k['default_lang']]}. Localisations : {loc_list}.
 2. **Informations sur l'app** : catégories, URL de confidentialité, copyright, droits sur le contenu (`commun/informations-generales.md`).
 3. **Confidentialité de l'app** : `commun/reponses-formulaires.md`.
 4. **Prix et disponibilité** : {k['price']}.
-{'5. **Achats intégrés** : créer `' + k['iap']['id'] + '` (' + k['iap']['type'] + '), nom et description de chaque langue dans `achat-nom.txt` et `achat-description.txt`, capture de revue `commun/achat-capture-revue.png`.' if k.get('iap') else '5. **Achats intégrés** : aucun.'}
+{'5. **Achats intégrés** : créer `' + k['iap']['id'] + '` (' + k['iap']['type'] + '), nom et description de chaque langue dans `achat-nom.txt` et `achat-description.txt`, capture de revue `commun/achat-capture-revue.png`. Image de l\'achat (section *Image* ou *App Store Promotion*) : `commun/achat-image-promo-1024x1024.png`, une seule image sans texte pour tous les pays, différente de l\'icône comme l\'exige Apple.' if k.get('iap') else '5. **Achats intégrés** : aucun.'}
 6. **Page de version 1.0**, pour chaque langue (menu des langues en haut à droite), avec le dossier de la langue :
    - Texte promotionnel : `3-texte-promotionnel.txt` (170 max, modifiable sans nouvelle version)
    - Description : `4-description.txt`

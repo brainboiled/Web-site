@@ -131,7 +131,57 @@ def ringwise():
     save(im, 'ringwise_premium-promo-1024')
     return gold, dark
 
-for f, n in [(drawwise, 'drawwise'), (diafra, 'diafra'), (origins, 'origins'), (ringwise, 'ringwise')]:
+
+# ---------------- FlowDay (abonnement)
+def flowday():
+    gold, dark = '#FFC438', '#0B2A35'
+    t = Image.open('/tmp/iap/src/flowday-tile.png').convert('RGBA')
+    t = t.crop((80, 80, t.width-80, t.height-80))
+    sym = key_out(t, lambda r, g, b: not ((r > 200 and g > 200 and b > 200) or (r > 200 and g > 140 and b < 120)))
+    sym = sym.crop(sym.getchannel('A').point(lambda v: 255 if v > 40 else 0).getbbox())
+    im = radial('#296477', '#0B2A35', r=0.72)
+    glow(im, 560, hexc('#7FD3E3', 50), 170)
+    for k in range(3):  # vagues du soleil
+        ring(im, 700 + 90*k, 10 - 2*k, hexc(gold, 170 - 50*k))
+    ring(im, 930, 20, hexc(gold))
+    paste_center(im, sym, 880, cx=S//2-40, cy=S//2-30)
+    put_badge(im, gold, dark)
+    save(im, 'flowday_abonnement-promo-1024')
+    return gold, dark
+
+# ---------------- MorseTree (version complète)
+def morsetree():
+    gold, dark = '#E6C56F', '#11151E'
+    im = radial('#1B2130', '#0A0D13', r=0.72)
+    glow(im, 640, hexc('#3DDC84', 55), 170)
+    ring(im, 930, 20, hexc(gold)); ring(im, 870, 6, hexc(gold, 150))
+    # points et traits morse autour (graduations)
+    d = ImageDraw.Draw(im); n = 36
+    for i in range(n):
+        a = 2*math.pi*i/n - math.pi/2; cx, cy = S/2+800*math.cos(a), S/2+800*math.sin(a)
+        if i % 3 == 0: d.ellipse((cx-16, cy-16, cx+16, cy+16), fill=hexc('#3DDC84', 220))
+        else:
+            dx, dy = -math.sin(a)*34, math.cos(a)*34
+            d.line((cx-dx, cy-dy, cx+dx, cy+dy), fill=hexc('#E5484D', 220), width=26)
+    paste_center(im, Image.open('/tmp/iap/src/morsetree-tile.png').convert('RGBA'), 1180, cx=S//2-20, cy=S//2-20)
+    put_badge(im, gold, dark)
+    save(im, 'morsetree_version_complete-promo-1024')
+    return gold, dark
+
+# ---------------- PingWise (premium prévu)
+def pingwise():
+    gold, dark = '#FFC93C', '#06125E'
+    im = radial('#0069FF', '#06125E', r=0.75)
+    glow(im, 700, hexc(gold, 60), 170)
+    ring(im, 930, 20, hexc(gold)); ticks(im, 905, 48, 30, 7, hexc(gold, 190), every=4, l2=64)
+    ImageDraw.Draw(im).ellipse((S/2-780, S/2-780, S/2+780, S/2+780), fill=hexc('#FFFFFF'))
+    ring(im, 780, 14, hexc(gold))
+    paste_center(im, Image.open('/home/claude/charte/pingwise/picto.png').convert('RGBA'), 1100, cy=S//2+20)
+    put_badge(im, gold, dark)
+    save(im, 'pingwise_premium-promo-1024')
+    return gold, dark
+
+for f, n in [(drawwise, 'drawwise'), (diafra, 'diafra'), (origins, 'origins'), (ringwise, 'ringwise'), (flowday, 'flowday'), (morsetree, 'morsetree'), (pingwise, 'pingwise')]:
     g, d = f()
     for sz in (512, 128):
         badge(g, d, sz*2).resize((sz, sz), Image.LANCZOS).save(OUT+f'{n}-badge-premium-{sz}.png')

@@ -7,6 +7,7 @@ Par appli : email, langues, et par langue :
   note  : paragraphes « À savoir »
   data  : ce que l'appli garde sur le téléphone (entre parenthèses dans la page de suppression)
   keep  : conseil avant suppression (facultatif)
+  del_extra : sections (titre, texte) ajoutées à la page de suppression (facultatif)
 """
 
 A = {}
@@ -143,22 +144,31 @@ A['morsetree'] = {'email': 'morsetree@brainboiled.com', 'iap': True,
                   'L': {l: dict(desc=d, what=w, note=[_mt_note[l]], data=da) for l, (d, w, da) in _mt.items()}}
 
 # ------------------------------------------------------------------ RingWise
-A['ringwise'] = {'email': 'ringwise@brainboiled.com', 'iap': False, 'L': {
+A['ringwise'] = {'email': 'ringwise@brainboiled.com', 'iap': True, 'L': {
  'en': dict(desc="RingWise scores sport shooting targets from a photo, analyses your groups and suggests probable causes and sight corrections, and keeps a log of your sessions and equipment.",
-            note=["Scores read from a photo are estimates: in competition, only the official scoring counts. The advice given (probable causes, sight clicks) is a set of hypotheses to check with your coach.",
+            what="The full version (sight advice, statistics, gun and ammunition tracking, aiming simulator, PDF, batch photos, full backup and automatic Google Drive backup)",
+            note=["Scoring, photos, detection and history stay free, without limits. The full version can be tried free for 7 days, once per Google account; the trial turns on the Google Drive backup. When it ends, your data stays viewable and the full-version features lock again until you buy.",
+                  "Scores read from a photo are estimates: in competition, only the official scoring counts. The advice given (probable causes, sight clicks) is a set of hypotheses to check with your coach.",
                   "RingWise does not replace the safety rules of your range and your federation, which always apply."],
             data="sessions, equipment, target photos, settings",
-            keep="To keep your sessions, export a backup file from the app first."),
+            keep="To keep your sessions, make a backup from the app first (Equipment tab, My data).",
+            del_extra=[("Google Drive backup", "If you turned on the Google Drive backup, a copy of your data and photos sits in a private RingWise folder of your Drive, with the start date of the free trial. To delete it: in Google Drive on a computer, Settings > Manage apps > RingWise > Options > Delete hidden app data. You can also turn the backup off in the app.")]),
  'fr': dict(desc="RingWise compte les points des cartons de tir sportif à partir d'une photo, analyse vos groupements, propose des causes probables et des corrections de dioptre, et tient le carnet de vos séances et de votre matériel.",
-            note=["Les points lus sur une photo sont des estimations : en compétition, seul le comptage officiel fait foi. Les conseils (causes probables, clics de dioptre) sont des hypothèses à vérifier avec votre entraîneur.",
+            what="La version complète (conseil de réglage, statistiques, suivi par arme et munition, simulateur de visée, PDF, photos en lot, sauvegarde complète et automatique sur Google Drive)",
+            note=["Le comptage, la photo, la détection et l'historique restent gratuits, sans limite. La version complète peut être essayée gratuitement 7 jours, une fois par compte Google ; l'essai active la sauvegarde sur Google Drive. À la fin de l'essai, vos données restent consultables et les fonctions de la version complète se referment jusqu'à l'achat.",
+                  "Les points lus sur une photo sont des estimations : en compétition, seul le comptage officiel fait foi. Les conseils (causes probables, clics de dioptre) sont des hypothèses à vérifier avec votre entraîneur.",
                   "RingWise ne remplace pas les règles de sécurité de votre stand et de votre fédération, qui s'appliquent toujours."],
             data="séances, matériel, photos de cartons, réglages",
-            keep="Pour garder vos séances, exportez d'abord un fichier de sauvegarde depuis l'appli."),
+            keep="Pour garder vos séances, faites d'abord une sauvegarde depuis l'appli (onglet Matériel, Mes données).",
+            del_extra=[("Sauvegarde Google Drive", "Si vous avez activé la sauvegarde sur Google Drive, une copie de vos données et de vos photos se trouve dans un dossier privé de RingWise sur votre Drive, avec la date de début de l'essai gratuit. Pour l'effacer : dans Google Drive sur ordinateur, Paramètres > Gérer les applications > RingWise > Options > Supprimer les données d'application masquées. Vous pouvez aussi désactiver la sauvegarde dans l'appli.")]),
  'de': dict(desc="RingWise wertet Schießscheiben im Sportschießen anhand eines Fotos aus, analysiert deine Trefferbilder, schlägt wahrscheinliche Ursachen und Visierkorrekturen vor und führt ein Buch über deine Trainings und deine Ausrüstung.",
-            note=["Auf einem Foto gelesene Ringe sind Schätzungen: Im Wettkampf zählt nur die offizielle Auswertung. Die Hinweise (wahrscheinliche Ursachen, Visierklicks) sind Hypothesen, die du mit deinem Trainer prüfen solltest.",
+            what="Die Vollversion (Visierberatung, Statistiken, Auswertung nach Waffe und Munition, Zielsimulator, PDF, Fotos im Stapel, vollständige und automatische Sicherung in Google Drive)",
+            note=["Auswertung, Foto, Erkennung und Verlauf bleiben kostenlos und unbegrenzt. Die Vollversion kann 7 Tage kostenlos getestet werden, einmal pro Google-Konto; die Testphase aktiviert die Sicherung in Google Drive. Danach bleiben deine Daten einsehbar, und die Funktionen der Vollversion sind bis zum Kauf wieder gesperrt.",
+                  "Auf einem Foto gelesene Ringe sind Schätzungen: Im Wettkampf zählt nur die offizielle Auswertung. Die Hinweise (wahrscheinliche Ursachen, Visierklicks) sind Hypothesen, die du mit deinem Trainer prüfen solltest.",
                   "RingWise ersetzt nicht die Sicherheitsregeln deines Schießstands und deines Verbands; sie gelten immer."],
             data="Trainings, Ausrüstung, Fotos der Scheiben, Einstellungen",
-            keep="Wenn du deine Trainings behalten willst, exportiere vorher in der App eine Sicherungsdatei."),
+            keep="Wenn du deine Trainings behalten willst, erstelle vorher in der App eine Sicherung (Reiter Ausrüstung, Meine Daten).",
+            del_extra=[("Sicherung in Google Drive", "Wenn du die Sicherung in Google Drive aktiviert hast, liegt eine Kopie deiner Daten und Fotos in einem privaten RingWise-Ordner in deinem Drive, zusammen mit dem Startdatum der kostenlosen Testphase. Zum Löschen: in Google Drive am Computer Einstellungen > Apps verwalten > RingWise > Optionen > Ausgeblendete App-Daten löschen. Du kannst die Sicherung auch in der App ausschalten.")]),
 }}
 
 # ------------------------------------------------------------------ DrawWise

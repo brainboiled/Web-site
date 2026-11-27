@@ -65,6 +65,8 @@ def delete(slug, lang):
     out.append(f'<ul>\n  <li>{f(c["d_android"])}</li>\n  <li>{f(c["d_ios"])}</li>\n</ul>')
     if a['iap']:
         out += [f'<h2>{e(c["d_buy_h"])}</h2>', f'<p>{e(c["d_buy"])}</p>']
+    for h, t in p.get('del_extra', []):
+        out += [f'<h2>{e(h)}</h2>', f'<p>{e(t)}</p>']
     out += [f'<h2>{e(c["d_backup_h"])}</h2>', f'<p>{e(c["d_backup"])}</p>',
             f'<h2>{e(c["d_q_h"])}</h2>', '<p>' + e(c['d_q']).replace('{email}', mail) + '</p>']
     return '\n\n'.join(out) + '\n'

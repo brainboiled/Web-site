@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MorseTree — Morsecode</title>
-<meta name="description" content="Een morsevertaler op een geanimeerde printplaat: seinen, schrijven, luisteren en leren.">
+<meta name="description" content="Sein, schrijf, luister en leer morse op een geanimeerde printplaat.">
 <meta name="theme-color" content="#11151E">
 <link rel="canonical" href="https://brainboiled.com/morsetree/nl/">
 <link rel="alternate" hreflang="en" href="https://brainboiled.com/morsetree/">
@@ -16,12 +16,21 @@
 <link rel="alternate" hreflang="it" href="https://brainboiled.com/morsetree/it/">
 <link rel="alternate" hreflang="nl" href="https://brainboiled.com/morsetree/nl/">
 <link rel="alternate" hreflang="pl" href="https://brainboiled.com/morsetree/pl/">
+<link rel="alternate" hreflang="ru" href="https://brainboiled.com/morsetree/ru/">
+<link rel="alternate" hreflang="el" href="https://brainboiled.com/morsetree/el/">
+<link rel="alternate" hreflang="bg" href="https://brainboiled.com/morsetree/bg/">
+<link rel="alternate" hreflang="id" href="https://brainboiled.com/morsetree/id/">
+<link rel="alternate" hreflang="fi" href="https://brainboiled.com/morsetree/fi/">
+<link rel="alternate" hreflang="ca" href="https://brainboiled.com/morsetree/ca/">
+<link rel="alternate" hreflang="sv" href="https://brainboiled.com/morsetree/sv/">
+<link rel="alternate" hreflang="da" href="https://brainboiled.com/morsetree/da/">
+<link rel="alternate" hreflang="nb" href="https://brainboiled.com/morsetree/nb/">
 <link rel="alternate" hreflang="x-default" href="https://brainboiled.com/morsetree/">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/apps/morsetree-favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apps/morsetree-apple-touch.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MorseTree — Morsecode">
-<meta property="og:description" content="Een morsevertaler op een geanimeerde printplaat: seinen, schrijven, luisteren en leren.">
+<meta property="og:description" content="Sein, schrijf, luister en leer morse op een geanimeerde printplaat.">
 <meta property="og:url" content="https://brainboiled.com/morsetree/nl/">
 <meta property="og:image" content="https://brainboiled.com/assets/brand/og-brainboiled.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,21 +38,82 @@
 <link rel="stylesheet" href="/assets/css/brainboiled.css">
 </head>
 <body data-app="morsetree" class="app-page">
-<div class="topbar"><div class="wrap"><a class="brandmark" href="/nl/"><img src="/assets/brand/brainboiled-symbole.png" alt="" width="32" height="28"><span><span class="by">een app van </span><strong>BrainBoiled</strong></span></a><details class="langs"><summary aria-label="Taal">Nederlands</summary><ul><li><a href="/morsetree/" hreflang="en" lang="en">English</a></li><li><a href="/morsetree/fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/morsetree/de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/morsetree/pt/" hreflang="pt" lang="pt">Português</a></li><li><a href="/morsetree/es/" hreflang="es" lang="es">Español</a></li><li><a href="/morsetree/ja/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/morsetree/it/" hreflang="it" lang="it">Italiano</a></li><li><span aria-current="true">Nederlands</span></li><li><a href="/morsetree/pl/" hreflang="pl" lang="pl">Polski</a></li></ul></details></div></div>
+<div class="topbar"><div class="wrap"><a class="brandmark" href="/nl/"><img src="/assets/brand/brainboiled-symbole.png" alt="" width="32" height="28"><span><span class="by">een app van </span><strong>BrainBoiled</strong></span></a><details class="langs"><summary aria-label="Taal">Nederlands</summary><ul><li><a href="/morsetree/" hreflang="en" lang="en">English</a></li><li><a href="/morsetree/fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/morsetree/de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/morsetree/pt/" hreflang="pt" lang="pt">Português</a></li><li><a href="/morsetree/es/" hreflang="es" lang="es">Español</a></li><li><a href="/morsetree/ja/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/morsetree/it/" hreflang="it" lang="it">Italiano</a></li><li><span aria-current="true">Nederlands</span></li><li><a href="/morsetree/pl/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/morsetree/ru/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/morsetree/el/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/morsetree/bg/" hreflang="bg" lang="bg">Български</a></li><li><a href="/morsetree/id/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/morsetree/fi/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/morsetree/ca/" hreflang="ca" lang="ca">Català</a></li><li><a href="/morsetree/sv/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/morsetree/da/" hreflang="da" lang="da">Dansk</a></li><li><a href="/morsetree/nb/" hreflang="nb" lang="nb">Norsk bokmål</a></li></ul></details></div></div>
 <main class="wrap narrow">
   <header class="app-hero">
     <img class="logo" src="/assets/apps/morsetree-icon-192.png" alt="" width="104" height="104">
     <h1>MorseTree</h1>
-    <p class="tagline">Morsecode</p>
-    <p class="baseline">Een morsevertaler op een geanimeerde printplaat: seinen, schrijven, luisteren en leren.</p>
+    <p class="tagline">Sein, schrijf, luister en leer morse op een geanimeerde printplaat.</p>
   </header>
+
   <section>
-    <div class="soon-panel">
-      <span class="chip">Binnenkort</span>
-      <p style="margin-top:14px">De app wordt afgerond. De pagina, het privacybeleid en de gebruiksvoorwaarden verschijnen hier vóór de lancering op Google Play.</p>
+    <p>MorseTree is een morsevertaler met als scherm een geanimeerde printplaat. Elke punt en elke streep laat een led oplichten en brengt je verder in de morseboom: je ziet de code ontstaan.</p>
+    <p>Het geluid van de microfoon wordt op de telefoon geanalyseerd: er wordt niets opgenomen of verstuurd.</p>
+  </section>
+
+  <section>
+    <h2>Functies</h2>
+    <div class="features">
+      <div class="card"><span class="emoji">🔌</span>De morseboom op een printplaat: elk teken laat een led oplichten</div>
+      <div class="card"><span class="emoji">⌨️</span>Seinen: morse met twee toetsen of één, zoals op een echte seinsleutel</div>
+      <div class="card"><span class="emoji">✍️</span>Schrijven: je bericht wordt in morse afgespeeld, met geluid en licht</div>
+      <div class="card"><span class="emoji">🎙️</span>Luisteren: de microfoon vangt morse op en schrijft het live uit, snelheid en toon worden herkend</div>
+      <div class="card"><span class="emoji">🎓</span>Leren: stapsgewijze lessen, een nieuw teken zodra je de vorige beheerst</div>
+      <div class="card"><span class="emoji">🗂️</span>Zeven printplaten: letters, cijfers, leestekens, letters met accenten, cyrillisch, Grieks, kana</div>
+      <div class="card"><span class="emoji">🎚️</span>5 tot 35 woorden per minuut, toon naar keuze, vier kleuren printplaat, donker of licht thema</div>
     </div>
   </section>
-  <p style="text-align:center"><a href="/morsetree/nl/privacy/">Privacybeleid</a> · <a href="/morsetree/nl/terms/">Gebruiksvoorwaarden</a> · <a href="/morsetree/nl/delete-account/">Je gegevens wissen</a></p>
+
+  <section>
+    <h2>Aanbod</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Gratis</h3>
+        <div class="price">Zonder reclame, zonder account</div>
+        <ul>
+          <li>Seinen</li>
+          <li>Schrijven</li>
+          <li>Alle zeven printplaten</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <h3>Volledige versie</h3>
+        <div class="price">Eenmalige aankoop, geen abonnement</div>
+        <ul>
+          <li>Luisteren: morse decoderen via de microfoon</li>
+          <li>Leren: de lessen</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Talen van de app</h2>
+    <p class="app-langs">Français · English · Español · Deutsch · Italiano · Português · Nederlands · Русский · Ελληνικά · 日本語 · Български · Bahasa Indonesia · Suomi · Català · Svenska · Dansk · Norsk bokmål</p>
+  </section>
+
+  <section>
+    <h2>Beschikbaarheid</h2>
+    <div class="stores">
+      <div class="store-col">
+        <h3>Google Play</h3>
+        <span class="store-note soon">Binnenkort beschikbaar</span>
+      </div>
+      <div class="store-col">
+        <h3>App Store</h3>
+        <span class="store-note soon">Binnenkort beschikbaar</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="app-foot">
+    <div>Contact: <a href="mailto:morsetree@brainboiled.com">morsetree@brainboiled.com</a></div>
+    <div class="links">
+      <a href="/morsetree/nl/privacy/">Privacybeleid</a>
+      <a href="/morsetree/nl/terms/">Gebruiksvoorwaarden</a>
+      <a href="/morsetree/nl/delete-account/">Je gegevens wissen</a>
+    </div>
+  </footer>
   <p style="text-align:center"><a class="back" href="/nl/">← Alle apps van BrainBoiled</a></p>
 </main>
 <footer class="site-foot"><div class="wrap"><a href="/nl/"><img src="/assets/brand/brainboiled-logo-horizontal.png" alt="BrainBoiled" width="110" height="28"></a><nav><a href="mailto:contact@brainboiled.com">Contact</a></nav><span>© 2026 BrainBoiled</span></div></footer>

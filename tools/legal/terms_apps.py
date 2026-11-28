@@ -62,7 +62,7 @@ A['diafra'] = {'email': 'diafra@brainboiled.com', 'iap': True, 'L': {
 }}
 
 # ------------------------------------------------------------------ Origins
-A['origins'] = {'email': 'origins@brainboiled.com', 'iap': True, 'L': {
+A['origins'] = {'email': 'origins@brainboiled.com', 'iap': True, 'day': '27', 'L': {
  'en': dict(desc="Origins is an educational alchemy game: starting from Energy alone, you combine elements to retrace the history of the world, from the Big Bang to today.",
             what="Human times (from the first civilisations to today)",
             note=["The explanations are short and simplified for a game. Each recipe says whether it reflects a consensus, the majority view or a debated hypothesis, and cites a source when there is one; Origins is not a reference work."],
@@ -100,6 +100,57 @@ A['origins'] = {'email': 'origins@brainboiled.com', 'iap': True, 'L': {
             note=["De uitleg is kort en voor een spel vereenvoudigd. Elk recept zegt of er consensus is, of het de meerderheidsopvatting is of ter discussie staat, en noemt een bron als die er is; Origins is geen naslagwerk."],
             data="je spel, je instellingen en de aankoop van de tijd van de mens"),
 }}
+
+# Origins : sauvegarde Google Play Jeux (Android)
+_or_pg = {
+ "en": [
+  "{app} has no account: there is nothing to close on our side. Your data (your game, your settings and whether human times were purchased) is stored on your phone, and BrainBoiled has no copy of it. On Android, a copy of your game may also be kept by Google in your Google Play Games account (see below).",
+  "Google Play Games backup (Android)",
+  "If you signed in to Google Play Games, a copy of your game is kept in your account. To delete it: Google Play Games app > your profile > Settings > Delete Play Games account & data, then choose Origins. You can also use “Start again from the beginning” in the game's Journal: the online copy is replaced by an empty game on your next move."
+ ],
+ "fr": [
+  "{app} n'a pas de compte : il n'y a rien à fermer de notre côté. Vos données (votre partie, vos réglages et l'achat des temps humains) sont enregistrées sur votre téléphone, et BrainBoiled n'en a aucune copie. Sur Android, une copie de votre partie peut aussi être gardée par Google sur votre compte Google Play Jeux (voir ci-dessous).",
+  "Sauvegarde Google Play Jeux (Android)",
+  "Si vous vous êtes connecté à Google Play Jeux, une copie de votre partie est gardée sur votre compte. Pour la supprimer : appli Google Play Jeux > votre profil > Paramètres > Supprimer le compte et les données Play Jeux, puis choisissez Origins. Vous pouvez aussi utiliser « Recommencer depuis le début » dans le Journal du jeu : la copie en ligne est remplacée par une partie vide au coup suivant."
+ ],
+ "de": [
+  "{app} hat kein Konto: Bei uns gibt es nichts zu schließen. Deine Daten (dein Spielstand, deine Einstellungen und der Kauf der Zeit der Menschen) werden auf deinem Telefon gespeichert, und BrainBoiled hat keine Kopie davon. Unter Android kann Google außerdem eine Kopie deines Spielstands in deinem Google Play Spiele-Konto aufbewahren (siehe unten).",
+  "Sicherung über Google Play Spiele (Android)",
+  "Wenn du dich bei Google Play Spiele angemeldet hast, wird eine Kopie deines Spielstands in deinem Konto aufbewahrt. Zum Löschen: App Google Play Spiele > dein Profil > Einstellungen > Play Spiele-Konto und -Daten löschen, dann Origins wählen. Du kannst auch „Von vorne beginnen“ im Tagebuch des Spiels nutzen: Die Online-Kopie wird beim nächsten Zug durch einen leeren Spielstand ersetzt."
+ ],
+ "es": [
+  "{app} no tiene cuenta: no hay nada que cerrar por nuestra parte. Tus datos (tu partida, tus ajustes y la compra de los tiempos humanos) se guardan en tu teléfono y BrainBoiled no tiene ninguna copia. En Android, Google también puede conservar una copia de tu partida en tu cuenta de Google Play Juegos (ver más abajo).",
+  "Copia en Google Play Juegos (Android)",
+  "Si iniciaste sesión en Google Play Juegos, se conserva una copia de tu partida en tu cuenta. Para borrarla: app Google Play Juegos > tu perfil > Ajustes > Eliminar cuenta y datos de Play Juegos, y elige Origins. También puedes usar «Empezar de nuevo» en el Diario del juego: la copia en línea se sustituye por una partida vacía en la siguiente jugada."
+ ],
+ "pt": [
+  "O {app} não tem conta: não há nada a encerrar do nosso lado. Seus dados (sua partida, suas configurações e a compra dos tempos humanos) ficam salvos no seu celular, e a BrainBoiled não tem nenhuma cópia. No Android, o Google também pode guardar uma cópia da sua partida na sua conta do Google Play Games (veja abaixo).",
+  "Backup no Google Play Games (Android)",
+  "Se você se conectou ao Google Play Games, uma cópia da sua partida fica guardada na sua conta. Para excluí-la: app Google Play Games > seu perfil > Configurações > Excluir conta e dados do Play Games, e escolha Origins. Você também pode usar “Recomeçar do início” no Diário do jogo: a cópia on-line é substituída por uma partida vazia na jogada seguinte."
+ ],
+ "it": [
+  "{app} non ha account: da parte nostra non c'è nulla da chiudere. I tuoi dati (la tua partita, le impostazioni e l'acquisto dei tempi umani) sono salvati sul tuo telefono e BrainBoiled non ne ha alcuna copia. Su Android, Google può anche conservare una copia della tua partita sul tuo account Google Play Giochi (vedi sotto).",
+  "Salvataggio su Google Play Giochi (Android)",
+  "Se hai effettuato l'accesso a Google Play Giochi, una copia della tua partita è conservata sul tuo account. Per eliminarla: app Google Play Giochi > il tuo profilo > Impostazioni > Elimina account e dati di Play Giochi, poi scegli Origins. Puoi anche usare «Ricomincia dall'inizio» nel Diario del gioco: la copia online viene sostituita da una partita vuota alla mossa successiva."
+ ],
+ "ja": [
+  "{app}にはアカウントがないため、当社側で閉鎖するものはありません。お客様のデータ（プレイ状況、設定、「人類の時代」の購入）はスマートフォン内に保存され、BrainBoiledはその写しを一切持っていません。Androidでは、プレイ状況のコピーがGoogleによってGoogle Play ゲームのアカウントにも保管されることがあります（下記参照）。",
+  "Google Play ゲームのバックアップ（Android）",
+  "Google Play ゲームにログインした場合、プレイ状況のコピーがお客様のアカウントに保管されます。削除するには、Google Play ゲームアプリ > プロフィール > 設定 > Play ゲームのアカウントとデータを削除 から Origins を選んでください。ゲームの記録帳にある「最初からやり直す」を使うこともできます。次の操作のときに、オンラインのコピーが空のプレイ状況に置き換わります。"
+ ],
+ "pl": [
+  "{app} nie ma konta: po naszej stronie nie ma nic do zamknięcia. Twoje dane (stan gry, ustawienia i zakup czasów ludzi) są zapisane w twoim telefonie, a BrainBoiled nie ma ich kopii. Na Androidzie Google może też przechowywać kopię twojej gry na koncie Gier Google Play (zob. niżej).",
+  "Kopia w Grach Google Play (Android)",
+  "Jeśli zalogowałeś się w Grach Google Play, kopia twojej gry jest przechowywana na twoim koncie. Aby ją usunąć: aplikacja Gry Google Play > twój profil > Ustawienia > Usuń konto i dane Gier Play, a następnie wybierz Origins. Możesz też użyć „Zacznij od początku” w Dzienniku gry: kopia online zostanie zastąpiona pustą grą przy następnym ruchu."
+ ],
+ "nl": [
+  "{app} heeft geen account: aan onze kant valt er niets te sluiten. Je gegevens (je spel, je instellingen en de aankoop van de tijd van de mens) staan op je telefoon en BrainBoiled heeft er geen kopie van. Op Android kan Google ook een kopie van je spel bewaren in je Google Play Games-account (zie hieronder).",
+  "Back-up via Google Play Games (Android)",
+  "Als je bent ingelogd bij Google Play Games, wordt een kopie van je spel in je account bewaard. Verwijderen: app Google Play Games > je profiel > Instellingen > Play Games-account en -gegevens verwijderen, kies dan Origins. Je kunt ook „Opnieuw beginnen” in het Dagboek van het spel gebruiken: de online kopie wordt bij je volgende zet vervangen door een leeg spel."
+ ]
+}
+for _l, (_i, _h, _t) in _or_pg.items():
+    A['origins']['L'][_l].update(d_intro=_i, del_extra=[(_h, _t)])
 
 # ------------------------------------------------------------------ MorseTree
 _mt_note = {
@@ -232,13 +283,23 @@ A['drawwise'] = {'email': 'drawwise@brainboiled.com', 'iap': True, 'L': {
 }}
 
 # ------------------------------------------------------------------ PingWise
-A['pingwise'] = {'email': 'pingwise@brainboiled.com', 'iap': False, 'L': {
+A['pingwise'] = {'email': 'pingwise@brainboiled.com', 'iap': True, 'day': '28', 'L': {
  'en': dict(desc="PingWise helps FFTT-licensed table tennis players follow their points and statistics, prepare their matches and organise their schedule, training and equipment.",
+            what="PingWise Pro (point-by-point tracking of your matches, technical advice, training programmes, goals, game plan against each opponent, equipment history, parent and coach profiles, Google Drive backup)",
             ip="PingWise is an unofficial app: it is not published or endorsed by the Fédération Française de Tennis de Table (FFTT).",
-            note=["Points, results and rankings come from FFTT data. They may be delayed or contain errors; only the official FFTT data are authoritative."],
-            data="settings, followed players and clubs, schedule, training log, equipment"),
+            note=["Your FFTT points, results, teams and statistics stay free for everyone. PingWise Pro can be tried free for 7 days, once: the trial asks for access to your Google Drive to remember its start date (and back up your data). When it ends, your data is kept and stays viewable; you can edit it again after buying.",
+                  "Points, results and rankings come from FFTT data. They may be delayed or contain errors; only the official FFTT data are authoritative."],
+            data="settings, licence and club numbers, followed players and clubs, match notes, training log, equipment, reminders",
+            d_intro="{app} has no account: there is nothing to close on our side. Your data ({data}) is stored on your phone, and BrainBoiled has no copy of it. If you use the Google Drive backup of PingWise Pro, a copy is also in your Drive (see below).",
+            del_extra=[("Google Drive backup", "If you started the Google Drive backup or the free trial, a copy of your personal data (notes, log, followed matches, goals, equipment, profiles) and the start date of the trial sit in a hidden PingWise folder of your Drive. To delete it: in Google Drive on a computer, Settings > Manage apps > PingWise > Options > Delete hidden app data. You can also remove the access from the app or from your Google account."),
+                       ("Free trial and Block Store", "So that the trial is used only once, its start date is also kept in Block Store, a Google Play services space that keeps a small piece of app data after a reinstall. Only this date is stored there, and nothing is sent to BrainBoiled.")]),
  'fr': dict(desc="PingWise aide les pongistes licenciés FFTT à suivre leurs points et leurs statistiques, à préparer leurs matchs et à organiser leur planning, leur entraînement et leur matériel.",
+            what="PingWise Pro (suivi de vos matchs point par point, conseil technique, programmes d'entraînement, objectifs, plan de jeu contre chaque adversaire, historique du matériel, profils parents et coachs, sauvegarde Google Drive)",
             ip="PingWise est une application non officielle : elle n'est ni éditée ni approuvée par la Fédération Française de Tennis de Table (FFTT).",
-            note=["Les points, résultats et classements proviennent des données de la FFTT. Ils peuvent comporter des retards ou des erreurs ; seules les données officielles de la FFTT font foi."],
-            data="réglages, joueurs et clubs suivis, planning, carnet d'entraînement, matériel"),
+            note=["Vos points, résultats, équipes et statistiques FFTT restent gratuits pour tous. PingWise Pro peut être essayé gratuitement 7 jours, une seule fois : l'essai demande l'accès à votre Google Drive pour mémoriser sa date de début (et sauvegarder vos données). À la fin de l'essai, vos données sont gardées et restent consultables ; elles redeviennent modifiables après l'achat.",
+                  "Les points, résultats et classements proviennent des données de la FFTT. Ils peuvent comporter des retards ou des erreurs ; seules les données officielles de la FFTT font foi."],
+            data="réglages, numéros de licence et de club, joueurs et clubs suivis, notes de match, carnet d'entraînement, matériel, rappels",
+            d_intro="{app} n'a pas de compte : il n'y a rien à fermer de notre côté. Vos données ({data}) sont enregistrées sur votre téléphone, et BrainBoiled n'en a aucune copie. Si vous utilisez la sauvegarde Google Drive de PingWise Pro, une copie se trouve aussi dans votre Drive (voir ci-dessous).",
+            del_extra=[("Sauvegarde Google Drive", "Si vous avez lancé la sauvegarde sur Google Drive ou l'essai gratuit, une copie de vos données personnelles (notes, carnet, matchs suivis, objectifs, matériel, profils) et la date de début de l'essai se trouvent dans un dossier caché de PingWise sur votre Drive. Pour l'effacer : dans Google Drive sur ordinateur, Paramètres > Gérer les applications > PingWise > Options > Supprimer les données d'application masquées. Vous pouvez aussi retirer l'accès depuis l'appli ou depuis votre compte Google."),
+                       ("Essai gratuit et Block Store", "Pour que l'essai ne serve qu'une fois, sa date de début est aussi gardée dans Block Store, un espace des services Google Play qui conserve une petite donnée d'application après une réinstallation. Seule cette date y est enregistrée, et rien n'est transmis à BrainBoiled.")]),
 }}

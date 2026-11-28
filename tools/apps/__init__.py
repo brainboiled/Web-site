@@ -1,0 +1,85 @@
+# -*- coding: utf-8 -*-
+"""Contenu des pages d'applis (/<appli>/, /<appli>/<langue>/), lu par tools/build.py.
+
+Un module par appli (diafra.py, origins.py…) définit PAGE :
+  langs    : langues de l'appli (codes du site), dans l'ordre de l'appli
+  extra    : langues de l'appli hors des 9 du site, qui ont aussi leur page
+  play     : lien Google Play si l'appli est publiée, sinon None (« Bientôt »)
+  appstore : lien App Store si publiée, sinon None
+  paid     : 'once' (achat unique, sans abonnement) ou 'sub' (abonnement)
+  trial    : True si un essai gratuit de 7 jours existe
+  emoji    : un emoji par fonctionnalité
+  L        : par langue — tagline, intro (liste de paragraphes), features (même ordre que emoji),
+             free (ce qui est gratuit), product (nom exact du produit payant), paid (ce qu'il débloque)
+
+Le prix n'apparaît jamais : il vient du store.
+Contenu repris du code de chaque appli et de son store/kit.json.
+"""
+
+# Libellés communs des pages d'applis, dans toutes les langues où une page existe
+LABELS = {
+ 'en': dict(features="Features", plans="Plans", free="Free", free_line="No ads, no account", once="One-time purchase, no subscription",
+            sub="Monthly or yearly subscription", trial="7-day free trial", langs="App languages", avail="Availability",
+            now="Available now", soon="Coming soon", contact="Contact"),
+ 'fr': dict(features="Fonctionnalités", plans="Offres", free="Gratuit", free_line="Sans publicité, sans compte", once="Achat unique, sans abonnement",
+            sub="Abonnement mensuel ou annuel", trial="Essai gratuit de 7 jours", langs="Langues de l'appli", avail="Disponibilité",
+            now="Disponible maintenant", soon="Bientôt disponible", contact="Contact"),
+ 'de': dict(features="Funktionen", plans="Angebote", free="Kostenlos", free_line="Ohne Werbung, ohne Konto", once="Einmalkauf, kein Abo",
+            sub="Monats- oder Jahresabo", trial="7 Tage kostenlos testen", langs="Sprachen der App", avail="Verfügbarkeit",
+            now="Jetzt verfügbar", soon="Demnächst verfügbar", contact="Kontakt"),
+ 'pt': dict(features="Funcionalidades", plans="Ofertas", free="Grátis", free_line="Sem anúncios, sem conta", once="Compra única, sem assinatura",
+            sub="Assinatura mensal ou anual", trial="Teste grátis de 7 dias", langs="Idiomas da app", avail="Disponibilidade",
+            now="Disponível agora", soon="Em breve", contact="Contacto"),
+ 'es': dict(features="Funciones", plans="Ofertas", free="Gratis", free_line="Sin anuncios, sin cuenta", once="Compra única, sin suscripción",
+            sub="Suscripción mensual o anual", trial="Prueba gratuita de 7 días", langs="Idiomas de la app", avail="Disponibilidad",
+            now="Disponible ya", soon="Próximamente", contact="Contacto"),
+ 'ja': dict(features="主な機能", plans="プラン", free="無料", free_line="広告なし・アカウント不要", once="買い切り（サブスクリプションなし）",
+            sub="月額または年額のサブスクリプション", trial="7日間の無料体験", langs="アプリの対応言語", avail="配信状況",
+            now="配信中", soon="近日公開", contact="お問い合わせ"),
+ 'it': dict(features="Funzioni", plans="Offerte", free="Gratis", free_line="Senza pubblicità, senza account", once="Acquisto unico, senza abbonamento",
+            sub="Abbonamento mensile o annuale", trial="Prova gratuita di 7 giorni", langs="Lingue dell'app", avail="Disponibilità",
+            now="Disponibile ora", soon="In arrivo", contact="Contatti"),
+ 'nl': dict(features="Functies", plans="Aanbod", free="Gratis", free_line="Zonder reclame, zonder account", once="Eenmalige aankoop, geen abonnement",
+            sub="Maand- of jaarabonnement", trial="7 dagen gratis proberen", langs="Talen van de app", avail="Beschikbaarheid",
+            now="Nu beschikbaar", soon="Binnenkort beschikbaar", contact="Contact"),
+ 'pl': dict(features="Funkcje", plans="Oferta", free="Za darmo", free_line="Bez reklam, bez konta", once="Jednorazowy zakup, bez subskrypcji",
+            sub="Subskrypcja miesięczna lub roczna", trial="7 dni za darmo", langs="Języki aplikacji", avail="Dostępność",
+            now="Dostępna teraz", soon="Wkrótce", contact="Kontakt"),
+ 'ru': dict(features="Возможности", plans="Варианты", free="Бесплатно", free_line="Без рекламы и без учётной записи", once="Разовая покупка, без подписки",
+            sub="Подписка на месяц или год", trial="7 дней бесплатно", langs="Языки приложения", avail="Где скачать",
+            now="Уже доступно", soon="Скоро", contact="Контакты"),
+ 'el': dict(features="Λειτουργίες", plans="Επιλογές", free="Δωρεάν", free_line="Χωρίς διαφημίσεις, χωρίς λογαριασμό", once="Εφάπαξ αγορά, χωρίς συνδρομή",
+            sub="Μηνιαία ή ετήσια συνδρομή", trial="Δωρεάν δοκιμή 7 ημερών", langs="Γλώσσες της εφαρμογής", avail="Διαθεσιμότητα",
+            now="Διαθέσιμο τώρα", soon="Σύντομα", contact="Επικοινωνία"),
+ 'bg': dict(features="Възможности", plans="Варианти", free="Безплатно", free_line="Без реклами, без профил", once="Еднократна покупка, без абонамент",
+            sub="Месечен или годишен абонамент", trial="7 дни безплатен пробен период", langs="Езици на приложението", avail="Наличност",
+            now="Налично сега", soon="Очаквайте скоро", contact="Контакт"),
+ 'id': dict(features="Fitur", plans="Pilihan", free="Gratis", free_line="Tanpa iklan, tanpa akun", once="Sekali beli, tanpa langganan",
+            sub="Langganan bulanan atau tahunan", trial="Uji coba gratis 7 hari", langs="Bahasa aplikasi", avail="Ketersediaan",
+            now="Tersedia sekarang", soon="Segera hadir", contact="Kontak"),
+ 'fi': dict(features="Ominaisuudet", plans="Vaihtoehdot", free="Ilmainen", free_line="Ei mainoksia, ei tiliä", once="Kertaosto, ei tilausta",
+            sub="Kuukausi- tai vuositilaus", trial="7 päivän ilmainen kokeilu", langs="Sovelluksen kielet", avail="Saatavuus",
+            now="Saatavilla nyt", soon="Tulossa pian", contact="Yhteystiedot"),
+ 'ca': dict(features="Funcions", plans="Ofertes", free="Gratuït", free_line="Sense publicitat, sense compte", once="Compra única, sense subscripció",
+            sub="Subscripció mensual o anual", trial="Prova gratuïta de 7 dies", langs="Idiomes de l'app", avail="Disponibilitat",
+            now="Disponible ara", soon="Aviat", contact="Contacte"),
+ 'sv': dict(features="Funktioner", plans="Alternativ", free="Gratis", free_line="Ingen reklam, inget konto", once="Engångsköp, ingen prenumeration",
+            sub="Månads- eller årsprenumeration", trial="7 dagars gratis provperiod", langs="Appens språk", avail="Tillgänglighet",
+            now="Tillgänglig nu", soon="Kommer snart", contact="Kontakt"),
+ 'da': dict(features="Funktioner", plans="Muligheder", free="Gratis", free_line="Ingen reklamer, ingen konto", once="Engangskøb, intet abonnement",
+            sub="Måneds- eller årsabonnement", trial="7 dages gratis prøveperiode", langs="Appens sprog", avail="Tilgængelighed",
+            now="Tilgængelig nu", soon="Kommer snart", contact="Kontakt"),
+ 'nb': dict(features="Funksjoner", plans="Alternativer", free="Gratis", free_line="Ingen reklame, ingen konto", once="Engangskjøp, ingen abonnement",
+            sub="Måneds- eller årsabonnement", trial="7 dagers gratis prøveperiode", langs="Appens språk", avail="Tilgjengelighet",
+            now="Tilgjengelig nå", soon="Kommer snart", contact="Kontakt"),
+}
+
+# Nom de chaque langue dans sa propre langue (liste « Langues de l'appli »)
+ENDONYMS = {'en': "English", 'fr': "Français", 'de': "Deutsch", 'pt': "Português", 'es': "Español", 'ja': "日本語",
+            'it': "Italiano", 'nl': "Nederlands", 'pl': "Polski", 'ru': "Русский", 'el': "Ελληνικά", 'bg': "Български",
+            'id': "Bahasa Indonesia", 'fi': "Suomi", 'ca': "Català", 'sv': "Svenska", 'da': "Dansk", 'nb': "Norsk bokmål"}
+
+from . import flowday, diafra, origins, morsetree, ringwise, drawwise, pingwise  # noqa: E402
+
+PAGES = {'flowday': flowday.PAGE, 'diafra': diafra.PAGE, 'origins': origins.PAGE, 'morsetree': morsetree.PAGE,
+         'ringwise': ringwise.PAGE, 'drawwise': drawwise.PAGE, 'pingwise': pingwise.PAGE}

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MorseTree — Morsecode</title>
-<meta name="description" content="Ein Morse-Übersetzer auf einer animierten Platine: tasten, schreiben, hören, lernen.">
+<meta name="description" content="Morsen, schreiben, hören und lernen – auf einer animierten Leiterplatte.">
 <meta name="theme-color" content="#11151E">
 <link rel="canonical" href="https://brainboiled.com/morsetree/de/">
 <link rel="alternate" hreflang="en" href="https://brainboiled.com/morsetree/">
@@ -16,12 +16,21 @@
 <link rel="alternate" hreflang="it" href="https://brainboiled.com/morsetree/it/">
 <link rel="alternate" hreflang="nl" href="https://brainboiled.com/morsetree/nl/">
 <link rel="alternate" hreflang="pl" href="https://brainboiled.com/morsetree/pl/">
+<link rel="alternate" hreflang="ru" href="https://brainboiled.com/morsetree/ru/">
+<link rel="alternate" hreflang="el" href="https://brainboiled.com/morsetree/el/">
+<link rel="alternate" hreflang="bg" href="https://brainboiled.com/morsetree/bg/">
+<link rel="alternate" hreflang="id" href="https://brainboiled.com/morsetree/id/">
+<link rel="alternate" hreflang="fi" href="https://brainboiled.com/morsetree/fi/">
+<link rel="alternate" hreflang="ca" href="https://brainboiled.com/morsetree/ca/">
+<link rel="alternate" hreflang="sv" href="https://brainboiled.com/morsetree/sv/">
+<link rel="alternate" hreflang="da" href="https://brainboiled.com/morsetree/da/">
+<link rel="alternate" hreflang="nb" href="https://brainboiled.com/morsetree/nb/">
 <link rel="alternate" hreflang="x-default" href="https://brainboiled.com/morsetree/">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/apps/morsetree-favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apps/morsetree-apple-touch.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MorseTree — Morsecode">
-<meta property="og:description" content="Ein Morse-Übersetzer auf einer animierten Platine: tasten, schreiben, hören, lernen.">
+<meta property="og:description" content="Morsen, schreiben, hören und lernen – auf einer animierten Leiterplatte.">
 <meta property="og:url" content="https://brainboiled.com/morsetree/de/">
 <meta property="og:image" content="https://brainboiled.com/assets/brand/og-brainboiled.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,21 +38,82 @@
 <link rel="stylesheet" href="/assets/css/brainboiled.css">
 </head>
 <body data-app="morsetree" class="app-page">
-<div class="topbar"><div class="wrap"><a class="brandmark" href="/de/"><img src="/assets/brand/brainboiled-symbole.png" alt="" width="32" height="28"><span><span class="by">eine App von </span><strong>BrainBoiled</strong></span></a><details class="langs"><summary aria-label="Sprache">Deutsch</summary><ul><li><a href="/morsetree/" hreflang="en" lang="en">English</a></li><li><a href="/morsetree/fr/" hreflang="fr" lang="fr">Français</a></li><li><span aria-current="true">Deutsch</span></li><li><a href="/morsetree/pt/" hreflang="pt" lang="pt">Português</a></li><li><a href="/morsetree/es/" hreflang="es" lang="es">Español</a></li><li><a href="/morsetree/ja/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/morsetree/it/" hreflang="it" lang="it">Italiano</a></li><li><a href="/morsetree/nl/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/morsetree/pl/" hreflang="pl" lang="pl">Polski</a></li></ul></details></div></div>
+<div class="topbar"><div class="wrap"><a class="brandmark" href="/de/"><img src="/assets/brand/brainboiled-symbole.png" alt="" width="32" height="28"><span><span class="by">eine App von </span><strong>BrainBoiled</strong></span></a><details class="langs"><summary aria-label="Sprache">Deutsch</summary><ul><li><a href="/morsetree/" hreflang="en" lang="en">English</a></li><li><a href="/morsetree/fr/" hreflang="fr" lang="fr">Français</a></li><li><span aria-current="true">Deutsch</span></li><li><a href="/morsetree/pt/" hreflang="pt" lang="pt">Português</a></li><li><a href="/morsetree/es/" hreflang="es" lang="es">Español</a></li><li><a href="/morsetree/ja/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/morsetree/it/" hreflang="it" lang="it">Italiano</a></li><li><a href="/morsetree/nl/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/morsetree/pl/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/morsetree/ru/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/morsetree/el/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/morsetree/bg/" hreflang="bg" lang="bg">Български</a></li><li><a href="/morsetree/id/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/morsetree/fi/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/morsetree/ca/" hreflang="ca" lang="ca">Català</a></li><li><a href="/morsetree/sv/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/morsetree/da/" hreflang="da" lang="da">Dansk</a></li><li><a href="/morsetree/nb/" hreflang="nb" lang="nb">Norsk bokmål</a></li></ul></details></div></div>
 <main class="wrap narrow">
   <header class="app-hero">
     <img class="logo" src="/assets/apps/morsetree-icon-192.png" alt="" width="104" height="104">
     <h1>MorseTree</h1>
-    <p class="tagline">Morsecode</p>
-    <p class="baseline">Ein Morse-Übersetzer auf einer animierten Platine: tasten, schreiben, hören, lernen.</p>
+    <p class="tagline">Morsen, schreiben, hören und lernen – auf einer animierten Leiterplatte.</p>
   </header>
+
   <section>
-    <div class="soon-panel">
-      <span class="chip">Demnächst</span>
-      <p style="margin-top:14px">Die App wird gerade fertiggestellt. Ihre Seite, Datenschutzerklärung und Nutzungsbedingungen erscheinen hier vor dem Start bei Google Play.</p>
+    <p>MorseTree ist ein Morse-Übersetzer, dessen Bildschirm eine animierte Leiterplatte ist. Jeder Punkt und jeder Strich lässt eine LED aufleuchten und führt dich durch den Morsebaum: Du siehst, wie der Code entsteht.</p>
+    <p>Der Ton des Mikrofons wird auf dem Telefon ausgewertet: Nichts wird aufgenommen oder gesendet.</p>
+  </section>
+
+  <section>
+    <h2>Funktionen</h2>
+    <div class="features">
+      <div class="card"><span class="emoji">🔌</span>Der Morsebaum auf einer Leiterplatte: Jedes Zeichen lässt eine LED leuchten</div>
+      <div class="card"><span class="emoji">⌨️</span>Tasten: Morse mit zwei Tasten oder nur einer, wie mit einer echten Morsetaste</div>
+      <div class="card"><span class="emoji">✍️</span>Schreiben: Deine Nachricht wird als Morsecode gespielt, mit Ton und Licht</div>
+      <div class="card"><span class="emoji">🎙️</span>Hören: Das Mikrofon empfängt Morsecode und schreibt ihn live mit, Tempo und Tonhöhe werden erkannt</div>
+      <div class="card"><span class="emoji">🎓</span>Lernen: Lektionen Schritt für Schritt, ein neues Zeichen, sobald du die vorigen kannst</div>
+      <div class="card"><span class="emoji">🗂️</span>Sieben Platinen: Buchstaben, Ziffern, Satzzeichen, Umlaute und Akzente, Kyrillisch, Griechisch, Kana</div>
+      <div class="card"><span class="emoji">🎚️</span>5 bis 35 Wörter pro Minute, Tonhöhe nach Wahl, vier Platinenfarben, dunkles oder helles Design</div>
     </div>
   </section>
-  <p style="text-align:center"><a href="/morsetree/de/privacy/">Datenschutzerklärung</a> · <a href="/morsetree/de/terms/">Nutzungsbedingungen</a> · <a href="/morsetree/de/delete-account/">Daten löschen</a></p>
+
+  <section>
+    <h2>Angebote</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Kostenlos</h3>
+        <div class="price">Ohne Werbung, ohne Konto</div>
+        <ul>
+          <li>Tasten</li>
+          <li>Schreiben</li>
+          <li>Alle sieben Platinen</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <h3>Vollversion</h3>
+        <div class="price">Einmalkauf, kein Abo</div>
+        <ul>
+          <li>Hören: Morse-Empfang über das Mikrofon</li>
+          <li>Lernen: die Lektionen</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sprachen der App</h2>
+    <p class="app-langs">Français · English · Español · Deutsch · Italiano · Português · Nederlands · Русский · Ελληνικά · 日本語 · Български · Bahasa Indonesia · Suomi · Català · Svenska · Dansk · Norsk bokmål</p>
+  </section>
+
+  <section>
+    <h2>Verfügbarkeit</h2>
+    <div class="stores">
+      <div class="store-col">
+        <h3>Google Play</h3>
+        <span class="store-note soon">Demnächst verfügbar</span>
+      </div>
+      <div class="store-col">
+        <h3>App Store</h3>
+        <span class="store-note soon">Demnächst verfügbar</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="app-foot">
+    <div>Kontakt: <a href="mailto:morsetree@brainboiled.com">morsetree@brainboiled.com</a></div>
+    <div class="links">
+      <a href="/morsetree/de/privacy/">Datenschutzerklärung</a>
+      <a href="/morsetree/de/terms/">Nutzungsbedingungen</a>
+      <a href="/morsetree/de/delete-account/">Daten löschen</a>
+    </div>
+  </footer>
   <p style="text-align:center"><a class="back" href="/de/">← Alle BrainBoiled-Apps</a></p>
 </main>
 <footer class="site-foot"><div class="wrap"><a href="/de/"><img src="/assets/brand/brainboiled-logo-horizontal.png" alt="BrainBoiled" width="110" height="28"></a><nav><a href="mailto:contact@brainboiled.com">Kontakt</a></nav><span>© 2026 BrainBoiled</span></div></footer>

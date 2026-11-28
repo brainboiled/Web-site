@@ -5,8 +5,8 @@ Site de l'éditeur **BrainBoiled** : un accueil qui présente les applis, et un 
 | Dossier | Contenu |
 |---|---|
 | `/` , `/fr/` … `/pl/` | Accueil en 9 langues (généré) |
-| `flowday/` | Site FlowDay, repris de flowdayapp.com (9 langues, pages légales, vidéos) |
-| `diafra/`, `origins/`, `morsetree/`, `ringwise/` | Pages d'attente (générées) en attendant leurs vraies pages |
+| `flowday/` | Page FlowDay (générée) ; conditions et suppression reprises de flowdayapp.com |
+| `diafra/` … `pingwise/` | Pages des applis, générées depuis `tools/apps/<appli>.py` (9 langues + langues propres à l'appli) |
 | `assets/css/brainboiled.css` | La seule feuille de style ; un bloc `[data-app="…"]` par appli |
 | `assets/brand/` | Logos BrainBoiled (exports de la création Canva, fond retiré) |
 | `assets/apps/` | Icônes des applis |

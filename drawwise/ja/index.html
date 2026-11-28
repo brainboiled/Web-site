@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DrawWise — ロト・ユーロミリオンズの統計</title>
-<meta name="description" content="フランスのロトとユーロミリオンズの全抽選をわかりやすい統計に。自分のルールで組み合わせを作る生成機能つき。">
+<meta name="description" content="フランスのロトとユーロミリオンズの統計、組み合わせ生成、全履歴。">
 <meta name="theme-color" content="#0B1630">
 <link rel="canonical" href="https://brainboiled.com/drawwise/ja/">
 <link rel="alternate" hreflang="en" href="https://brainboiled.com/drawwise/">
@@ -16,12 +16,13 @@
 <link rel="alternate" hreflang="it" href="https://brainboiled.com/drawwise/it/">
 <link rel="alternate" hreflang="nl" href="https://brainboiled.com/drawwise/nl/">
 <link rel="alternate" hreflang="pl" href="https://brainboiled.com/drawwise/pl/">
+<link rel="alternate" hreflang="ca" href="https://brainboiled.com/drawwise/ca/">
 <link rel="alternate" hreflang="x-default" href="https://brainboiled.com/drawwise/">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/apps/drawwise-favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apps/drawwise-apple-touch.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DrawWise — ロト・ユーロミリオンズの統計">
-<meta property="og:description" content="フランスのロトとユーロミリオンズの全抽選をわかりやすい統計に。自分のルールで組み合わせを作る生成機能つき。">
+<meta property="og:description" content="フランスのロトとユーロミリオンズの統計、組み合わせ生成、全履歴。">
 <meta property="og:url" content="https://brainboiled.com/drawwise/ja/">
 <meta property="og:image" content="https://brainboiled.com/assets/brand/og-brainboiled.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,22 +30,85 @@
 <link rel="stylesheet" href="/assets/css/brainboiled.css">
 </head>
 <body data-app="drawwise" class="app-page">
-<div class="topbar"><div class="wrap"><a class="brandmark" href="/ja/"><img src="/assets/brand/brainboiled-symbole.png" alt="" width="32" height="28"><span><span class="by">提供： </span><strong>BrainBoiled</strong></span></a><details class="langs"><summary aria-label="言語">日本語</summary><ul><li><a href="/drawwise/" hreflang="en" lang="en">English</a></li><li><a href="/drawwise/fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/drawwise/de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/drawwise/pt/" hreflang="pt" lang="pt">Português</a></li><li><a href="/drawwise/es/" hreflang="es" lang="es">Español</a></li><li><span aria-current="true">日本語</span></li><li><a href="/drawwise/it/" hreflang="it" lang="it">Italiano</a></li><li><a href="/drawwise/nl/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/drawwise/pl/" hreflang="pl" lang="pl">Polski</a></li></ul></details></div></div>
+<div class="topbar"><div class="wrap"><a class="brandmark" href="/ja/"><img src="/assets/brand/brainboiled-symbole.png" alt="" width="32" height="28"><span><span class="by">提供： </span><strong>BrainBoiled</strong></span></a><details class="langs"><summary aria-label="言語">日本語</summary><ul><li><a href="/drawwise/" hreflang="en" lang="en">English</a></li><li><a href="/drawwise/fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/drawwise/de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/drawwise/pt/" hreflang="pt" lang="pt">Português</a></li><li><a href="/drawwise/es/" hreflang="es" lang="es">Español</a></li><li><span aria-current="true">日本語</span></li><li><a href="/drawwise/it/" hreflang="it" lang="it">Italiano</a></li><li><a href="/drawwise/nl/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/drawwise/pl/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/drawwise/ca/" hreflang="ca" lang="ca">Català</a></li></ul></details></div></div>
 <main class="wrap narrow">
   <header class="app-hero">
     <img class="logo" src="/assets/apps/drawwise-icon-192.png" alt="" width="104" height="104">
     <h1>DrawWise</h1>
-    <p class="tagline">ロト・ユーロミリオンズの統計</p>
-    <p class="baseline">フランスのロトとユーロミリオンズの全抽選をわかりやすい統計に。自分のルールで組み合わせを作る生成機能つき。</p>
+    <p class="tagline">フランスのロトとユーロミリオンズの統計、組み合わせ生成、全履歴。</p>
   </header>
   <p class="app-note">統計は過去の抽選の記録であり、当選確率を変えるものではありません。18歳以上対象。節度を持ってお楽しみください。</p>
+
   <section>
-    <div class="soon-panel">
-      <span class="chip">近日公開</span>
-      <p style="margin-top:14px">アプリは現在仕上げの段階です。Google Play での公開前に、紹介ページ・プライバシーポリシー・利用規約をここに掲載します。</p>
+    <p>DrawWiseは、フランスのロトとユーロミリオンズのすべての抽選結果を詳しく分析し、選んだルールに沿って組み合わせを作ります。広告もサブスクリプションもありません。</p>
+    <p>統計は過去の記録であり、当選確率を変えるものではありません。DrawWiseは確率をそのまま正直に示します。</p>
+  </section>
+
+  <section>
+    <h2>主な機能</h2>
+    <div class="features">
+      <div class="card"><span class="emoji">📅</span>ロトは2008年10月以降、ユーロミリオンズは2016年9月以降のすべての抽選</div>
+      <div class="card"><span class="emoji">🌡️</span>数字のヒートマップ、出現回数ランキング、ホットナンバーとコールドナンバー</div>
+      <div class="card"><span class="emoji">⏳</span>未出現期間と出現間隔、最近の傾向、よく出るペアとトリオ</div>
+      <div class="card"><span class="emoji">➗</span>合計、奇数／偶数、小／大、10の位、シャンス番号とスター</div>
+      <div class="card"><span class="emoji">🎲</span>組み合わせ生成：8つの戦略とフィルター（よくある合計、奇偶、10の位…）</div>
+      <div class="card"><span class="emoji">🗂️</span>マイ組み合わせ：最新の抽選と比較し、全履歴で当選を確認</div>
+      <div class="card"><span class="emoji">🧮</span>数学モード（Pro）：あまり選ばれない数字で組む組み合わせ、実際の費用つきの複式</div>
     </div>
   </section>
-  <p style="text-align:center"><a href="/drawwise/privacy/">プライバシーポリシー</a> · <a href="/drawwise/terms/">利用規約</a> · <a href="/drawwise/delete-account/">データの削除</a></p>
+
+  <section>
+    <h2>プラン</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>無料</h3>
+        <div class="price">広告なし・アカウント不要</div>
+        <ul>
+          <li>4つの戦略</li>
+          <li>5つの分析</li>
+          <li>一度に3口</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <h3>DrawWise Pro</h3>
+        <div class="price">買い切り（サブスクリプションなし）</div>
+        <ul>
+          <li>すべての戦略とすべての分析</li>
+          <li>一度に最大10口</li>
+          <li>ラッキーナンバーと除外する数字</li>
+          <li>数学モードと複式</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>アプリの対応言語</h2>
+    <p class="app-langs">Français · English · Deutsch · Español · Português · Italiano · Nederlands · Català</p>
+  </section>
+
+  <section>
+    <h2>配信状況</h2>
+    <div class="stores">
+      <div class="store-col">
+        <h3>Google Play</h3>
+        <span class="store-note soon">近日公開</span>
+      </div>
+      <div class="store-col">
+        <h3>App Store</h3>
+        <span class="store-note soon">近日公開</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="app-foot">
+    <div>お問い合わせ：<a href="mailto:drawwise@brainboiled.com">drawwise@brainboiled.com</a></div>
+    <div class="links">
+      <a href="/drawwise/privacy/">プライバシーポリシー</a>
+      <a href="/drawwise/terms/">利用規約</a>
+      <a href="/drawwise/delete-account/">データの削除</a>
+    </div>
+  </footer>
   <p style="text-align:center"><a class="back" href="/ja/">← BrainBoiled のアプリ一覧</a></p>
 </main>
 <footer class="site-foot"><div class="wrap"><a href="/ja/"><img src="/assets/brand/brainboiled-logo-horizontal.png" alt="BrainBoiled" width="110" height="28"></a><nav><a href="mailto:contact@brainboiled.com">お問い合わせ</a></nav><span>© 2026 BrainBoiled</span></div></footer>

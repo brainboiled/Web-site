@@ -4,7 +4,7 @@ Sortie : tools/legal/<appli>/terms.<langue>.html et delete-account.<langue>.html
 (publiées ensuite par tools/build.py sous /<appli>/<langue>/terms/ et /delete-account/).
 Usage : python3 tools/legal/make_terms.py
 """
-import html, os, sys
+import html, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -27,6 +27,12 @@ def privacy_href(slug, lang):
     return f'/{slug}/' + ('' if l == 'en' else f'{l}/') + 'privacy/'
 
 
+def updated(slug, lang):
+    """date de mise à jour : celle des pages communes, ou le jour propre à l'appli (A[slug]['day'])"""
+    u = C[lang]['updated']
+    return re.sub(r'(?<!\d)26(?!\d)', A[slug]['day'], u) if A[slug].get('day') else u
+
+
 def terms(slug, lang):
     c, a, p = C[lang], A[slug], A[slug]['L'][lang]
     app = APP_NAMES[slug]
@@ -34,7 +40,7 @@ def terms(slug, lang):
     mail = f'<a href="mailto:{a["email"]}">{a["email"]}</a>'
     href = privacy_href(slug, lang)
     priv = f'<a href="{href}">{e(c["privacy_word"])}</a>' if href else e(c['privacy_word'])
-    out = [f'<h1>{f(c["t_title"])}</h1>', f'<div class="updated">{e(c["updated"])}</div>',
+    out = [f'<h1>{f(c["t_title"])}</h1>', f'<div class="updated">{e(updated(slug, lang))}</div>',
            f'<h2>{e(c["t_accept_h"])}</h2>', f'<p>{f(c["t_accept"])}</p>',
            f'<h2>{e(c["t_app_h"])}</h2>', f'<p>{e(p["desc"])}</p>',
            f'<h2>{e(c["t_price_h"])}</h2>',
@@ -57,8 +63,8 @@ def delete(slug, lang):
     app = APP_NAMES[slug]
     f = lambda s, **k: e(s.format(app=app, **k))
     mail = f'<a href="mailto:{a["email"]}">{a["email"]}</a>'
-    out = [f'<h1>{f(c["d_title"])}</h1>', f'<div class="updated">{e(c["updated"])}</div>',
-           f'<p>{f(c["d_intro"], data=p["data"])}</p>',
+    out = [f'<h1>{f(c["d_title"])}</h1>', f'<div class="updated">{e(updated(slug, lang))}</div>',
+           f'<p>{f(p.get("d_intro") or c["d_intro"], data=p["data"])}</p>',
            f'<h2>{e(c["d_how_h"])}</h2>']
     if p.get('keep'):
         out.append(f'<p>{e(p["keep"])}</p>')

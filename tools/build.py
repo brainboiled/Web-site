@@ -4,25 +4,29 @@
     python3 tools/build.py [chemin/vers/flowday-legal]
 
 - Accueil BrainBoiled en 9 langues (/, /fr/, /de/ …)
-- Page d'attente pour chaque appli pas encore publiée (/<appli>/, /<appli>/fr/ …)
+- Page de chaque appli (/<appli>/, /<appli>/fr/ …) d'après tools/apps/<appli>.py : dans les 9 langues du site,
+  plus les langues propres à l'appli (PAGE['extra'], ex. MorseTree en russe, DrawWise en catalan)
 - Migration du site FlowDay (dépôt flowday-legal) vers /flowday/, si son chemin est donné
+  (seules ses conditions et sa page de suppression en restent : la page de l'appli est générée)
 - Pages légales des applis : tools/legal/<appli>/<privacy|terms|delete-account>.<langue>.html
   -> /<appli>/<page>/ (anglais) et /<appli>/<langue>/<page>/
   (conditions et suppression générées par tools/legal/make_terms.py)
 - sitemap.xml
 
 Tout est statique (GitHub Pages). La mise en forme vient de /assets/css/brainboiled.css.
-Les pages d'appli « à la main » (comme /flowday/) ne sont pas écrasées : une appli
-marquée own_pages=True dans OWN_PAGES n'a pas de page d'attente générée.
+Une appli sans module dans tools/apps/ garde une page d'attente « Bientôt » (build_placeholders).
 """
 import os, re, sys, html
 from i18n import LANGS, LANG_NAMES, SITE, CONTACT, HOME, APPS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OWN_PAGES = {"flowday"}  # applis qui ont déjà leurs propres pages
-# Langues supplémentaires, pour les seules politiques de confidentialité des applis traduites
-# au-delà des 9 langues du site (MorseTree). Le bandeau et le pied de page restent en anglais.
+from apps import PAGES, LABELS as APP_LABELS, ENDONYMS
+OWN_PAGES = set(PAGES)  # applis qui ont leur vraie page (tools/apps/<appli>.py) : pas de page d'attente
+# Langues des applis au-delà des 9 langues du site (MorseTree, DrawWise) : page de l'appli et pages légales.
+# Le bandeau et le pied de page communs restent en anglais.
 EXTRA_LANGS = ["ru", "el", "bg", "id", "fi", "ca", "sv", "da", "nb"]
+# Pages légales reprises de l'ancien site (FlowDay) : /<appli>/<langue>/<page>/ dans les 9 langues
+MIGRATED_LEGAL = {"flowday": ["terms", "delete-account"]}
 LANG_NAMES = dict(LANG_NAMES, ru="Русский", el="Ελληνικά", bg="Български", id="Bahasa Indonesia",
                   fi="Suomi", ca="Català", sv="Svenska", da="Dansk", nb="Norsk bokmål")
 ALL_LANGS = LANGS + EXTRA_LANGS
@@ -202,6 +206,111 @@ def build_placeholders():
             write(f"{s}/{lp(lang)}index.html", page)
 
 
+# ---------------------------------------------------------------- pages des applis
+def build_app_pages():
+    for a in APPS:
+        s = a["slug"]
+        if s not in PAGES:
+            continue
+        P = PAGES[s]
+        page_langs = LANGS + [l for l in P["extra"] if l not in LANGS]
+        missing = [l for l in page_langs if l not in P["L"] or l not in APP_LABELS]
+        assert not missing, f"{s} : textes manquants pour {missing}"
+        paths = {l: f"/{s}/{lp(l)}" for l in page_langs}
+        langs_line = " · ".join(ENDONYMS[l] for l in P["langs"])
+        for lang in page_langs:
+            T, C = P["L"][lang], APP_LABELS[lang]
+            assert len(T["features"]) == len(P["emoji"]), (s, lang)
+            e = lambda t: html.escape(t, quote=False).replace("« ", "«\u00a0").replace(" »", "\u00a0»")
+            kind = a["kind"].get(lang)
+            title = f"{a['name']} — {kind or T['tagline']}"
+            note = a.get("note", {}).get(lang) or (a.get("note", {}).get("en") if a.get("note") else None)
+            feats = "\n".join(f'      <div class="card"><span class="emoji">{em}</span>{e(t)}</div>'
+                              for em, t in zip(P["emoji"], T["features"]))
+            li = lambda items: "\n".join(f"          <li>{e(x)}</li>" for x in items)
+            paid_line = C["once"] if P["paid"] == "once" else C["sub"]
+            if P["trial"]:
+                paid_line += " · " + C["trial"]
+
+            def store(name, url):
+                inner = (f'<a class="store-note" href="{url}">{C["now"]}</a>' if url
+                         else f'<span class="store-note soon">{C["soon"]}</span>')
+                return f'      <div class="store-col">\n        <h3>{name}</h3>\n        {inner}\n      </div>'
+            links = [(legal_path(s, lang, k), LABELS[k].get(lang, LABELS[k]["en"])) for k in LEGAL_KINDS]
+            links = "\n      ".join(f'<a href="{p}">{t}</a>' for p, t in links if p)
+            intro = "\n    ".join(f"<p>{e(x)}</p>" for x in T["intro"])
+            base = f'\n    <p class="baseline">{e(T["baseline"])}</p>' if T.get("baseline") else ""
+            note_html = f'\n  <p class="app-note">{e(note)}</p>' if note else ""
+            home = f"/{lp(lang)}" if lang in LANGS else "/"
+            page = head(lang, title, T["tagline"], f"/{s}/{lp(lang)}", paths, app=s) + f"""
+<body data-app="{s}" class="app-page">
+{topbar(lang, paths, app=s)}
+<main class="wrap narrow">
+  <header class="app-hero">
+    <img class="logo" src="/assets/apps/{s}-icon-192.png" alt="" width="104" height="104">
+    <h1>{a['name']}</h1>
+    <p class="tagline">{e(T['tagline'])}</p>{base}
+  </header>{note_html}
+
+  <section>
+    {intro}
+  </section>
+
+  <section>
+    <h2>{C['features']}</h2>
+    <div class="features">
+{feats}
+    </div>
+  </section>
+
+  <section>
+    <h2>{C['plans']}</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>{C['free']}</h3>
+        <div class="price">{e(T.get('free_line') or C['free_line'])}</div>
+        <ul>
+{li(T['free'])}
+        </ul>
+      </div>
+      <div class="plan pro">
+        <h3>{e(T['product'])}</h3>
+        <div class="price">{paid_line}</div>
+        <ul>
+{li(T['paid'])}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>{C['langs']}</h2>
+    <p class="app-langs">{langs_line}</p>
+  </section>
+
+  <section>
+    <h2>{C['avail']}</h2>
+    <div class="stores">
+{store('Google Play', P['play'])}
+{store('App Store', P['appstore'])}
+    </div>
+  </section>
+
+  <footer class="app-foot">
+    <div>{C['contact']}{' : ' if lang == 'fr' else ('：' if lang == 'ja' else ': ')}<a href="mailto:{s}@brainboiled.com">{s}@brainboiled.com</a></div>
+    <div class="links">
+      {links}
+    </div>
+  </footer>
+  <p style="text-align:center"><a class="back" href="{home}">{H('back_home', lang)}</a></p>
+</main>
+{site_foot(lang, app=s)}
+</body>
+</html>
+"""
+            write(f"{s}/{lp(lang)}index.html", page)
+
+
 # ---------------------------------------------------------------- politiques de confidentialité
 LEGAL_DIR = os.path.join(ROOT, "tools", "legal")
 PRIVACY_LABEL = {
@@ -233,6 +342,8 @@ def legal_langs(slug, kind="privacy"):
 
 def legal_path(slug, lang, kind="privacy"):
     """chemin de la page dans la langue demandée, sinon en anglais"""
+    if kind in MIGRATED_LEGAL.get(slug, []):
+        return f"/{slug}/{lp(lang) if lang in LANGS else ''}{kind}/"
     langs = legal_langs(slug, kind)
     if not langs:
         return None
@@ -242,6 +353,11 @@ def legal_path(slug, lang, kind="privacy"):
 
 def privacy_path(slug, lang):
     return legal_path(slug, lang, "privacy")
+
+
+def app_page_langs(slug):
+    """langues dans lesquelles la page de l'appli existe"""
+    return LANGS + (PAGES[slug]["extra"] if slug in PAGES else [])
 
 
 def build_legal():
@@ -259,7 +375,7 @@ def build_legal():
 <body data-app="{s}" class="app-page legal">
 {topbar(lang, paths, app=s)}
 <main class="wrap">
-  <a class="back" href="/{s}/{lp(lang) if lang in LANGS else ''}">← {a['name']}</a>
+  <a class="back" href="/{s}/{lp(lang) if lang in app_page_langs(s) else ''}">← {a['name']}</a>
 {body}</main>
 {site_foot(lang, app=s)}
 </body>
@@ -273,7 +389,7 @@ FD_PAGES = ["", "privacy/", "terms/", "delete-account/"]
 
 
 def migrate_flowday(src):
-    for sub in FD_PAGES:
+    for sub in FD_PAGES[1:]:  # la page de l'appli est générée par build_app_pages
         paths = {l: f"/flowday/{lp(l)}{sub}" for l in LANGS}
         for lang in LANGS:
             f = os.path.join(src, lp(lang), sub, "index.html")
@@ -308,12 +424,13 @@ def sitemap():
 if __name__ == "__main__":
     build_home()
     build_placeholders()
+    build_app_pages()
     build_legal()
     if len(sys.argv) > 1:
         migrate_flowday(sys.argv[1])
     else:
         # garder les pages FlowDay déjà migrées dans le sitemap
-        for sub in FD_PAGES:
+        for sub in FD_PAGES[1:]:
             for lang in LANGS:
                 URLS.append(f"/flowday/{lp(lang)}{sub}")
     sitemap()

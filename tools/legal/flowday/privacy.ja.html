@@ -1,8 +1,8 @@
 <h1>FlowDay プライバシーポリシー</h1>
 
-<div class="updated">最終更新日：2026年11月20日</div>
+<div class="updated">最終更新日：2026年12月1日</div>
 
-<p>FlowDay は、BrainBoiled（brainboiled.com）が提供する Android・iOS 向けのビジュアル型1日プランナーです。このページでは、アプリがお客様のデータをどう扱うかを説明します。要するに、アカウントなしで使う場合、すべてのデータは端末内に残ります。任意の Pro 機能（Google 連携）を使うと、お客様の操作に応じて、アクティビティがお客様自身の Google アカウントに送られます。BrainBoiled はサーバーを持たず、お客様のデータを一切受け取りません。</p>
+<p>FlowDay は、BrainBoiled（brainboiled.com）が提供する Android・iOS 向けのビジュアル型1日プランナーです。このページでは、アプリがお客様のデータをどう扱うかを説明します。要するに、アカウントなしで使う場合、すべてのデータは端末内に残ります。任意の Pro 機能を使うと、お客様の操作に応じて、アクティビティがお客様自身のアカウントに送られます（Android では Google、iPhone では iCloud と iPhone のカレンダー）。BrainBoiled はサーバーを持たず、お客様のデータを一切受け取りません。</p>
 
 <h2>端末に残るもの</h2>
 
@@ -13,13 +13,13 @@
   <li>Pro サブスクリプションの状態</li>
 </ul>
 
-<p>これらはアプリ専用の領域に保存されます。Android では、ホーム画面ウィジェットに現在のアクティビティが表示されます。端末のバックアップが有効な場合、システム（Android または iOS）がこれらを個人用バックアップに含めることがあり、Google または Apple が独自の規則で管理します。</p>
+<p>これらはアプリ専用の領域に保存されます。ホーム画面ウィジェット（Android・iPhone）に現在のアクティビティが表示されます。iPhone では、FlowDay とウィジェットが端末内で共有する領域からアクティビティを読み取ります。端末のバックアップが有効な場合、システム（Android または iOS）がこれらを個人用バックアップに含めることがあり、Google または Apple が独自の規則で管理します。</p>
 
 <h2>通知とアラーム</h2>
 
-<p>リマインダーとアラームは端末上で予約され、どのサーバーも経由しません。Android では、通知の送信、正確なアラームの予約、全画面でのアラーム表示、そして同意いただいた場合はリマインダーを時間どおりに届けるためのバッテリー最適化の除外を求めます。音声ファイルへのアクセスはアラーム音の選択にのみ使います。iOS では通知の送信の許可を求めます。これらの許可は端末の設定からいつでも取り消せます。</p>
+<p>リマインダーとアラームは端末上で予約され、どのサーバーも経由しません。Android では、通知の送信、正確なアラームの予約、全画面でのアラーム表示、そして同意いただいた場合はリマインダーを時間どおりに届けるためのバッテリー最適化の除外を求めます。音声ファイルへのアクセスはアラーム音の選択にのみ使います。iPhone では通知の送信の許可を求め、iOS 26 以降はサイレントモードでも鳴るアラーム（AlarmKit）の予約の許可も求めます。その際、アクティビティの名前と絵文字がロック画面に表示されます。iOS 26 より前では、アラームは「即時通知」として届きます。これらの許可は端末の設定からいつでも取り消せます。</p>
 
-<h2>Google 連携の Pro 機能（任意）</h2>
+<h2>Google 連携の Pro 機能（Android、任意）</h2>
 
 <p>Google アカウントでログインすると、FlowDay は設定画面に表示するためのお名前とメールアドレス、および次の2つのサービスへのアクセスを Google から受け取ります。</p>
 
@@ -29,6 +29,17 @@
 </ul>
 
 <p>これらのデータは暗号化（HTTPS）されて端末から Google へ直接送られ、BrainBoiled は受け取りません。利用は Google API サービスのユーザーデータに関するポリシー（限定的使用の要件を含む）に従います。Google による処理は Google のプライバシーポリシーに従います：<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></p>
+
+<h2>iPhone の Pro 機能：iCloud とカレンダー（任意）</h2>
+
+<p>iPhone 版は Google のサービスを一切使わず、ログインも求めません。</p>
+
+<ul>
+  <li><strong>iCloud</strong>：アクティビティと設定のバックアップを、お客様の Apple アカウント内の FlowDay 専用の iCloud 領域に保存し、同じアカウントの新しい iPhone で復元します。FlowDay は iCloud 内のほかのファイルを見ることはできません。</li>
+  <li><strong>iPhone のカレンダー</strong>：オンにすると、FlowDay はカレンダーへのアクセスを求め、「FlowDay」という名前のカレンダーを作成して、アクティビティと移動をコピーします。ほかのカレンダーを読んだり変更したりはしません。このカレンダーの共有は、カレンダー App から Apple の iCloud 共有で行います。</li>
+</ul>
+
+<p>これらのデータは暗号化されて iPhone から Apple に送られます。BrainBoiled は受け取りません。Apple による処理は Apple のプライバシーポリシーに従います：<a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></p>
 
 <h2>ICS エクスポート</h2>
 
@@ -55,6 +66,8 @@
   <li>Google ドライブのバックアップ：「設定 &gt; データを削除」で消去されます。Google ドライブの「設定 &gt; アプリの管理」から FlowDay の非表示データを削除することもできます。</li>
   <li>「FlowDay」カレンダー：削除するまで Google カレンダーに残ります。共有はアプリまたは Google カレンダーで解除できます。</li>
   <li>Google アカウントへの FlowDay のアクセス：<a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a> で取り消せます。</li>
+  <li>iCloud のバックアップ（iPhone）：設定 &gt; データを削除 で消去されます。iPhone の設定 &gt; [ユーザ名] &gt; iCloud &gt; ストレージを管理 &gt; FlowDay からも削除できます。</li>
+  <li>「FlowDay」カレンダー（iPhone）：設定 &gt; データを削除 で削除されます。カレンダー App から削除することもでき、アクセスは iPhone の設定 &gt; FlowDay &gt; カレンダー で取り消せます。</li>
 </ul>
 
 <h2>対象年齢</h2>

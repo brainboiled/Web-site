@@ -9,12 +9,14 @@ config.json : {
   "captions": {"fr": [["titre", "sous-titre"], ...], ...}
 }
 Produit, pour chaque langue : play/<lang>/N.jpg (1080x1920), apple/<lang>/N.png (1320x2868),
-et ipad/<lang>/N.png (2064x2752) si on passe 'ipad' en 4e argument (captures rendues au format tablette).
+ipad/<lang>/N.png (2064x2752), tab7/<lang>/N.jpg (1200x1920) et tab10/<lang>/N.jpg (1600x2560)
+si on les passe en 4e argument (captures rendues au format tablette, SHOT_W/SHOT_H/SHOT_DPR du test).
 """
 import json, os, sys
 from PIL import Image, ImageDraw, ImageFont
 
-SIZES = {'play': (1080, 1920), 'apple': (1320, 2868), 'ipad': (2064, 2752)}
+SIZES = {'play': (1080, 1920), 'apple': (1320, 2868), 'ipad': (2064, 2752),
+         'tab7': (1200, 1920), 'tab10': (1600, 2560)}  # tablettes Google Play (7 et 10 pouces)
 
 
 def fit(d, text, path, size, maxw, minsize=28):
@@ -96,7 +98,7 @@ def main(cfg_path, shots_dir, out, stores='play,apple'):
                 o = os.path.join(out, store, lang)
                 os.makedirs(o, exist_ok=True)
                 im = compose(cfg, src, t, sub, size, ja, lang)
-                if store == 'play':
+                if store in ('play', 'tab7', 'tab10'):
                     im.save(os.path.join(o, f'{i + 1}.jpg'), quality=92)
                 else:
                     im.save(os.path.join(o, f'{i + 1}.png'), optimize=True)

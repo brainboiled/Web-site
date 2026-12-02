@@ -117,6 +117,17 @@ def main(repo, visuels, out):
             s = os.path.join(visuels, 'play', lg, f'{i}.jpg')
             check_image(s, (1080, 1920))
             shutil.copy(s, os.path.join(sd, f'{i}.jpg'))
+        # Tablettes 7 et 10 pouces (captures rendues au format tablette).
+        for tab, size, name in (('tab7', (1200, 1920), 'captures-tablette-7'),
+                                ('tab10', (1600, 2560), 'captures-tablette-10')):
+            if not os.path.isdir(os.path.join(visuels, tab)):
+                continue
+            td = os.path.join(d, name)
+            os.makedirs(td)
+            for i in range(1, n_shots + 1):
+                s = os.path.join(visuels, tab, lg, f'{i}.jpg')
+                check_image(s, size)
+                shutil.copy(s, os.path.join(td, f'{i}.jpg'))
     notes_all = '\n'.join(f'<{lc}>\n{v["play"]["notes"]}\n</{lc}>' for lc, v in L.items())
     write(os.path.join(gp, 'commun', 'notes-de-version-toutes-langues.txt'), notes_all)
     langs_list = ', '.join(f'`{lc}`' for lc in L if lc != k['default_lang']) or 'aucune'
@@ -136,6 +147,7 @@ Langue par défaut : {LANG_NAME[k['default_lang']]} (`{k['default_lang']}`). Aut
    - Icône : `commun/icone-512x512.png`
    - Image de présentation : `image-presentation-1024x500.png` du dossier de la langue
    - Captures d'écran du téléphone : `captures-telephone/1.jpg` à `{n_shots}.jpg`, dans l'ordre
+   - Captures tablette 7 et 10 pouces : `captures-tablette-7/` et `captures-tablette-10/` (mêmes écrans, format tablette)
 5. **Traductions** (même page, *Gérer les traductions > Ajouter vos propres traductions*) : coche toutes les langues de la liste ci-dessus, puis pour chacune colle les trois textes de son `fiche.txt` et envoie ses visuels (*Éléments graphiques localisés*).
 6. **Monétisation** : {('créer le produit intégré `' + k['iap']['id'] + '` (' + k['iap']['type'] + '), avec son prix.') if k.get('iap') else 'aucun produit intégré.'}
 7. **Tests** : piste de test fermé, App Bundle signé : `{k['build_play']}` → `build/app/outputs/bundle/release/app-release.aab`. Les notes de version de toutes les langues, au format attendu par la console, sont dans `commun/notes-de-version-toutes-langues.txt` (à coller tel quel).
@@ -182,15 +194,20 @@ Les captures sont des rendus réels de l'appli (code de l'appli exécuté avec d
             continue
         d = os.path.join(ap, APPLE_LOCALE[lc])
         p = v['apple']
-        write(os.path.join(d, '1-nom.txt'), p['name'])
-        write(os.path.join(d, '2-sous-titre.txt'), p['subtitle'])
-        write(os.path.join(d, '3-texte-promotionnel.txt'), p['promo'])
-        write(os.path.join(d, '4-description.txt'), p['description'])
-        write(os.path.join(d, '5-mots-cles.txt'), p['keywords'])
-        write(os.path.join(d, '6-nouveautes.txt'), p['whatsnew'])
+        # Un seul fichier par langue avec tous les textes de la fiche
+        # (demande d'Easydore, 2 déc. 2026).
+        def sec(t, txt, mx=None):
+            n = f' ({len(txt)}/{mx})' if mx else ''
+            return f'{t}{n}\n{txt}\n\n'
+        fiche = (sec('NOM', p['name'], 30) + sec('SOUS-TITRE', p['subtitle'], 30)
+                 + sec('TEXTE PROMOTIONNEL', p['promo'], 170)
+                 + sec('DESCRIPTION', p['description'], 4000)
+                 + sec('MOTS-CLÉS', p['keywords'], 100)
+                 + sec('NOUVEAUTÉS', p['whatsnew'], 4000))
         if 'iap_name' in p:
-            write(os.path.join(d, 'achat-nom.txt'), p['iap_name'])
-            write(os.path.join(d, 'achat-description.txt'), p['iap_desc'])
+            fiche += (sec('ACHAT INTÉGRÉ — NOM AFFICHÉ', p['iap_name'], 30)
+                      + sec('ACHAT INTÉGRÉ — DESCRIPTION', p['iap_desc'], 45))
+        write(os.path.join(d, 'fiche.txt'), fiche.rstrip('\n') + '\n')
         lg = shots_lang(lc, v)
         sd = os.path.join(d, 'captures-iphone-6.9')
         os.makedirs(sd)
@@ -228,13 +245,11 @@ Langue principale : {LANG_NAME[k['default_lang']]}. Localisations : {loc_list}.
 2. **Informations sur l'app** : catégories, URL de confidentialité, copyright, droits sur le contenu (`commun/informations-generales.md`).
 3. **Confidentialité de l'app** : `commun/reponses-formulaires.md`.
 4. **Prix et disponibilité** : {k['price']}.
-{'5. **Achats intégrés** : créer `' + k['iap']['id'] + '` (' + k['iap']['type'] + '), nom et description de chaque langue dans `achat-nom.txt` et `achat-description.txt`, capture de revue `commun/achat-capture-revue.png`. Image de l\'achat (section *Image* ou *App Store Promotion*) : `commun/achat-image-promo-1024x1024.png`, une seule image sans texte pour tous les pays, différente de l\'icône comme l\'exige Apple.' if k.get('iap') else '5. **Achats intégrés** : aucun.'}
+{'5. **Achats intégrés** : créer `' + k['iap']['id'] + '` (' + k['iap']['type'] + '), nom et description de chaque langue dans les sections ACHAT INTÉGRÉ de son `fiche.txt`, capture de revue `commun/achat-capture-revue.png`. Image de l\'achat (section *Image* ou *App Store Promotion*) : `commun/achat-image-promo-1024x1024.png`, une seule image sans texte pour tous les pays, différente de l\'icône comme l\'exige Apple.' if k.get('iap') else '5. **Achats intégrés** : aucun.'}
 6. **Page de version 1.0**, pour chaque langue (menu des langues en haut à droite), avec le dossier de la langue :
-   - Texte promotionnel : `3-texte-promotionnel.txt` (170 max, modifiable sans nouvelle version)
-   - Description : `4-description.txt`
-   - Mots-clés : `5-mots-cles.txt` (100 max, virgules sans espace)
-   - Nom et sous-titre : `1-nom.txt`, `2-sous-titre.txt` (30 max chacun ; ils sont dans *Informations sur l'app*)
-   - Nouveautés : `6-nouveautes.txt` (le champ n'apparaît qu'à partir de la 2e version)
+   - Tous les textes sont dans `fiche.txt`, une section par champ avec le nombre de caractères utilisés :
+     texte promotionnel (170 max, modifiable sans nouvelle version), description, mots-clés (100 max, virgules sans espace),
+     nom et sous-titre (30 max chacun ; ils sont dans *Informations sur l'app*), nouveautés (le champ n'apparaît qu'à partir de la 2e version)
    - Captures iPhone 6,9 pouces : `captures-iphone-6.9/1.png` à `{n_shots}.png` (1320 × 2868) ; Apple les réduit pour les autres tailles d'iPhone
 {ipad_line}   - URL d'assistance et URL marketing : `commun/informations-generales.md`
 7. **Build** : choisir la compilation envoyée, répondre à la question sur le chiffrement (`commun/reponses-formulaires.md`).

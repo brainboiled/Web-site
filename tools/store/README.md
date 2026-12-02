@@ -32,6 +32,7 @@ cp /tmp/gold/<appli>/en_8_paywall.png /tmp/visuels/<appli>/paywall_en.png
 
 # 3. Dossier final (vérifie limites de caractères et tailles d'images)
 python3 tools/store/build_kit.py <dépôt> /tmp/visuels/<appli> /tmp/kit/<Appli>
+python3 tools/store/hero.py <dépôt> /tmp/gold/<appli> /tmp/kit/<Appli>   # en-tête + résultats de recherche App Store, 5244 × 2950
 ```
 
 ## Points à vérifier pour chaque appli
@@ -55,5 +56,5 @@ En test, Flutter n'a aucune police de secours : une police doit être chargée E
 
 ## Demandes d'Easydore pour les prochains kits (2 déc. 2026)
 
-- Google Play : **un seul fichier par langue**, `fiche.txt`, avec le titre, la description courte et la description complète (fait dans `build_kit.py`).
+- Google Play et App Store : **un seul fichier par langue**, `fiche.txt`, avec tous les textes de la fiche (Play : titre, description courte, description complète ; Apple : nom, sous-titre, texte promotionnel, description, mots-clés, nouveautés, nom et description de l'achat). Fait dans `build_kit.py`.
 - **Captures tablette 7 et 10 pouces** pour Google Play, simulées par le test de captures : rendre les mêmes écrans à une taille de tablette (7 po : 1200 × 1920 px ; 10 po : 1600 × 2560 px, portrait), cadrées comme les captures téléphone, dans `captures-tablette-7` et `captures-tablette-10` de chaque langue. À ajouter au test de chaque appli (taille d'écran passée en `--dart-define`) et à `compose.py` / `build_kit.py` à la prochaine génération.

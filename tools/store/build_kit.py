@@ -215,6 +215,10 @@ Les captures sont des rendus réels de l'appli (code de l'appli exécuté avec d
             s = os.path.join(visuels, 'apple', lg, f'{i}.png')
             check_image(s, (1320, 2868))
             rgb_copy(s, os.path.join(sd, f'{i}.png'))
+            # Emplacement iPhone 6,1 / 6,3 pouces (1206 × 2622), exigé par App Store Connect
+            s63 = os.path.join(d, 'captures-iphone-6.3', f'{i}.jpg')
+            os.makedirs(os.path.dirname(s63), exist_ok=True)
+            Image.open(s).convert('RGB').resize((1206, 2622), Image.LANCZOS).save(s63, quality=92)
         if has_ipad:
             sd = os.path.join(d, 'captures-ipad-13')
             os.makedirs(sd)
@@ -250,7 +254,8 @@ Langue principale : {LANG_NAME[k['default_lang']]}. Localisations : {loc_list}.
    - Tous les textes sont dans `fiche.txt`, une section par champ avec le nombre de caractères utilisés :
      texte promotionnel (170 max, modifiable sans nouvelle version), description, mots-clés (100 max, virgules sans espace),
      nom et sous-titre (30 max chacun ; ils sont dans *Informations sur l'app*), nouveautés (le champ n'apparaît qu'à partir de la 2e version)
-   - Captures iPhone 6,9 pouces : `captures-iphone-6.9/1.png` à `{n_shots}.png` (1320 × 2868) ; Apple les réduit pour les autres tailles d'iPhone
+   - Captures iPhone 6,9 pouces : `captures-iphone-6.9/1.png` à `{n_shots}.png` (1320 × 2868) ; emplacement 6,9 pouces
+   - Captures iPhone 6,1 / 6,3 pouces (obligatoires) : `captures-iphone-6.3/1.jpg` à `{n_shots}.jpg` (1206 × 2622)
 {ipad_line}   - URL d'assistance et URL marketing : `commun/informations-generales.md`
 7. **Build** : choisir la compilation envoyée, répondre à la question sur le chiffrement (`commun/reponses-formulaires.md`).
 8. **Classification par âge** et **informations pour la revue** : `commun/reponses-formulaires.md`, notes à coller : `commun/notes-revue.txt`.

@@ -100,10 +100,13 @@ def main(repo, visuels, out):
     for lc, v in L.items():
         d = os.path.join(gp, lc)
         p = v['play']
-        write(os.path.join(d, '1-titre.txt'), p['title'])
-        write(os.path.join(d, '2-description-courte.txt'), p['short'])
-        write(os.path.join(d, '3-description-complete.txt'), p['full'])
-        write(os.path.join(d, '4-notes-de-version.txt'), p['notes'])
+        # Un seul fichier par langue avec les trois textes de la fiche
+        # (demande d'Easydore, 2 déc. 2026), puis les notes à part.
+        write(os.path.join(d, 'fiche.txt'),
+              f"TITRE ({len(p['title'])}/30)\n{p['title']}\n\n"
+              f"DESCRIPTION COURTE ({len(p['short'])}/80)\n{p['short']}\n\n"
+              f"DESCRIPTION COMPLÈTE ({len(p['full'])}/4000)\n{p['full']}\n")
+        write(os.path.join(d, 'notes-de-version.txt'), p['notes'])
         lg = shots_lang(lc, v)
         fp = os.path.join(repo, a['feature_lang'].format(lang=lg))
         rgb_copy(fp if os.path.exists(fp) else os.path.join(repo, a['feature']),
@@ -129,13 +132,11 @@ Langue par défaut : {LANG_NAME[k['default_lang']]} (`{k['default_lang']}`). Aut
 2. **Contenu de l'application** (menu *Règles et programmes > Contenu de l'application*) : suivre `commun/reponses-formulaires.md` (politique de confidentialité, accès, annonces, classification, public cible, sécurité des données).
 3. **Paramètres du Store** : `commun/coordonnees-et-categorie.md`.
 4. **Fiche principale du Play Store** (langue par défaut, dossier `{k['default_lang']}/`) :
-   - Nom : `1-titre.txt` (30 caractères max)
-   - Description courte : `2-description-courte.txt` (80 max)
-   - Description complète : `3-description-complete.txt` (4000 max)
+   - Nom, description courte et description complète : les trois sections de `fiche.txt` (30, 80 et 4000 caractères max ; le nombre utilisé est indiqué)
    - Icône : `commun/icone-512x512.png`
    - Image de présentation : `image-presentation-1024x500.png` du dossier de la langue
    - Captures d'écran du téléphone : `captures-telephone/1.jpg` à `{n_shots}.jpg`, dans l'ordre
-5. **Traductions** (même page, *Gérer les traductions > Ajouter vos propres traductions*) : coche toutes les langues de la liste ci-dessus, puis pour chacune colle ses trois textes et envoie ses visuels (*Éléments graphiques localisés*).
+5. **Traductions** (même page, *Gérer les traductions > Ajouter vos propres traductions*) : coche toutes les langues de la liste ci-dessus, puis pour chacune colle les trois textes de son `fiche.txt` et envoie ses visuels (*Éléments graphiques localisés*).
 6. **Monétisation** : {('créer le produit intégré `' + k['iap']['id'] + '` (' + k['iap']['type'] + '), avec son prix.') if k.get('iap') else 'aucun produit intégré.'}
 7. **Tests** : piste de test fermé, App Bundle signé : `{k['build_play']}` → `build/app/outputs/bundle/release/app-release.aab`. Les notes de version de toutes les langues, au format attendu par la console, sont dans `commun/notes-de-version-toutes-langues.txt` (à coller tel quel).
 8. **Production** : un compte développeur personnel créé après le 13 novembre 2023 doit d'abord faire tourner un test fermé avec au moins 12 testeurs pendant 14 jours.

@@ -52,3 +52,8 @@ python3 tools/store/build_kit.py <dépôt> /tmp/visuels/<appli> /tmp/kit/<Appli>
 ## Polices de test
 
 En test, Flutter n'a aucune police de secours : une police doit être chargée ET désignée. Les emoji (FlowDay) passent par `fontFamilyFallback: ['Noto Color Emoji']`, activé seulement avec `--dart-define=STORE_SHOTS=true`.
+
+## Demandes d'Easydore pour les prochains kits (2 déc. 2026)
+
+- Google Play : **un seul fichier par langue**, `fiche.txt`, avec le titre, la description courte et la description complète (fait dans `build_kit.py`).
+- **Captures tablette 7 et 10 pouces** pour Google Play, simulées par le test de captures : rendre les mêmes écrans à une taille de tablette (7 po : 1200 × 1920 px ; 10 po : 1600 × 2560 px, portrait), cadrées comme les captures téléphone, dans `captures-tablette-7` et `captures-tablette-10` de chaque langue. À ajouter au test de chaque appli (taille d'écran passée en `--dart-define`) et à `compose.py` / `build_kit.py` à la prochaine génération.

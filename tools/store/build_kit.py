@@ -100,13 +100,12 @@ def main(repo, visuels, out):
     for lc, v in L.items():
         d = os.path.join(gp, lc)
         p = v['play']
-        # Un seul fichier par langue avec les trois textes de la fiche
-        # (demande d'Easydore, 2 déc. 2026), puis les notes à part.
-        write(os.path.join(d, 'fiche.txt'),
-              f"TITRE ({len(p['title'])}/30)\n{p['title']}\n\n"
-              f"DESCRIPTION COURTE ({len(p['short'])}/80)\n{p['short']}\n\n"
-              f"DESCRIPTION COMPLÈTE ({len(p['full'])}/4000)\n{p['full']}\n")
-        write(os.path.join(d, 'notes-de-version.txt'), p['notes'])
+        # Un fichier par champ, numérotés dans l'ordre de la Play Console
+        # (Easydore, 2 déc. 2026 : plus rapide que chercher dans un fichier unique).
+        write(os.path.join(d, '1-titre.txt'), p['title'])
+        write(os.path.join(d, '2-description-courte.txt'), p['short'])
+        write(os.path.join(d, '3-description-complete.txt'), p['full'])
+        write(os.path.join(d, '4-notes-de-version.txt'), p['notes'])
         lg = shots_lang(lc, v)
         fp = os.path.join(repo, a['feature_lang'].format(lang=lg))
         rgb_copy(fp if os.path.exists(fp) else os.path.join(repo, a['feature']),
@@ -143,12 +142,12 @@ Langue par défaut : {LANG_NAME[k['default_lang']]} (`{k['default_lang']}`). Aut
 2. **Contenu de l'application** (menu *Règles et programmes > Contenu de l'application*) : suivre `commun/reponses-formulaires.md` (politique de confidentialité, accès, annonces, classification, public cible, sécurité des données).
 3. **Paramètres du Store** : `commun/coordonnees-et-categorie.md`.
 4. **Fiche principale du Play Store** (langue par défaut, dossier `{k['default_lang']}/`) :
-   - Nom, description courte et description complète : les trois sections de `fiche.txt` (30, 80 et 4000 caractères max ; le nombre utilisé est indiqué)
+   - Nom, description courte et description complète : `1-titre.txt`, `2-description-courte.txt`, `3-description-complete.txt` (30, 80 et 4000 caractères max)
    - Icône : `commun/icone-512x512.png`
    - Image de présentation : `image-presentation-1024x500.png` du dossier de la langue
    - Captures d'écran du téléphone : `captures-telephone/1.jpg` à `{n_shots}.jpg`, dans l'ordre
    - Captures tablette 7 et 10 pouces : `captures-tablette-7/` et `captures-tablette-10/` (mêmes écrans, format tablette)
-5. **Traductions** (même page, *Gérer les traductions > Ajouter vos propres traductions*) : coche toutes les langues de la liste ci-dessus, puis pour chacune colle les trois textes de son `fiche.txt` et envoie ses visuels (*Éléments graphiques localisés*).
+5. **Traductions** (même page, *Gérer les traductions > Ajouter vos propres traductions*) : coche toutes les langues de la liste ci-dessus, puis pour chacune colle ses trois fichiers texte numérotés et envoie ses visuels (*Éléments graphiques localisés*).
 6. **Monétisation** : {('créer le produit intégré `' + k['iap']['id'] + '` (' + k['iap']['type'] + '), avec son prix.') if k.get('iap') else 'aucun produit intégré.'}
 7. **Tests** : piste de test fermé, App Bundle signé : `{k['build_play']}` → `build/app/outputs/bundle/release/app-release.aab`. Les notes de version de toutes les langues, au format attendu par la console, sont dans `commun/notes-de-version-toutes-langues.txt` (à coller tel quel).
 8. **Production** : un compte développeur personnel créé après le 13 novembre 2023 doit d'abord faire tourner un test fermé avec au moins 12 testeurs pendant 14 jours.
@@ -194,20 +193,16 @@ Les captures sont des rendus réels de l'appli (code de l'appli exécuté avec d
             continue
         d = os.path.join(ap, APPLE_LOCALE[lc])
         p = v['apple']
-        # Un seul fichier par langue avec tous les textes de la fiche
-        # (demande d'Easydore, 2 déc. 2026).
-        def sec(t, txt, mx=None):
-            n = f' ({len(txt)}/{mx})' if mx else ''
-            return f'{t}{n}\n{txt}\n\n'
-        fiche = (sec('NOM', p['name'], 30) + sec('SOUS-TITRE', p['subtitle'], 30)
-                 + sec('TEXTE PROMOTIONNEL', p['promo'], 170)
-                 + sec('DESCRIPTION', p['description'], 4000)
-                 + sec('MOTS-CLÉS', p['keywords'], 100)
-                 + sec('NOUVEAUTÉS', p['whatsnew'], 4000))
+        # Un fichier par champ, numérotés dans l'ordre d'App Store Connect.
+        write(os.path.join(d, '1-nom.txt'), p['name'])
+        write(os.path.join(d, '2-sous-titre.txt'), p['subtitle'])
+        write(os.path.join(d, '3-texte-promotionnel.txt'), p['promo'])
+        write(os.path.join(d, '4-description.txt'), p['description'])
+        write(os.path.join(d, '5-mots-cles.txt'), p['keywords'])
+        write(os.path.join(d, '6-nouveautes.txt'), p['whatsnew'])
         if 'iap_name' in p:
-            fiche += (sec('ACHAT INTÉGRÉ — NOM AFFICHÉ', p['iap_name'], 30)
-                      + sec('ACHAT INTÉGRÉ — DESCRIPTION', p['iap_desc'], 45))
-        write(os.path.join(d, 'fiche.txt'), fiche.rstrip('\n') + '\n')
+            write(os.path.join(d, 'achat-nom.txt'), p['iap_name'])
+            write(os.path.join(d, 'achat-description.txt'), p['iap_desc'])
         lg = shots_lang(lc, v)
         sd = os.path.join(d, 'captures-iphone-6.9')
         os.makedirs(sd)
@@ -249,13 +244,14 @@ Langue principale : {LANG_NAME[k['default_lang']]}. Localisations : {loc_list}.
 2. **Informations sur l'app** : catégories, URL de confidentialité, copyright, droits sur le contenu (`commun/informations-generales.md`).
 3. **Confidentialité de l'app** : `commun/reponses-formulaires.md`.
 4. **Prix et disponibilité** : {k['price']}.
-{'5. **Achats intégrés** : créer `' + k['iap']['id'] + '` (' + k['iap']['type'] + '), nom et description de chaque langue dans les sections ACHAT INTÉGRÉ de son `fiche.txt`, capture de revue `commun/achat-capture-revue.png`. Image de l\'achat (section *Image* ou *App Store Promotion*) : `commun/achat-image-promo-1024x1024.png`, une seule image sans texte pour tous les pays, différente de l\'icône comme l\'exige Apple.' if k.get('iap') else '5. **Achats intégrés** : aucun.'}
+{'5. **Achats intégrés** : créer `' + k['iap']['id'] + '` (' + k['iap']['type'] + '), nom et description de chaque langue dans `achat-nom.txt` et `achat-description.txt`, capture de revue `commun/achat-capture-revue.png`. Image de l\'achat (section *Image* ou *App Store Promotion*) : `commun/achat-image-promo-1024x1024.png`, une seule image sans texte pour tous les pays, différente de l\'icône comme l\'exige Apple.' if k.get('iap') else '5. **Achats intégrés** : aucun.'}
 6. **Page de version 1.0**, pour chaque langue (menu des langues en haut à droite), avec le dossier de la langue :
-   - Tous les textes sont dans `fiche.txt`, une section par champ avec le nombre de caractères utilisés :
+   - Un fichier texte par champ, numérotés : `1-nom.txt`, `2-sous-titre.txt`, `3-texte-promotionnel.txt`, `4-description.txt`, `5-mots-cles.txt`, `6-nouveautes.txt` —
      texte promotionnel (170 max, modifiable sans nouvelle version), description, mots-clés (100 max, virgules sans espace),
      nom et sous-titre (30 max chacun ; ils sont dans *Informations sur l'app*), nouveautés (le champ n'apparaît qu'à partir de la 2e version)
-   - Captures iPhone 6,9 pouces : `captures-iphone-6.9/1.png` à `{n_shots}.png` (1320 × 2868) ; emplacement 6,9 pouces
    - Captures iPhone 6,1 / 6,3 pouces (obligatoires) : `captures-iphone-6.3/1.jpg` à `{n_shots}.jpg` (1206 × 2622)
+   - Captures iPhone 6,9 pouces (facultatives) : `captures-iphone-6.9/1.png` à `{n_shots}.png` (1320 × 2868)
+   - En-tête de page produit et résultats de recherche (facultatif) : `entete-et-recherche-5244x2950.png`, la même image aux deux emplacements
 {ipad_line}   - URL d'assistance et URL marketing : `commun/informations-generales.md`
 7. **Build** : choisir la compilation envoyée, répondre à la question sur le chiffrement (`commun/reponses-formulaires.md`).
 8. **Classification par âge** et **informations pour la revue** : `commun/reponses-formulaires.md`, notes à coller : `commun/notes-revue.txt`.

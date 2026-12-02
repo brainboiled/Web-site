@@ -56,5 +56,5 @@ En test, Flutter n'a aucune police de secours : une police doit être chargée E
 
 ## Demandes d'Easydore pour les prochains kits (2 déc. 2026)
 
-- Google Play et App Store : **un seul fichier par langue**, `fiche.txt`, avec tous les textes de la fiche (Play : titre, description courte, description complète ; Apple : nom, sous-titre, texte promotionnel, description, mots-clés, nouveautés, nom et description de l'achat). Fait dans `build_kit.py`.
+- Google Play et App Store : **un fichier par champ**, numérotés dans l'ordre de la console (Play : `1-titre.txt`… ; Apple : `1-nom.txt`…, `achat-nom.txt`, `achat-description.txt`). Le fichier unique `fiche.txt` a été essayé puis abandonné le 2 déc. 2026 : ouvrir un fichier est plus rapide que chercher la section.
 - **Captures tablette 7 et 10 pouces** pour Google Play, simulées par le test de captures : rendre les mêmes écrans à une taille de tablette (7 po : 1200 × 1920 px ; 10 po : 1600 × 2560 px, portrait), cadrées comme les captures téléphone, dans `captures-tablette-7` et `captures-tablette-10` de chaque langue. À ajouter au test de chaque appli (taille d'écran passée en `--dart-define`) et à `compose.py` / `build_kit.py` à la prochaine génération.

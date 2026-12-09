@@ -1,6 +1,6 @@
 # BrainBoiled — charte graphique
 
-Charte de l'éditeur **BrainBoiled** et règles communes à ses applis (FlowDay, Diafra, Origins, MorseTree, RingWise).
+Charte de l'éditeur **BrainBoiled** et règles communes à ses applis (FlowDay, Diafra, Origins, MorseTree, RingWise, DrawWise, PingWise, Origins Tech, Origins Kitchen).
 Les chartes détaillées de chaque appli sont dans `charte/<appli>/` et suivent toutes le même plan, celui de la charte Diafra.
 
 Source du logo : création Canva « Identité visuelle Brainboiled ». Les fichiers web en sont tirés (`assets/brand/`).
@@ -14,9 +14,9 @@ Source du logo : création Canva « Identité visuelle Brainboiled ». Les fichi
 - « brain » + « boiled » : un cerveau en ébullition, qui bouillonne d'idées.
 - Les adresses web et mail restent en minuscules (brainboiled.com).
 - Domaines : **brainboiled.com** (site) et **brainboiled.app** (redirige vers le .com).
-- Noms des applis, à écrire exactement ainsi, dans toutes les langues : **FlowDay**, **Diafra**, **Origins**, **MorseTree**, **RingWise**, **DrawWise**, **PingWise**.
-- Adresses mail (toutes redirigées vers la même boîte par Cloudflare Email Routing) : contact@brainboiled.com pour le studio, et une adresse par appli : flowday@, diafra@, origins@, morsetree@, ringwise@, drawwise@, pingwise@brainboiled.com. Chaque appli affiche la sienne sur son site et dans sa fiche Play Store.
-- Identifiants d'applis, Android et iOS : `com.BrainBoiled.<Appli>` (com.BrainBoiled.FlowDay, …Diafra, …Origins, …MorseTree, …RingWise, …DrawWise, …PingWise). FlowDay est republiée sous `com.BrainBoiled.FlowDay` : l'ancienne fiche `fr.flowday` n'est plus mise en avant nulle part sur le site.
+- Noms des applis, à écrire exactement ainsi, dans toutes les langues : **FlowDay**, **Diafra**, **Origins**, **MorseTree**, **RingWise**, **DrawWise**, **PingWise**, **Origins Tech**, **Origins Kitchen**.
+- Adresses mail (toutes redirigées vers la même boîte par Cloudflare Email Routing) : contact@brainboiled.com pour le studio, et une adresse par appli : flowday@, diafra@, origins@, morsetree@, ringwise@, drawwise@, pingwise@, originstech@, originskitchen@brainboiled.com. Chaque appli affiche la sienne sur son site et dans sa fiche Play Store.
+- Identifiants d'applis, Android et iOS : `com.BrainBoiled.<Appli>` (com.BrainBoiled.FlowDay, …Diafra, …Origins, …MorseTree, …RingWise, …DrawWise, …PingWise, …OriginsTech, …OriginsKitchen). FlowDay est republiée sous `com.BrainBoiled.FlowDay` : l'ancienne fiche `fr.flowday` n'est plus mise en avant nulle part sur le site.
 
 ## 2. La signature
 
@@ -130,6 +130,10 @@ Chaque appli a sa personnalité, mais toutes suivent les mêmes règles. C'est c
 | **RingWise** | Charbon `#161A20` | Orange mouche `#FF6A2B` | Crème carton `#F3F0E4` | Barlow Condensed Bold | Cible noire et crème, mouche orange |
 | **DrawWise** | Nuit `#0B1630` | Or étoile `#FFCA2E` | Rouge boule `#DE0214` | Barlow Condensed Bold | Boules 7, 14, 21 sur des barres, étoile dorée |
 | **PingWise** | Bleu nuit `#06125E` (appli : blanc) | Corail `#FF2D50` | Bleu vif `#0069FF` | Barlow Condensed Bold | Raquette corail à barres de stats, balle bleue |
+| **Origins Tech** | Paroi `#1C1108` | Cuivre `#E8894A` | Vert circuit `#9EC984` | Saira Stencil One / Rajdhani SemiBold | Roue dentée en matières successives (pierre, bois, cuivre, acier, circuit) autour d'un biface |
+| **Origins Kitchen** | Brun-noir `#110B07` | Laiton `#D9A65B` | Basilic `#8DB255` | IM Fell English | Toque, épi de blé et basilic dans un hublot de laiton |
+
+Origins Tech et Origins Kitchen sont de la famille Origins (même moteur, même disposition d'écran) : on garde le nom « Origins » suivi d'un mot, et chacun a son fond, sa signature et sa police. Le cuivre d'Origins Tech reste loin de l'orange de RingWise par son fond brun chaud et sa police au pochoir ; le laiton d'Origins Kitchen rappelle volontairement l'or d'Origins, sur un brun au lieu du bleu nuit.
 
 Les deux ors (Diafra et Origins) restent distincts : l'or de Diafra est vif et chaud sur un brun, celui d'Origins est patiné, sur un bleu nuit, avec une police à l'ancienne.
 

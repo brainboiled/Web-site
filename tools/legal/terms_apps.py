@@ -378,3 +378,99 @@ A['pingwise'] = {'email': 'pingwise@brainboiled.com', 'iap': True, 'day': '28', 
             del_extra=[("Sauvegarde Google Drive", "Si vous avez lancé la sauvegarde sur Google Drive ou l'essai gratuit, une copie de vos données personnelles (notes, carnet, matchs suivis, objectifs, matériel, profils) et la date de début de l'essai se trouvent dans un dossier caché de PingWise sur votre Drive. Pour l'effacer : dans Google Drive sur ordinateur, Paramètres > Gérer les applications > PingWise > Options > Supprimer les données d'application masquées. Vous pouvez aussi retirer l'accès depuis l'appli ou depuis votre compte Google."),
                        ("Essai gratuit et Block Store", "Pour que l'essai ne serve qu'une fois, sa date de début est aussi gardée dans Block Store, un espace des services Google Play qui conserve une petite donnée d'application après une réinstallation. Seule cette date y est enregistrée, et rien n'est transmis à BrainBoiled.")]),
 }}
+
+
+# ---- Origins Tech et Origins Kitchen : même moteur qu'Origins (sauvegarde Google Play Jeux sur Android, pas de
+# Game Center sur iPhone). Le paragraphe sur la sauvegarde et la note de suppression sont ceux d'Origins, au nom
+# près ; descriptions et produits propres à chaque jeu.
+_TK = {
+ 'originstech': dict(
+  fr=dict(desc="Origins Tech est un jeu éducatif : en partant des premières matières premières (pierre, bois, argile…), vous assemblez des éléments pour reconstruire les inventions humaines, des premiers outils aux technologies d'aujourd'hui.",
+          what="La version complète (le Moyen Âge et les époques suivantes)",
+          note=["Les explications sont courtes et simplifiées pour un jeu ; Origins Tech n'est pas un ouvrage de référence."],
+          data="votre partie, vos réglages et l'achat de la version complète"),
+  en=dict(desc="Origins Tech is an educational game: starting from the first raw materials (stone, wood, clay…), you combine elements to rebuild human inventions, from the first tools to today's technologies.",
+          what="The full version (the Middle Ages and the eras that follow)",
+          note=["The explanations are short and simplified for a game; Origins Tech is not a reference work."],
+          data="your game, your settings and whether the full version was purchased"),
+  es=dict(desc="Origins Tech es un juego educativo: partiendo de las primeras materias primas (piedra, madera, arcilla…), combinas elementos para reconstruir los inventos humanos, de las primeras herramientas a las tecnologías de hoy.",
+          what="La versión completa (la Edad Media y las épocas siguientes)",
+          note=["Las explicaciones son breves y simplificadas para un juego; Origins Tech no es una obra de referencia."],
+          data="tu partida, tus ajustes y la compra de la versión completa"),
+  pt=dict(desc="Origins Tech é um jogo educativo: partindo das primeiras matérias-primas (pedra, madeira, argila…), você combina elementos para reconstruir as invenções humanas, das primeiras ferramentas às tecnologias de hoje.",
+          what="A versão completa (a Idade Média e as épocas seguintes)",
+          note=["As explicações são curtas e simplificadas para um jogo; o Origins Tech não é uma obra de referência."],
+          data="sua partida, suas configurações e a compra da versão completa"),
+  de=dict(desc="Origins Tech ist ein lehrreiches Spiel: Ausgehend von den ersten Rohstoffen (Stein, Holz, Ton …) kombinierst du Elemente und baust die Erfindungen der Menschheit nach, von den ersten Werkzeugen bis zu den Technologien von heute.",
+          what="Die Vollversion (das Mittelalter und die folgenden Epochen)",
+          note=["Die Erklärungen sind kurz und für ein Spiel vereinfacht; Origins Tech ist kein Nachschlagewerk."],
+          data="dein Spielstand, deine Einstellungen und der Kauf der Vollversion"),
+  it=dict(desc="Origins Tech è un gioco educativo: partendo dalle prime materie prime (pietra, legno, argilla…), combini gli elementi per ricostruire le invenzioni umane, dai primi utensili alle tecnologie di oggi.",
+          what="La versione completa (il Medioevo e le epoche successive)",
+          note=["Le spiegazioni sono brevi e semplificate per un gioco; Origins Tech non è un'opera di riferimento."],
+          data="la tua partita, le impostazioni e l'acquisto della versione completa"),
+  nl=dict(desc="Origins Tech is een leerzaam spel: vanuit de eerste grondstoffen (steen, hout, klei…) combineer je elementen om de uitvindingen van de mens na te bouwen, van de eerste werktuigen tot de technologie van nu.",
+          what="De volledige versie (de middeleeuwen en de tijdperken daarna)",
+          note=["De uitleg is kort en voor een spel vereenvoudigd; Origins Tech is geen naslagwerk."],
+          data="je spel, je instellingen en de aankoop van de volledige versie"),
+  pl=dict(desc="Origins Tech to gra edukacyjna: zaczynając od pierwszych surowców (kamień, drewno, glina…), łączysz elementy, aby odtworzyć wynalazki ludzkości, od pierwszych narzędzi po dzisiejsze technologie.",
+          what="Pełna wersja (średniowiecze i kolejne epoki)",
+          note=["Objaśnienia są krótkie i uproszczone na potrzeby gry; Origins Tech nie jest dziełem źródłowym."],
+          data="stan gry, ustawienia i zakup pełnej wersji"),
+  ja=dict(desc="Origins Techは教育ゲームです。石、木、粘土などの最初の素材から要素を組み合わせ、最初の道具から現代の技術まで、人類の発明を組み立て直します。",
+          what="完全版（中世とそれ以降の時代）",
+          note=["解説はゲーム向けに短く簡略化しています。Origins Techは参考文献ではありません。"],
+          data="プレイ状況、設定、完全版の購入")),
+ 'originskitchen': dict(
+  fr=dict(desc="Origins Kitchen est un jeu de cuisine : en mélangeant des produits de base avec des ustensiles et des techniques, vous découvrez de vraies recettes, avec pourquoi elles marchent et d'où elles viennent.",
+          what="les packs de recettes (par pays ou par thème), achetés un par un",
+          note=["Les recettes sont données dans leur version traditionnelle, à titre indicatif : respectez les règles d'hygiène, les temps de cuisson et vos allergies ; Origins Kitchen n'est pas un ouvrage de diététique."],
+          data="votre partie, vos réglages, le style choisi et les packs achetés"),
+  en=dict(desc="Origins Kitchen is a cooking game: by mixing basic ingredients with tools and techniques, you discover real recipes, why they work and where they come from.",
+          what="the recipe packs (by country or theme), bought one at a time",
+          note=["Recipes are given in their traditional version, as a guide: follow food hygiene rules, cooking times and your allergies; Origins Kitchen is not a nutrition guide."],
+          data="your game, your settings, the chosen style and the packs purchased"),
+  es=dict(desc="Origins Kitchen es un juego de cocina: mezclando productos básicos con utensilios y técnicas, descubres recetas de verdad, por qué funcionan y de dónde vienen.",
+          what="los packs de recetas (por país o por tema), comprados uno a uno",
+          note=["Las recetas se dan en su versión tradicional, como orientación: respeta las normas de higiene, los tiempos de cocción y tus alergias; Origins Kitchen no es una guía de nutrición."],
+          data="tu partida, tus ajustes, el estilo elegido y los packs comprados"),
+  pt=dict(desc="Origins Kitchen é um jogo de cozinha: misturando produtos básicos com utensílios e técnicas, você descobre receitas de verdade, por que funcionam e de onde vêm.",
+          what="os pacotes de receitas (por país ou por tema), comprados um a um",
+          note=["As receitas são dadas na versão tradicional, como orientação: respeite as regras de higiene, os tempos de cozimento e suas alergias; o Origins Kitchen não é um guia de nutrição."],
+          data="sua partida, suas configurações, o estilo escolhido e os pacotes comprados"),
+  de=dict(desc="Origins Kitchen ist ein Kochspiel: Du mischst Grundzutaten mit Küchengeräten und Techniken und entdeckst echte Rezepte, warum sie gelingen und woher sie kommen.",
+          what="die Rezeptpakete (nach Land oder Thema), einzeln gekauft",
+          note=["Die Rezepte werden in ihrer traditionellen Form als Anhaltspunkt gegeben: Beachte Hygieneregeln, Garzeiten und deine Allergien; Origins Kitchen ist kein Ernährungsratgeber."],
+          data="dein Spielstand, deine Einstellungen, der gewählte Stil und die gekauften Pakete"),
+  it=dict(desc="Origins Kitchen è un gioco di cucina: mescolando prodotti di base con utensili e tecniche, scopri ricette vere, perché funzionano e da dove vengono.",
+          what="i pacchetti di ricette (per paese o per tema), acquistati uno alla volta",
+          note=["Le ricette sono date nella versione tradizionale, a titolo indicativo: rispetta le norme igieniche, i tempi di cottura e le tue allergie; Origins Kitchen non è una guida alimentare."],
+          data="la tua partita, le impostazioni, lo stile scelto e i pacchetti acquistati"),
+  nl=dict(desc="Origins Kitchen is een kookspel: door basisproducten te mengen met keukengerei en technieken ontdek je echte recepten, waarom ze werken en waar ze vandaan komen.",
+          what="de receptenpakketten (per land of thema), los gekocht",
+          note=["De recepten staan in hun traditionele versie, als richtlijn: volg de hygiëneregels, de bereidingstijden en let op je allergieën; Origins Kitchen is geen voedingsgids."],
+          data="je spel, je instellingen, de gekozen stijl en de gekochte pakketten"),
+  pl=dict(desc="Origins Kitchen to gra kulinarna: mieszając podstawowe produkty z przyborami i technikami, odkrywasz prawdziwe przepisy, dowiadujesz się, dlaczego się udają i skąd pochodzą.",
+          what="pakiety przepisów (według kraju lub tematu), kupowane pojedynczo",
+          note=["Przepisy podajemy w wersji tradycyjnej, orientacyjnie: przestrzegaj zasad higieny, czasów gotowania i uważaj na alergie; Origins Kitchen nie jest poradnikiem żywieniowym."],
+          data="stan gry, ustawienia, wybrany styl i kupione pakiety"),
+  ja=dict(desc="Origins Kitchenは料理ゲームです。基本の材料を調理道具や技法と組み合わせて、本物のレシピと、うまくいく理由、その由来を見つけます。",
+          what="レシピパック（国別・テーマ別、1つずつ購入）",
+          note=["レシピは目安として伝統的な作り方で紹介しています。衛生、加熱時間、アレルギーに注意してください。Origins Kitchenは栄養ガイドではありません。"],
+          data="プレイ状況、設定、選んだスタイル、購入したパック")),
+}
+_UPD = {'fr': "Dernière mise à jour : 9 décembre 2026", 'en': "Last updated: December 9, 2026",
+        'es': "Última actualización: 9 de diciembre de 2026", 'pt': "Última atualização: 9 de dezembro de 2026",
+        'de': "Zuletzt aktualisiert: 9. Dezember 2026", 'it': "Ultimo aggiornamento: 9 dicembre 2026",
+        'nl': "Laatst bijgewerkt: 9 december 2026", 'pl': "Ostatnia aktualizacja: 9 grudnia 2026 r.",
+        'ja': "最終更新日：2026年12月9日"}
+for _s, _langs in _TK.items():
+    A[_s] = {'email': f'{_s}@brainboiled.com', 'iap': True, 'L': {}}
+    _nm = {'originstech': 'Origins Tech', 'originskitchen': 'Origins Kitchen'}[_s]
+    for _l, _v in _langs.items():
+        _o = A['origins']['L'][_l]
+        _v = dict(_v)
+        _v['d_intro'] = _o['d_intro'].replace(_o['data'], _v['data'])
+        _v['del_extra'] = [(h, t.replace('Origins', _nm)) for h, t in _o['del_extra']]
+        _v['updated'] = _UPD[_l]
+        A[_s]['L'][_l] = _v

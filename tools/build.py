@@ -182,8 +182,29 @@ AS_TM = {"en": "Apple and the Apple logo are trademarks of Apple Inc. App Store 
          "sk": "Apple a logo Apple sú ochranné známky spoločnosti Apple Inc. App Store je servisná značka spoločnosti Apple Inc."}
 
 
+# Lien App Store vers la boutique du pays de la page : sans pays, Apple ouvre la boutique des États-Unis,
+# où une appli non distribuée (DrawWise) répond « introuvable ».
+AS_COUNTRY = {"fr": "fr", "en": "gb", "de": "de", "es": "es", "it": "it", "nl": "nl", "pl": "pl", "pt": "pt",
+              "ja": "jp", "da": "dk", "sv": "se", "nb": "no", "fi": "fi", "ru": "ru", "el": "gr", "bg": "bg",
+              "id": "id", "sk": "sk", "ca": "es"}
+# boutiques où l'appli n'est pas distribuée (vérifié le 09/12/2026 avec itunes.apple.com/lookup)
+AS_MISSING = {"6842394568": {"us", "jp", "id"}}
+
+
+def apple_url(url, lang):
+    import re as _re
+    m = _re.search(r"id(\d+)", url or "")
+    if not m:
+        return url
+    cc = AS_COUNTRY.get(lang, "fr")
+    if cc in AS_MISSING.get(m.group(1), set()):
+        cc = "fr"
+    return f"https://apps.apple.com/{cc}/app/id{m.group(1)}"
+
+
 def as_badge(lang, url, cls="as-badge", h=52):
     # badge officiel d'Apple (developer.apple.com), en anglais : la version traduite n'est pas téléchargeable d'ici
+    url = apple_url(url, lang)
     return (f'<a class="{cls}" href="{url}" rel="noopener"><img src="/assets/badges/app-store.svg" '
             f'alt="{AS_ALT}" height="{h}" width="{round(h * 119.66 / 40)}" loading="lazy"></a>')
 
@@ -202,7 +223,7 @@ def build_home():
                     f'<span class="chip live">{HOME["available"][lang]}</span>' if a["live"]
                     else f'<span class="chip">{HOME["soon"][lang]}</span>')
             icon = f'<img class="icon" src="/assets/apps/{a["slug"]}-icon-192.png" alt="" width="64" height="64" loading="lazy">'
-            store_url = play or apple
+            store_url = play or apple_url(apple, lang)
             if store_url:  # l'icône mène au store, le reste de la carte à la page de l'appli
                 label = "Google Play" if play else "App Store"
                 icon = f'<a class="icon-link" href="{store_url}" rel="noopener" aria-label="{a["name"]} — {label}">{icon}</a>'

@@ -247,8 +247,12 @@ img{max-width:100%;height:auto}
 .app-card{position:relative}
 .app-card .card-link{color:inherit;text-decoration:none}
 .app-card .card-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
-.app-card .icon-link,.app-card .play-badge{position:relative;z-index:1;display:inline-flex;line-height:0}
-.app-card .play-badge img{height:40px;width:auto}
-.play-badge img{display:block;height:52px;width:auto}
-.app-page .store-col .play-badge{display:inline-block;margin-top:10px}
+.app-card .icon-link,.app-card .play-badge,.app-card .as-badge{position:relative;z-index:1;display:inline-flex;line-height:0}
+.app-card .badges{display:flex;gap:8px;flex-wrap:wrap}
+.app-card .play-badge img,.app-card .as-badge img{height:36px;width:auto;display:block}
+.play-badge img,.as-badge img{display:block;height:52px;width:auto}
+.app-page .store-col .play-badge,.app-page .store-col .as-badge{display:inline-block;margin-top:10px}
 .tm-note{margin:28px 0 0;text-align:center;color:var(--app-gris);font-size:.75rem;opacity:.8}
+.app-card .foot{flex-wrap:wrap;row-gap:10px}
+.app-card .badges{flex:none}
+.app-card .go{margin-left:auto;white-space:nowrap}

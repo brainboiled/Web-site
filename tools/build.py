@@ -155,8 +155,37 @@ def play_badge(lang, url, cls="play-badge", h=52):
             f'alt="{alt}" height="{h}" width="{round(h * 404 / 120)}" loading="lazy"></a>')
 
 
-def tm_note(lang):
-    return f'<p class="tm-note">{GP_TM.get(lang, GP_TM["en"])}</p>'
+def tm_note(lang, play=True, apple=False):
+    parts = ([GP_TM.get(lang, GP_TM["en"])] if play else []) + ([AS_TM.get(lang, AS_TM["en"])] if apple else [])
+    return f'<p class="tm-note">{" ".join(parts)}</p>' if parts else ""
+
+
+AS_ALT = "Download on the App Store"
+AS_TM = {"en": "Apple and the Apple logo are trademarks of Apple Inc. App Store is a service mark of Apple Inc.",
+         "fr": "Apple et le logo Apple sont des marques d'Apple Inc. App Store est une marque de service d'Apple Inc.",
+         "de": "Apple und das Apple Logo sind Marken der Apple Inc. App Store ist eine Dienstleistungsmarke der Apple Inc.",
+         "pt": "Apple e o logótipo Apple são marcas comerciais da Apple Inc. App Store é uma marca de serviço da Apple Inc.",
+         "es": "Apple y el logotipo de Apple son marcas comerciales de Apple Inc. App Store es una marca de servicio de Apple Inc.",
+         "ja": "Apple および Apple ロゴは Apple Inc. の商標です。App Store は Apple Inc. のサービスマークです。",
+         "it": "Apple e il logo Apple sono marchi di Apple Inc. App Store è un marchio di servizio di Apple Inc.",
+         "nl": "Apple en het Apple-logo zijn handelsmerken van Apple Inc. App Store is een dienstmerk van Apple Inc.",
+         "pl": "Apple i logo Apple są znakami towarowymi Apple Inc. App Store jest znakiem usługowym Apple Inc.",
+         "ru": "Apple и логотип Apple являются товарными знаками Apple Inc. App Store является знаком обслуживания Apple Inc.",
+         "el": "Η Apple και το λογότυπο Apple είναι εμπορικά σήματα της Apple Inc. Το App Store είναι σήμα υπηρεσιών της Apple Inc.",
+         "bg": "Apple и логото на Apple са търговски марки на Apple Inc. App Store е марка за услуги на Apple Inc.",
+         "id": "Apple dan logo Apple adalah merek dagang Apple Inc. App Store adalah merek layanan Apple Inc.",
+         "fi": "Apple ja Apple-logo ovat Apple Inc:n tavaramerkkejä. App Store on Apple Inc:n palvelumerkki.",
+         "ca": "Apple i el logotip d'Apple són marques comercials d'Apple Inc. App Store és una marca de servei d'Apple Inc.",
+         "sv": "Apple och Apple-logotypen är varumärken som tillhör Apple Inc. App Store är ett servicemärke som tillhör Apple Inc.",
+         "da": "Apple og Apple-logoet er varemærker tilhørende Apple Inc. App Store er et servicemærke tilhørende Apple Inc.",
+         "nb": "Apple og Apple-logoen er varemerker for Apple Inc. App Store er et tjenestemerke for Apple Inc.",
+         "sk": "Apple a logo Apple sú ochranné známky spoločnosti Apple Inc. App Store je servisná značka spoločnosti Apple Inc."}
+
+
+def as_badge(lang, url, cls="as-badge", h=52):
+    # badge officiel d'Apple (developer.apple.com), en anglais : la version traduite n'est pas téléchargeable d'ici
+    return (f'<a class="{cls}" href="{url}" rel="noopener"><img src="/assets/badges/app-store.svg" '
+            f'alt="{AS_ALT}" height="{h}" width="{round(h * 119.66 / 40)}" loading="lazy"></a>')
 
 
 # ---------------------------------------------------------------- accueil
@@ -167,12 +196,16 @@ def build_home():
         for a in APPS:
             href = f"/{a['slug']}/{lp(lang)}"
             play = a.get("play") if a["live"] else None
-            chip = (play_badge(lang, play, h=40) if play else
+            apple = a.get("appstore") if a["live"] else None
+            badges = (play_badge(lang, play, h=36) if play else "") + (as_badge(lang, apple, h=36) if apple else "")
+            chip = (f'<span class="badges">{badges}</span>' if badges else
                     f'<span class="chip live">{HOME["available"][lang]}</span>' if a["live"]
                     else f'<span class="chip">{HOME["soon"][lang]}</span>')
             icon = f'<img class="icon" src="/assets/apps/{a["slug"]}-icon-192.png" alt="" width="64" height="64" loading="lazy">'
-            if play:  # l'icône mène au Play Store, le reste de la carte à la page de l'appli
-                icon = f'<a class="icon-link" href="{play}" rel="noopener" aria-label="{a["name"]} — Google Play">{icon}</a>'
+            store_url = play or apple
+            if store_url:  # l'icône mène au store, le reste de la carte à la page de l'appli
+                label = "Google Play" if play else "App Store"
+                icon = f'<a class="icon-link" href="{store_url}" rel="noopener" aria-label="{a["name"]} — {label}">{icon}</a>'
             cards.append(f"""
       <article class="app-card" data-app="{a['slug']}">
         <div class="head">
@@ -200,7 +233,7 @@ def build_home():
     <h2 class="section-title">{HOME['studio_title'][lang]}</h2>
     <div class="values">{values}</div>
   </section>
-  <div class="wrap">{tm_note(lang)}</div>
+  <div class="wrap">{tm_note(lang, play=any(a.get("play") for a in APPS if a["live"]), apple=any(a.get("appstore") for a in APPS if a["live"]))}</div>
 </main>
 {site_foot(lang)}
 </body>
@@ -278,6 +311,8 @@ def build_app_pages():
             def store(name, url):
                 if url and name == 'Google Play':
                     inner = play_badge(lang, url)
+                elif url and name == 'App Store':
+                    inner = as_badge(lang, url)
                 else:
                     inner = (f'<a class="store-note" href="{url}">{C["now"]}</a>' if url
                              else f'<span class="store-note soon">{C["soon"]}</span>')
@@ -348,7 +383,7 @@ def build_app_pages():
       {links}
     </div>
   </footer>
-  <p style="text-align:center"><a class="back" href="{home}">{H('back_home', lang)}</a></p>{tm_note(lang) if P['play'] else ''}
+  <p style="text-align:center"><a class="back" href="{home}">{H('back_home', lang)}</a></p>{tm_note(lang, play=bool(P['play']), apple=bool(P['appstore']))}
 </main>
 {site_foot(lang, app=s)}
 </body>

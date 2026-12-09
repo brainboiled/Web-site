@@ -6,7 +6,7 @@ aucune connexion réseau. L'appli n'existe pas en polonais : la page polonaise l
 PAGE = dict(
     langs=['fr', 'en', 'es', 'de', 'it', 'pt', 'nl', 'ru', 'el', 'ja', 'bg', 'id', 'fi', 'ca', 'sv', 'da', 'nb'],
     extra=['ru', 'el', 'bg', 'id', 'fi', 'ca', 'sv', 'da', 'nb'],
-    play=None, appstore=None, paid='once', trial=False,
+    play="https://play.google.com/store/apps/details?id=com.BrainBoiled.MorseTree", appstore="https://apps.apple.com/app/id6844120366", paid='once', trial=False,
     emoji=['🔌', '⌨️', '✍️', '🎙️', '🎓', '🗂️', '🎚️'],
     L={
  'fr': dict(tagline="Tapez, écrivez, écoutez et apprenez le morse sur une carte électronique animée.",

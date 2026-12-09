@@ -24,11 +24,11 @@ from apps import PAGES, LABELS as APP_LABELS, ENDONYMS
 OWN_PAGES = set(PAGES)  # applis qui ont leur vraie page (tools/apps/<appli>.py) : pas de page d'attente
 # Langues des applis au-delà des 9 langues du site (MorseTree, DrawWise) : page de l'appli et pages légales.
 # Le bandeau et le pied de page communs restent en anglais.
-EXTRA_LANGS = ["ru", "el", "bg", "id", "fi", "ca", "sv", "da", "nb"]
+EXTRA_LANGS = ["ru", "el", "bg", "id", "fi", "ca", "sv", "da", "nb", "sk"]
 # Pages légales reprises de l'ancien site (FlowDay) : /<appli>/<langue>/<page>/ dans les 9 langues
 MIGRATED_LEGAL = {"flowday": ["terms", "delete-account"]}
 LANG_NAMES = dict(LANG_NAMES, ru="Русский", el="Ελληνικά", bg="Български", id="Bahasa Indonesia",
-                  fi="Suomi", ca="Català", sv="Svenska", da="Dansk", nb="Norsk bokmål")
+                  fi="Suomi", ca="Català", sv="Svenska", da="Dansk", nb="Norsk bokmål", sk="Slovenčina")
 ALL_LANGS = LANGS + EXTRA_LANGS
 
 
@@ -320,6 +320,7 @@ PRIVACY_LABEL = {
     "ru": "Политика конфиденциальности", "el": "Πολιτική απορρήτου", "bg": "Политика за поверителност",
     "id": "Kebijakan privasi", "fi": "Tietosuojakäytäntö", "ca": "Política de privadesa",
     "sv": "Integritetspolicy", "da": "Privatlivspolitik", "nb": "Personvernerklæring",
+    "sk": "Zásady ochrany osobných údajov",
 }
 
 

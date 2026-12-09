@@ -72,12 +72,15 @@ LABELS = {
  'nb': dict(features="Funksjoner", plans="Alternativer", free="Gratis", free_line="Ingen reklame, ingen konto", once="Engangskjøp, ingen abonnement",
             sub="Måneds- eller årsabonnement", trial="7 dagers gratis prøveperiode", langs="Appens språk", avail="Tilgjengelighet",
             now="Tilgjengelig nå", soon="Kommer snart", contact="Kontakt"),
+ 'sk': dict(features="Funkcie", plans="Ponuka", free="Zadarmo", free_line="Bez reklamy, bez účtu", once="Jednorazový nákup, bez predplatného",
+            sub="Mesačné alebo ročné predplatné", trial="7 dní zadarmo na vyskúšanie", langs="Jazyky aplikácie", avail="Dostupnosť",
+            now="Dostupné teraz", soon="Už čoskoro", contact="Kontakt"),
 }
 
 # Nom de chaque langue dans sa propre langue (liste « Langues de l'appli »)
 ENDONYMS = {'en': "English", 'fr': "Français", 'de': "Deutsch", 'pt': "Português", 'es': "Español", 'ja': "日本語",
             'it': "Italiano", 'nl': "Nederlands", 'pl': "Polski", 'ru': "Русский", 'el': "Ελληνικά", 'bg': "Български",
-            'id': "Bahasa Indonesia", 'fi': "Suomi", 'ca': "Català", 'sv': "Svenska", 'da': "Dansk", 'nb': "Norsk bokmål"}
+            'id': "Bahasa Indonesia", 'fi': "Suomi", 'ca': "Català", 'sv': "Svenska", 'da': "Dansk", 'nb': "Norsk bokmål", 'sk': "Slovenčina"}
 
 from . import flowday, diafra, origins, morsetree, ringwise, drawwise, pingwise  # noqa: E402
 

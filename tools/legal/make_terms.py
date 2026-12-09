@@ -28,7 +28,10 @@ def privacy_href(slug, lang):
 
 
 def updated(slug, lang):
-    """date de mise à jour : celle des pages communes, ou le jour propre à l'appli (A[slug]['day'])"""
+    """date de mise à jour : celle donnée par l'appli pour cette langue (L[lang]['updated']), sinon celle des
+    pages communes, éventuellement avec le jour propre à l'appli (A[slug]['day'])"""
+    if A[slug]['L'][lang].get('updated'):
+        return A[slug]['L'][lang]['updated']
     u = C[lang]['updated']
     return re.sub(r'(?<!\d)26(?!\d)', A[slug]['day'], u) if A[slug].get('day') else u
 
@@ -44,7 +47,8 @@ def terms(slug, lang):
            f'<h2>{e(c["t_accept_h"])}</h2>', f'<p>{f(c["t_accept"])}</p>',
            f'<h2>{e(c["t_app_h"])}</h2>', f'<p>{e(p["desc"])}</p>',
            f'<h2>{e(c["t_price_h"])}</h2>',
-           f'<p>{f(c["t_iap"], what=p["what"])}</p>' if a['iap'] else f'<p>{f(c["t_free"])}</p>',
+           (f'<p>{f(c["t_sub"], what=p["what"])}</p>' if a['iap'] == 'sub' else
+            f'<p>{f(c["t_iap"], what=p["what"])}</p>' if a['iap'] else f'<p>{f(c["t_free"])}</p>'),
            f'<h2>{e(c["t_use_h"])}</h2>', f'<p>{e(c["t_use"])}</p>',
            f'<h2>{e(c["t_ip_h"])}</h2>', f'<p>{e(c["t_ip"])}' + (f' {e(p["ip"])}' if p.get('ip') else '') + '</p>']
     if p.get('note'):
@@ -69,7 +73,9 @@ def delete(slug, lang):
     if p.get('keep'):
         out.append(f'<p>{e(p["keep"])}</p>')
     out.append(f'<ul>\n  <li>{f(c["d_android"])}</li>\n  <li>{f(c["d_ios"])}</li>\n</ul>')
-    if a['iap']:
+    if a['iap'] == 'sub':
+        out += [f'<h2>{e(c["d_sub_h"])}</h2>', f'<p>{e(c["d_sub"])}</p>']
+    elif a['iap']:
         out += [f'<h2>{e(c["d_buy_h"])}</h2>', f'<p>{e(c["d_buy"])}</p>']
     for h, t in p.get('del_extra', []):
         out += [f'<h2>{e(h)}</h2>', f'<p>{e(t)}</p>']

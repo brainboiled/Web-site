@@ -1,0 +1,68 @@
+{
+ "colors": {
+  "fond": "#0B1630",
+  "fond2": "#060E22",
+  "texte": "#F5EDDD",
+  "gris": "#B9BFCC",
+  "accent": "#FFCA2E",
+  "sur_accent": "#0B1630"
+ },
+ "font_title": "/home/claude/promo/fonts/barlow-condensed-700-normal.ttf",
+ "font_body": "/home/claude/promo/fonts/urbanist-600-normal.ttf",
+ "icon": "/home/claude/web-site/assets/apps/drawwise-icon-1024.png",
+ "name": "DrawWise",
+ "rec": "out/drawwise/fr.mp4",
+ "rec_start": 3.003,
+ "rec_end": 37.658,
+ "hook": "Les stats du Loto et de l'EuroMillions, enfin claires",
+ "hook_sub": "Sans promesse de gain",
+ "captions": [
+  {
+   "t": 3.003,
+   "title": "Le dernier tirage, le prochain",
+   "sub": "Et tout l'historique d'un coup d'œil"
+  },
+  {
+   "t": 9.838,
+   "title": "Chaque numéro en carte de chaleur",
+   "sub": "2 839 tirages du Loto analysés"
+  },
+  {
+   "t": 12.729,
+   "title": "11 analyses des tirages passés",
+   "sub": "Retards, tendances, paires…"
+  },
+  {
+   "t": 15.045,
+   "title": "Les paires et trios les plus sortis",
+   "sub": "Avec DrawWise Pro"
+  },
+  {
+   "t": 18.15,
+   "title": "Des grilles selon vos règles",
+   "sub": "8 stratégies, filtres, numéros fétiches"
+  },
+  {
+   "t": 23.117,
+   "title": "Votre grille, testée sur tout l'historique",
+   "sub": "Rang par rang, depuis 2008"
+  },
+  {
+   "t": 30.17,
+   "title": "Mises, gains et bilan réels",
+   "sub": "Le hasard reste le hasard"
+  },
+  {
+   "t": 35.04,
+   "title": "Loto et EuroMillions",
+   "sub": "Un appui pour changer de jeu"
+  }
+ ],
+ "outro": {
+  "title": "Les statistiques du Loto et de l'EuroMillions",
+  "line": "Disponible sur l'App Store",
+  "badge": "disponible",
+  "site": "brainboiled.com/drawwise"
+ },
+ "footer": "18+ · Jouer comporte des risques. Aide : 09 74 75 13 13 (appel non surtaxé)"
+}

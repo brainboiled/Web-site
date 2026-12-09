@@ -1,0 +1,52 @@
+{
+ "colors": {
+  "fond": "#151A33",
+  "fond2": "#06070F",
+  "texte": "#EFE6D3",
+  "gris": "#B3AC9C",
+  "accent": "#D9B25F",
+  "sur_accent": "#0B0E1C"
+ },
+ "font_title": "/home/claude/promo/fonts/im-fell-english-400-normal.ttf",
+ "font_body": "/home/claude/promo/fonts/urbanist-600-normal.ttf",
+ "icon": "/home/claude/web-site/assets/apps/origins-icon-1024.png",
+ "name": "Origins",
+ "rec": "out/origins/fr.mp4",
+ "rec_start": 3.001,
+ "rec_end": 30.988,
+ "hook": "Du Big Bang à Internet",
+ "hook_sub": "Une recette à la fois",
+ "captions": [
+  {
+   "t": 3.001,
+   "title": "Refais l'histoire du monde",
+   "sub": "Combine les éléments, du Big Bang à aujourd'hui"
+  },
+  {
+   "t": 4.603,
+   "title": "Rivière + Agriculture…",
+   "sub": "…l'irrigation, vers 3000 av. J.-C."
+  },
+  {
+   "t": 12.124,
+   "title": "Poterie + Arbre…",
+   "sub": "…la roue, d'abord un tour de potier"
+  },
+  {
+   "t": 19.734,
+   "title": "Chaque recette expliquée",
+   "sub": "Avec son niveau de consensus et sa source"
+  },
+  {
+   "t": 25.378,
+   "title": "Le journal des origines",
+   "sub": "708 éléments, 17 ères"
+  }
+ ],
+ "outro": {
+  "title": "Refais l'histoire du monde, une recette à la fois",
+  "line": "Disponible sur l'App Store",
+  "badge": "disponible",
+  "site": "brainboiled.com/origins"
+ }
+}

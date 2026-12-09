@@ -1,0 +1,67 @@
+{
+ "colors": {
+  "fond": "#2A2112",
+  "fond2": "#0B0805",
+  "texte": "#F3EBDB",
+  "gris": "#B8AC93",
+  "accent": "#F0C454",
+  "sur_accent": "#16110A"
+ },
+ "font_title": "/home/claude/promo/fonts/roboto-700-normal.ttf",
+ "font_body": "/home/claude/promo/fonts/urbanist-600-normal.ttf",
+ "icon": "/home/claude/web-site/assets/apps/diafra-icon-1024.png",
+ "name": "Diafra",
+ "rec": "out/diafra/fr.mp4",
+ "rec_start": 3.003,
+ "rec_end": 40.118,
+ "hook": "Sors enfin du mode auto",
+ "hook_sub": "Apprends la photo en réglant un vrai appareil",
+ "captions": [
+  {
+   "t": 3.003,
+   "title": "Choisis ton appareil",
+   "sub": "Une centaine de boîtiers simulés"
+  },
+  {
+   "t": 8.267000000000001,
+   "title": "47 leçons courtes",
+   "sub": "Exposition, cadrage, lumière…"
+  },
+  {
+   "t": 15.135,
+   "title": "Des leçons illustrées",
+   "sub": "Un quiz par chapitre, un lexique de 62 mots"
+  },
+  {
+   "t": 20.175,
+   "title": "Ton appareil, simulé",
+   "sub": "Les vraies molettes, à leur place"
+  },
+  {
+   "t": 26.463,
+   "title": "20 exercices guidés",
+   "sub": "Portrait, filé, nuit, ciel étoilé…"
+  },
+  {
+   "t": 28.96,
+   "title": "Exercice : l'eau soyeuse",
+   "sub": "La photo démarre mal réglée"
+  },
+  {
+   "t": 32.108999999999995,
+   "title": "Allonge la pose…",
+   "sub": "L'eau devient un voile"
+  },
+  {
+   "t": 35.796,
+   "title": "…puis ferme le diaphragme",
+   "sub": "Réussi : bien exposé !"
+  }
+ ],
+ "outro": {
+  "title": "Apprends la photo en réglant un vrai appareil",
+  "line": "Disponible sur Google Play",
+  "badge": "disponible",
+  "site": "brainboiled.com/diafra"
+ }
+}

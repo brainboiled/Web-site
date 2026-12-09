@@ -1,0 +1,52 @@
+{
+ "colors": {
+  "fond": "#151A33",
+  "fond2": "#06070F",
+  "texte": "#EFE6D3",
+  "gris": "#B3AC9C",
+  "accent": "#D9B25F",
+  "sur_accent": "#0B0E1C"
+ },
+ "font_title": "/home/claude/promo/fonts/im-fell-english-400-normal.ttf",
+ "font_body": "/home/claude/promo/fonts/urbanist-600-normal.ttf",
+ "icon": "/home/claude/web-site/assets/apps/origins-icon-1024.png",
+ "name": "Origins",
+ "rec": "out/origins/en.mp4",
+ "rec_start": 3.001,
+ "rec_end": 31.488,
+ "hook": "From the Big Bang to the Internet",
+ "hook_sub": "One recipe at a time",
+ "captions": [
+  {
+   "t": 3.001,
+   "title": "Rebuild the history of the world",
+   "sub": "Combine elements, from the Big Bang to today"
+  },
+  {
+   "t": 4.603,
+   "title": "River + Agriculture…",
+   "sub": "…irrigation, around 3000 BC"
+  },
+  {
+   "t": 12.253,
+   "title": "Pottery + Tree…",
+   "sub": "…the wheel, first a potter's wheel"
+  },
+  {
+   "t": 20.243,
+   "title": "Every recipe explained",
+   "sub": "With its level of consensus and its source"
+  },
+  {
+   "t": 25.893,
+   "title": "The journal of origins",
+   "sub": "708 elements, 17 eras"
+  }
+ ],
+ "outro": {
+  "title": "Rebuild the history of the world, one recipe at a time",
+  "line": "Available on the App Store",
+  "badge": "disponible",
+  "site": "brainboiled.com/origins"
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "colors": {
+  "fond": "#0A1EAF",
+  "fond2": "#030A3A",
+  "texte": "#FFFFFF",
+  "gris": "#C9D3F5",
+  "accent": "#FF5C77",
+  "sur_accent": "#FFFFFF"
+ },
+ "font_title": "/home/claude/promo/fonts/barlow-condensed-700-normal.ttf",
+ "font_body": "/home/claude/promo/fonts/urbanist-600-normal.ttf",
+ "icon": "/home/claude/web-site/assets/apps/pingwise-icon-1024.png",
+ "name": "PingWise",
+ "rec": "out/pingwise/en.mp4",
+ "rec_start": 3.003,
+ "rec_end": 39.102,
+ "hook": "The app for table tennis players",
+ "hook_sub": "Ranking points, stats, matches and advice",
+ "captions": [
+  {
+   "t": 3.003,
+   "title": "Your points, always up to date",
+   "sub": "Monthly, virtual, next level"
+  },
+  {
+   "t": 8.37,
+   "title": "Your form and your stats",
+   "sub": "Wins by points gap"
+  },
+  {
+   "t": 12.914,
+   "title": "Get ready for your next fixture",
+   "sub": "Likely opponents and what's at stake"
+  },
+  {
+   "t": 17.751,
+   "title": "Fixtures and reminders",
+   "sub": "On match day, a reminder before you leave"
+  },
+  {
+   "t": 20.443,
+   "title": "PingWise Pro",
+   "sub": "Tracked matches, advice, goals, equipment"
+  },
+  {
+   "t": 25.42,
+   "title": "Your match, point by point",
+   "sub": "Live score, serve and stats"
+  },
+  {
+   "t": 32.413,
+   "title": "Equipment advice for your level",
+   "sub": "Playing style, blades, rubbers"
+  },
+  {
+   "t": 36.784,
+   "title": "Clear technique sheets",
+   "sub": "Key points, common mistakes, drills"
+  }
+ ],
+ "outro": {
+  "title": "Your game, your stats, your progress",
+  "line": "Coming soon to Google Play & the App Store",
+  "badge": "bientot",
+  "site": "brainboiled.com/pingwise"
+ },
+ "footer": "Unofficial app · FFTT (French federation) data · Demo with fictitious data"
+}

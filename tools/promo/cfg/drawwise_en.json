@@ -1,0 +1,68 @@
+{
+ "colors": {
+  "fond": "#0B1630",
+  "fond2": "#060E22",
+  "texte": "#F5EDDD",
+  "gris": "#B9BFCC",
+  "accent": "#FFCA2E",
+  "sur_accent": "#0B1630"
+ },
+ "font_title": "/home/claude/promo/fonts/barlow-condensed-700-normal.ttf",
+ "font_body": "/home/claude/promo/fonts/urbanist-600-normal.ttf",
+ "icon": "/home/claude/web-site/assets/apps/drawwise-icon-1024.png",
+ "name": "DrawWise",
+ "rec": "out/drawwise/en.mp4",
+ "rec_start": 3.004,
+ "rec_end": 37.552,
+ "hook": "Lotto & EuroMillions stats, finally clear",
+ "hook_sub": "No promise of winning",
+ "captions": [
+  {
+   "t": 3.004,
+   "title": "Latest draw, next draw",
+   "sub": "And the whole history at a glance"
+  },
+  {
+   "t": 9.722,
+   "title": "Every number on a heat map",
+   "sub": "2,839 Loto draws analysed"
+  },
+  {
+   "t": 12.618,
+   "title": "11 analyses of past draws",
+   "sub": "Overdue numbers, trends, pairs…"
+  },
+  {
+   "t": 14.932,
+   "title": "The most frequent pairs and trios",
+   "sub": "With DrawWise Pro"
+  },
+  {
+   "t": 18.038,
+   "title": "Tickets that follow your rules",
+   "sub": "8 strategies, filters, favourite numbers"
+  },
+  {
+   "t": 23.005,
+   "title": "Test your ticket on every past draw",
+   "sub": "Prize tier by prize tier, since 2008"
+  },
+  {
+   "t": 30.086,
+   "title": "Real stakes, winnings and balance",
+   "sub": "Chance is still chance"
+  },
+  {
+   "t": 34.947,
+   "title": "Loto and EuroMillions",
+   "sub": "Switch games in one tap"
+  }
+ ],
+ "outro": {
+  "title": "Statistics for Loto and EuroMillions",
+  "line": "Available on the App Store",
+  "badge": "disponible",
+  "site": "brainboiled.com/drawwise"
+ },
+ "footer": "18+ · Gambling involves risk. Statistics describe the past and do not predict draws."
+}

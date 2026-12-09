@@ -1,0 +1,68 @@
+{
+ "colors": {
+  "fond": "#0A1EAF",
+  "fond2": "#030A3A",
+  "texte": "#FFFFFF",
+  "gris": "#C9D3F5",
+  "accent": "#FF5C77",
+  "sur_accent": "#FFFFFF"
+ },
+ "font_title": "/home/claude/promo/fonts/barlow-condensed-700-normal.ttf",
+ "font_body": "/home/claude/promo/fonts/urbanist-600-normal.ttf",
+ "icon": "/home/claude/web-site/assets/apps/pingwise-icon-1024.png",
+ "name": "PingWise",
+ "rec": "out/pingwise/fr.mp4",
+ "rec_start": 3.002,
+ "rec_end": 39.108,
+ "hook": "L'appli des pongistes",
+ "hook_sub": "Points FFTT, stats, matchs et conseils",
+ "captions": [
+  {
+   "t": 3.002,
+   "title": "Tes points, toujours à jour",
+   "sub": "Mensuels, virtuels, prochain palier"
+  },
+  {
+   "t": 8.4,
+   "title": "Ta forme et tes stats",
+   "sub": "Victoires selon l'écart de points"
+  },
+  {
+   "t": 12.965,
+   "title": "Prépare ta prochaine rencontre",
+   "sub": "Adversaires probables et enjeux"
+  },
+  {
+   "t": 17.772,
+   "title": "Calendrier et rappels",
+   "sub": "Le jour du match, un rappel avant de partir"
+  },
+  {
+   "t": 20.457,
+   "title": "PingWise Pro",
+   "sub": "Matchs suivis, conseils, objectifs, matériel"
+  },
+  {
+   "t": 25.428,
+   "title": "Ton match, point par point",
+   "sub": "Score, service et stats en direct"
+  },
+  {
+   "t": 32.425,
+   "title": "Le matériel conseillé pour ton niveau",
+   "sub": "Style de jeu, bois, revêtements"
+  },
+  {
+   "t": 36.79,
+   "title": "Des fiches techniques claires",
+   "sub": "Points clés, erreurs fréquentes, exercices"
+  }
+ ],
+ "outro": {
+  "title": "Ton ping, tes stats, tes progrès",
+  "line": "Bientôt sur Google Play et l'App Store",
+  "badge": "bientot",
+  "site": "brainboiled.com/pingwise"
+ },
+ "footer": "Application non officielle · Démonstration avec des données fictives"
+}

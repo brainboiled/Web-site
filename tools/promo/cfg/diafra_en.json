@@ -1,0 +1,67 @@
+{
+ "colors": {
+  "fond": "#2A2112",
+  "fond2": "#0B0805",
+  "texte": "#F3EBDB",
+  "gris": "#B8AC93",
+  "accent": "#F0C454",
+  "sur_accent": "#16110A"
+ },
+ "font_title": "/home/claude/promo/fonts/roboto-700-normal.ttf",
+ "font_body": "/home/claude/promo/fonts/urbanist-600-normal.ttf",
+ "icon": "/home/claude/web-site/assets/apps/diafra-icon-1024.png",
+ "name": "Diafra",
+ "rec": "out/diafra/en.mp4",
+ "rec_start": 3.007,
+ "rec_end": 40.11,
+ "hook": "Finally leave auto mode",
+ "hook_sub": "Learn photography by setting a real camera",
+ "captions": [
+  {
+   "t": 3.007,
+   "title": "Pick your camera",
+   "sub": "About a hundred simulated models"
+  },
+  {
+   "t": 8.361,
+   "title": "47 short lessons",
+   "sub": "Exposure, composition, light…"
+  },
+  {
+   "t": 15.199,
+   "title": "Illustrated lessons",
+   "sub": "A quiz per chapter, a 62-word glossary"
+  },
+  {
+   "t": 20.256,
+   "title": "Your camera, simulated",
+   "sub": "The real dials, in the right place"
+  },
+  {
+   "t": 26.489,
+   "title": "20 guided exercises",
+   "sub": "Portrait, panning, night, starry sky…"
+  },
+  {
+   "t": 28.996,
+   "title": "Exercise: silky water",
+   "sub": "The shot starts with the wrong settings"
+  },
+  {
+   "t": 32.14,
+   "title": "Slow the shutter down…",
+   "sub": "The water turns into a veil"
+  },
+  {
+   "t": 35.787000000000006,
+   "title": "…then stop down the aperture",
+   "sub": "Done: well exposed!"
+  }
+ ],
+ "outro": {
+  "title": "Learn photography by setting a real camera",
+  "line": "Available on Google Play",
+  "badge": "disponible",
+  "site": "brainboiled.com/diafra"
+ }
+}

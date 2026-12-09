@@ -45,8 +45,9 @@
  ],
  "outro": {
   "title": "Refais l'histoire du monde, une recette à la fois",
-  "line": "Disponible sur l'App Store",
-  "badge": "disponible",
-  "site": "brainboiled.com/origins"
+  "line": "Sur iPhone et Android",
+  "badge": "stores",
+  "site": "brainboiled.com/origins",
+  "lang": "fr"
  }
 }

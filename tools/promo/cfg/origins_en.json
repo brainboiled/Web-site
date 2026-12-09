@@ -45,8 +45,9 @@
  ],
  "outro": {
   "title": "Rebuild the history of the world, one recipe at a time",
-  "line": "Available on the App Store",
-  "badge": "disponible",
-  "site": "brainboiled.com/origins"
+  "line": "On iPhone and Android",
+  "badge": "stores",
+  "site": "brainboiled.com/origins",
+  "lang": "en"
  }
 }

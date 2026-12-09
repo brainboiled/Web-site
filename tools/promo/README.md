@@ -18,7 +18,9 @@ secondes de vidéo finale.
 2. `python3 shoot_<appli>.py fr|en out/<appli>` → `out/<appli>/<lang>.mp4` + repères (`<lang>_marks.json`).
    Repérer les coordonnées avec `Session.shot()` avant d'écrire le script.
 3. `python3 compose.py cfg/<appli>_<lang>.json final/<Appli>_<lang>.mp4` : intro (icône, accroche),
-   téléphone avec les textes calés sur les repères, fin (disponibilité, site). 1080×1920, 30 i/s.
+   téléphone avec les textes calés sur les repères, fin (badges officiels App Store et Google Play, site). 1080×1920, 30 i/s.
+
+Règle : toutes les vidéos affichent les deux stores (`"badge": "stores"`, `"lang": "fr"|"en"` dans `outro`), et une vidéo n'est publiée que lorsque l'appli est disponible à la fois sur l'App Store et sur Google Play.
    Couleurs et polices : celles du site (assets/css, assets/fonts).
 
 Textes des publications et calendrier : `posts.md`.

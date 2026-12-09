@@ -60,8 +60,9 @@
  ],
  "outro": {
   "title": "Apprends la photo en réglant un vrai appareil",
-  "line": "Disponible sur Google Play",
-  "badge": "disponible",
-  "site": "brainboiled.com/diafra"
+  "line": "Sur iPhone et Android",
+  "badge": "stores",
+  "site": "brainboiled.com/diafra",
+  "lang": "fr"
  }
 }

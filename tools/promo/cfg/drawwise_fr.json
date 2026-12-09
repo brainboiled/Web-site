@@ -60,9 +60,10 @@
  ],
  "outro": {
   "title": "Les statistiques du Loto et de l'EuroMillions",
-  "line": "Disponible sur l'App Store",
-  "badge": "disponible",
-  "site": "brainboiled.com/drawwise"
+  "line": "Sur iPhone et Android",
+  "badge": "stores",
+  "site": "brainboiled.com/drawwise",
+  "lang": "fr"
  },
  "footer": "18+ · Jouer comporte des risques. Aide : 09 74 75 13 13 (appel non surtaxé)"
 }

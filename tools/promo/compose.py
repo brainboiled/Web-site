@@ -12,6 +12,8 @@ config.json :
   outro    : {"title": "...", "line": "...", "badge": "disponible" | "bientot", "site": "brainboiled.com"}
   footer   : petite mention permanente en bas (facultatif, ex. 18+)
 """
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
 import json, math, subprocess, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -190,16 +192,27 @@ class Composer:
         for l in wrap(dl, o['title'], self.fb(52), W - 160):
             dl.text((W / 2, y), l, font=self.fb(52), fill=hexc(col['accent']), anchor='mt'); y += 66
         y += 50
-        # pastille store
+        # pastille store / badges officiels des deux stores
         f = self.fb(44); txt = o['line']
-        tw = dl.textlength(txt, font=f); pw, ph = tw + 90, 100
-        x0 = (W - pw) / 2
-        if o.get('badge') == 'disponible':
-            dl.rounded_rectangle((x0, y, x0 + pw, y + ph), 50, fill=hexc(col['accent']))
-            dl.text((W / 2, y + ph / 2), txt, font=f, fill=hexc(col['sur_accent']), anchor='mm')
+        if o.get('badge') == 'stores':
+            dl.text((W / 2, y), txt, font=self.fb(42), fill=hexc(col['texte']), anchor='mt'); y += 80
+            bh = 120
+            ap = Image.open(os.path.join(HERE, 'badges', 'app-store.png')).convert('RGBA')
+            ap = ap.resize((round(ap.width * bh / ap.height), bh), Image.LANCZOS)
+            gp = Image.open(os.path.join(HERE, 'badges', f"google-play-{o.get('lang', 'en')}.png")).convert('RGBA')
+            gp = gp.resize((round(gp.width * bh / gp.height), bh), Image.LANCZOS)
+            gap = 36; x = (W - ap.width - gap - gp.width) // 2
+            layer.alpha_composite(ap, (x, int(y))); layer.alpha_composite(gp, (x + ap.width + gap, int(y)))
+            ph = bh
         else:
-            dl.rounded_rectangle((x0, y, x0 + pw, y + ph), 50, outline=hexc(col['accent']), width=4)
-            dl.text((W / 2, y + ph / 2), txt, font=f, fill=hexc(col['texte']), anchor='mm')
+            tw = dl.textlength(txt, font=f); pw, ph = tw + 90, 100
+            x0 = (W - pw) / 2
+            if o.get('badge') == 'disponible':
+                dl.rounded_rectangle((x0, y, x0 + pw, y + ph), 50, fill=hexc(col['accent']))
+                dl.text((W / 2, y + ph / 2), txt, font=f, fill=hexc(col['sur_accent']), anchor='mm')
+            else:
+                dl.rounded_rectangle((x0, y, x0 + pw, y + ph), 50, outline=hexc(col['accent']), width=4)
+                dl.text((W / 2, y + ph / 2), txt, font=f, fill=hexc(col['texte']), anchor='mm')
         y += ph + 70
         dl.text((W / 2, y), o.get('site', 'brainboiled.com'), font=self.fb(42), fill=hexc(col['gris']), anchor='mt')
         dl.text((W / 2, H - 250), 'BrainBoiled', font=self.fb(36), fill=hexc(col['gris'], 200), anchor='mt')

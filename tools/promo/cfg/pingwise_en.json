@@ -60,9 +60,10 @@
  ],
  "outro": {
   "title": "Your game, your stats, your progress",
-  "line": "Coming soon to Google Play & the App Store",
-  "badge": "bientot",
-  "site": "brainboiled.com/pingwise"
+  "line": "On iPhone and Android",
+  "badge": "stores",
+  "site": "brainboiled.com/pingwise",
+  "lang": "en"
  },
  "footer": "Unofficial app · FFTT (French federation) data · Demo with fictitious data"
 }

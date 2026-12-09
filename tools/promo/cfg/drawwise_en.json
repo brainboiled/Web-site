@@ -60,9 +60,10 @@
  ],
  "outro": {
   "title": "Statistics for Loto and EuroMillions",
-  "line": "Available on the App Store",
-  "badge": "disponible",
-  "site": "brainboiled.com/drawwise"
+  "line": "On iPhone and Android",
+  "badge": "stores",
+  "site": "brainboiled.com/drawwise",
+  "lang": "en"
  },
  "footer": "18+ · Gambling involves risk. Statistics describe the past and do not predict draws."
 }

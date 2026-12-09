@@ -60,9 +60,10 @@
  ],
  "outro": {
   "title": "Ton ping, tes stats, tes progrès",
-  "line": "Bientôt sur Google Play et l'App Store",
-  "badge": "bientot",
-  "site": "brainboiled.com/pingwise"
+  "line": "Sur iPhone et Android",
+  "badge": "stores",
+  "site": "brainboiled.com/pingwise",
+  "lang": "fr"
  },
  "footer": "Application non officielle · Démonstration avec des données fictives"
 }

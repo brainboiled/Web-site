@@ -168,7 +168,7 @@ APPS = [
                "it": "Contare i punti dei bersagli, capire gli errori e regolare il diottro nel verso giusto.",
                "nl": "Kaarten tellen, fouten begrijpen en het diopter in de juiste richting afstellen.",
                "pl": "Liczenie punktów na tarczach, zrozumienie błędów i regulacja przyrządów w dobrą stronę."}},
-    {"slug": "drawwise", "name": "DrawWise", "live": False,
+    {"slug": "drawwise", "name": "DrawWise", "live": True, "appstore": "https://apps.apple.com/app/id6842394568",
      "kind": {"en": "Loto & EuroMillions stats", "fr": "Stats Loto & EuroMillions", "de": "Loto- & EuroMillions-Statistik",
               "pt": "Estatísticas Loto e EuroMillions", "es": "Estadísticas Loto y EuroMillones", "ja": "ロト・ユーロミリオンズの統計",
               "it": "Statistiche Loto ed EuroMillions", "nl": "Loto- en EuroMillions-statistieken", "pl": "Statystyki Loto i EuroMillions"},

@@ -6,7 +6,7 @@ Réservé aux 18 ans et plus : la mention et le jeu responsable sont repris en t
 
 PAGE = dict(
     langs=['fr', 'en', 'de', 'es', 'pt', 'it', 'nl', 'ca'], extra=['ca'],
-    play=None, appstore=None, paid='once', trial=False,
+    play=None, appstore="https://apps.apple.com/app/id6842394568", paid='once', trial=False,
     emoji=['📅', '🌡️', '⏳', '➗', '🎲', '🗂️', '🧮'],
     L={
  'fr': dict(tagline="Statistiques du Loto et de l'EuroMillions, générateur de grilles et historique.",

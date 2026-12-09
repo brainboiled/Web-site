@@ -98,6 +98,16 @@ def main(repo, cfg_path):
                        r'\1' + f'\n\t\t\t\t{vg} /* InfoPlist.strings */,', s, count=1)
             s = re.sub(r'(97C146EC1CF9000F007C117D /\* Resources \*/ = \{\s*isa = PBXResourcesBuildPhase;\s*buildActionMask = \d+;\s*files = \()',
                        r'\1' + f'\n\t\t\t\t{bf} /* InfoPlist.strings in Resources */,', s, count=1)
+        else:
+            # Groupe déjà là : ajouter les langues qui manquent (nouvelles langues).
+            for l in langs:
+                r = oid('InfoPlist.strings ' + l)
+                if r in s:
+                    continue
+                s = s.replace('/* End PBXFileReference section */',
+                              f'\t\t{r} /* {l} */ = {{isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = {json.dumps(l)}; path = {json.dumps(l + ".lproj/InfoPlist.strings")}; sourceTree = "<group>"; }};\n/* End PBXFileReference section */')
+                s = re.sub(r'(' + vg + r' /\* InfoPlist.strings \*/ = \{\s*isa = PBXVariantGroup;\s*children = \()',
+                           r'\1' + f'\n\t\t\t\t{r} /* {l} */,', s, count=1)
     open(pp, 'w', encoding='utf-8').write(s)
 
     # ---------- icône ----------

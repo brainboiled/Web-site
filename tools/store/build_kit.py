@@ -15,12 +15,12 @@ APPLE_LIMITS = {'name': 30, 'subtitle': 30, 'promo': 170, 'keywords': 100, 'desc
                 'whatsnew': 4000, 'iap_name': 30, 'iap_desc': 45}
 APPLE_LOCALE = {'fr-FR': 'fr-FR', 'en-US': 'en-US', 'es-ES': 'es-ES', 'pt-BR': 'pt-BR', 'de-DE': 'de-DE',
                 'it-IT': 'it', 'ja-JP': 'ja', 'pl-PL': 'pl', 'nl-NL': 'nl-NL', 'pt-PT': 'pt-PT', 'ru-RU': 'ru',
-                'el-GR': 'el', 'id': 'id', 'fi-FI': 'fi', 'ca': 'ca', 'sv-SE': 'sv', 'da-DK': 'da', 'no-NO': 'no'}
+                'el-GR': 'el', 'id': 'id', 'fi-FI': 'fi', 'ca': 'ca', 'sv-SE': 'sv', 'da-DK': 'da', 'no-NO': 'no', 'sk': 'sk'}
 LANG_NAME = {'fr-FR': 'Français (France)', 'en-US': 'Anglais (États-Unis)', 'es-ES': 'Espagnol (Espagne)',
              'pt-BR': 'Portugais (Brésil)', 'de-DE': 'Allemand', 'it-IT': 'Italien', 'ja-JP': 'Japonais',
              'pl-PL': 'Polonais', 'nl-NL': 'Néerlandais', 'pt-PT': 'Portugais (Portugal)', 'ru-RU': 'Russe',
              'el-GR': 'Grec', 'bg': 'Bulgare', 'id': 'Indonésien', 'fi-FI': 'Finnois', 'ca': 'Catalan',
-             'sv-SE': 'Suédois', 'da-DK': 'Danois', 'no-NO': 'Norvégien'}
+             'sv-SE': 'Suédois', 'da-DK': 'Danois', 'no-NO': 'Norvégien', 'sk': 'Slovaque'}
 
 
 def shots_lang(lc, v):
@@ -106,6 +106,11 @@ def main(repo, visuels, out):
         write(os.path.join(d, '2-description-courte.txt'), p['short'])
         write(os.path.join(d, '3-description-complete.txt'), p['full'])
         write(os.path.join(d, '4-notes-de-version.txt'), p['notes'])
+        # Abonnement (facultatif) : nom et avantages (4 au plus, 40 caractères chacun).
+        if 'sub_benefits' in p:
+            assert len(p['sub_benefits']) <= 4 and all(len(b) <= 40 for b in p['sub_benefits']), lc
+            write(os.path.join(d, 'abonnement-nom.txt'), p['sub_name'])
+            write(os.path.join(d, 'abonnement-avantages.txt'), '\n'.join(p['sub_benefits']))
         lg = shots_lang(lc, v)
         fp = os.path.join(repo, a['feature_lang'].format(lang=lg))
         rgb_copy(fp if os.path.exists(fp) else os.path.join(repo, a['feature']),
@@ -203,6 +208,11 @@ Les captures sont des rendus réels de l'appli (code de l'appli exécuté avec d
         if 'iap_name' in p:
             write(os.path.join(d, 'achat-nom.txt'), p['iap_name'])
             write(os.path.join(d, 'achat-description.txt'), p['iap_desc'])
+        # Message de fidélisation d'un abonnement (facultatif) : titre 66, texte 144.
+        if 'retention_title' in p:
+            assert len(p['retention_title']) <= 66 and len(p['retention_body']) <= 144, lc
+            write(os.path.join(d, 'message-fidelisation.txt'),
+                  p['retention_title'] + '\n\n' + p['retention_body'])
         lg = shots_lang(lc, v)
         sd = os.path.join(d, 'captures-iphone-6.9')
         os.makedirs(sd)

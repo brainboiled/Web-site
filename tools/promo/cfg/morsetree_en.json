@@ -1,0 +1,58 @@
+{
+ "colors": {
+  "fond": "#1B2130",
+  "fond2": "#0A0D13",
+  "texte": "#EDEFF2",
+  "gris": "#A3ABB8",
+  "accent": "#3DDC84",
+  "sur_accent": "#0A0D13"
+ },
+ "font_title": "/home/claude/promo/fonts/rajdhani-700-normal.ttf",
+ "font_body": "/home/claude/promo/fonts/urbanist-600-normal.ttf",
+ "icon": "/home/claude/ios15/MorseTree/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+ "name": "MorseTree",
+ "rec": "/tmp/out/morsetree/en.mp4",
+ "rec_start": 3.001,
+ "rec_end": 37.431,
+ "hook": "Morse code, finally visible",
+ "hook_sub": "Key it, write it, hear it, learn it",
+ "captions": [
+  {
+   "t": 3.001,
+   "title": "Key it, the text appears",
+   "sub": "The path lights up on the board"
+  },
+  {
+   "t": 10.405,
+   "title": "Write it, the board plays it",
+   "sub": "In sound and light"
+  },
+  {
+   "t": 16.372,
+   "title": "Morse you hear, decoded",
+   "sub": "Live, speed and pitch detected"
+  },
+  {
+   "t": 23.722,
+   "title": "Learn one sign at a time",
+   "sub": "By ear or with the key"
+  },
+  {
+   "t": 28.565,
+   "title": "Nine boards",
+   "sub": "Numbers, accents, Cyrillic, Greek, Japanese"
+  },
+  {
+   "t": 34.404,
+   "title": "Light or dark theme",
+   "sub": "5 to 35 words per minute"
+  }
+ ],
+ "outro": {
+  "title": "Morse code on an animated circuit board",
+  "line": "On iPhone and Android",
+  "badge": "stores",
+  "site": "brainboiled.com/morsetree",
+  "lang": "en"
+ }
+}

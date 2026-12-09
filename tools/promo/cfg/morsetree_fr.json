@@ -1,0 +1,58 @@
+{
+ "colors": {
+  "fond": "#1B2130",
+  "fond2": "#0A0D13",
+  "texte": "#EDEFF2",
+  "gris": "#A3ABB8",
+  "accent": "#3DDC84",
+  "sur_accent": "#0A0D13"
+ },
+ "font_title": "/home/claude/promo/fonts/rajdhani-700-normal.ttf",
+ "font_body": "/home/claude/promo/fonts/urbanist-600-normal.ttf",
+ "icon": "/home/claude/ios15/MorseTree/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+ "name": "MorseTree",
+ "rec": "/tmp/out/morsetree/fr.mp4",
+ "rec_start": 3.002,
+ "rec_end": 37.591,
+ "hook": "Le morse, enfin visible",
+ "hook_sub": "Taper, écrire, écouter, apprendre",
+ "captions": [
+  {
+   "t": 3.002,
+   "title": "Tapez, le texte s'écrit",
+   "sub": "Le chemin s'allume sur la carte"
+  },
+  {
+   "t": 10.36,
+   "title": "Écrivez, la carte le joue",
+   "sub": "En son et en lumière"
+  },
+  {
+   "t": 16.685,
+   "title": "Le morse entendu, traduit",
+   "sub": "En direct, vitesse et tonalité reconnues"
+  },
+  {
+   "t": 23.985,
+   "title": "Apprenez signe par signe",
+   "sub": "À l'oreille ou au manipulateur"
+  },
+  {
+   "t": 28.806,
+   "title": "Neuf cartes",
+   "sub": "Chiffres, accents, cyrillique, grec, japonais"
+  },
+  {
+   "t": 34.565,
+   "title": "Thème clair ou sombre",
+   "sub": "Vitesse de 5 à 35 mots par minute"
+  }
+ ],
+ "outro": {
+  "title": "Le morse sur une carte électronique animée",
+  "line": "Sur iPhone et Android",
+  "badge": "stores",
+  "site": "brainboiled.com/morsetree",
+  "lang": "fr"
+ }
+}

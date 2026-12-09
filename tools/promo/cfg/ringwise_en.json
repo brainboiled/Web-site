@@ -1,0 +1,63 @@
+{
+ "colors": {
+  "fond": "#222830",
+  "fond2": "#0E1115",
+  "texte": "#F3F0E4",
+  "gris": "#B6B4AA",
+  "accent": "#FF6A2B",
+  "sur_accent": "#0E1115"
+ },
+ "font_title": "/home/claude/promo/fonts/barlow-condensed-700-normal.ttf",
+ "font_body": "/home/claude/promo/fonts/urbanist-600-normal.ttf",
+ "icon": "/home/claude/ios15/RingWise/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+ "name": "RingWise",
+ "rec": "/tmp/out/ringwise/en.mp4",
+ "rec_start": 5.004,
+ "rec_end": 36.085,
+ "hook": "Score, understand, improve",
+ "hook_sub": "Your target shooting coach",
+ "captions": [
+  {
+   "t": 5.004,
+   "title": "Your target, scored",
+   "sub": "Decimal score, average, inner tens"
+  },
+  {
+   "t": 8.297,
+   "title": "Where your shots go",
+   "sub": "Heat map and potential score"
+  },
+  {
+   "t": 12.432,
+   "title": "The probable causes",
+   "sub": "And the clicks to give your sight"
+  },
+  {
+   "t": 19.528,
+   "title": "Your progress",
+   "sub": "By gun and by ammunition"
+  },
+  {
+   "t": 24.086,
+   "title": "Your equipment, tracked",
+   "sub": "Guns, shots fired, pellet stock"
+  },
+  {
+   "t": 26.77,
+   "title": "The shooting school",
+   "sub": "Positions, warm-up, exercises"
+  },
+  {
+   "t": 29.056,
+   "title": "Aiming simulator",
+   "sub": "Release at the right moment, adjust the sight"
+  }
+ ],
+ "outro": {
+  "title": "Score your targets, fix your shooting",
+  "line": "On iPhone and Android",
+  "badge": "stores",
+  "site": "brainboiled.com/ringwise",
+  "lang": "en"
+ }
+}

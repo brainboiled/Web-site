@@ -1,0 +1,53 @@
+{
+ "colors": {
+  "fond": "#1B5163",
+  "fond2": "#0B2A35",
+  "texte": "#F5FAFB",
+  "gris": "#B9D2D8",
+  "accent": "#FFC438",
+  "sur_accent": "#0B2A35"
+ },
+ "font_title": "/home/claude/promo/fonts/nunito-800-normal.ttf",
+ "font_body": "/home/claude/promo/fonts/urbanist-600-normal.ttf",
+ "icon": "/home/claude/ios15/FlowDay/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+ "name": "FlowDay",
+ "rec": "/tmp/out/flowday/en.mp4",
+ "rec_start": 4.002,
+ "rec_end": 34.293,
+ "hook": "One thing at a time",
+ "hook_sub": "The visual planner for your day",
+ "captions": [
+  {
+   "t": 4.002,
+   "title": "One thing at a time",
+   "sub": "Your current activity and its countdown"
+  },
+  {
+   "t": 9.524,
+   "title": "Your whole day, clearly",
+   "sub": "Travel and free time included"
+  },
+  {
+   "t": 14.9,
+   "title": "An activity in one screen",
+   "sub": "Time, duration, reminder or alarm"
+  },
+  {
+   "t": 27.618,
+   "title": "Your week in the calendar",
+   "sub": "All your activities, month by month"
+  },
+  {
+   "t": 30.167,
+   "title": "Day, night or automatic",
+   "sub": "Five colours to choose from"
+  }
+ ],
+ "outro": {
+  "title": "A visual planner to stay focused",
+  "line": "On iPhone and Android",
+  "badge": "stores",
+  "site": "brainboiled.com/flowday",
+  "lang": "en"
+ }
+}

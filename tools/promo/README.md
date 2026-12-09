@@ -24,4 +24,9 @@ Règle : toutes les vidéos affichent les deux stores (`"badge": "stores"`, `"la
    Couleurs et polices : celles du site (assets/css, assets/fonts).
 
 Textes des publications et calendrier : `posts.md`.
-Restent à tourner : FlowDay, MorseTree, RingWise (session avec leurs dépôts brainboiled).
+Copies web préparées par script : `flowday_web.py` (journée de démonstration, horloge à 8 h 40, Pro),
+`ringwise_web.py` (tireur de démonstration, version complète ; `flutter create . --platforms web` dans la copie).
+MorseTree : `--dart-define=MORSETREE_PRO=true --dart-define=PROMO_SLOW=4` et la ligne `sampleRate:` de
+`lib/modes/listen_controller.dart` multipliée par `PROMO_SLOW` (voir shoot_morsetree.py) ; faux micro : `morsewav.py`.
+`Session(..., slow_timers=True)` ralentit aussi les Timer de Dart (validation automatique de MorseTree).
+Écran de fin : badges des deux stores (`"badge": "stores"`).

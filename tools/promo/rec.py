@@ -26,13 +26,15 @@ class _Quiet(http.server.SimpleHTTPRequestHandler):
 
 
 class Session:
-    def __init__(self, web_dir, locale='fr-FR', port=0, storage=None, slow=1):
+    def __init__(self, web_dir, locale='fr-FR', port=0, storage=None, slow=1, args=(), slow_timers=False):
         self.web_dir, self.locale, self.storage = web_dir, locale, storage
         self.slow = slow          # horloge de l'appli ralentie d'autant (ralenti filmé puis accéléré au montage)
         self.frames = []          # (t, chemin)
         self.marks = []           # (t, nom)
         self.tmp = tempfile.mkdtemp(prefix='rec_')
         self.port = port
+        self.slow_timers = slow_timers  # ralentit aussi setTimeout/setInterval (Timer de Dart)
+        self.args = list(args)   # options Chromium en plus (ex. faux micro : --use-file-for-fake-audio-capture)
 
     # -- démarrage / arrêt
     def __enter__(self):
@@ -41,9 +43,10 @@ class Session:
         self.port = self.httpd.server_address[1]
         threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
         self.pw = sync_playwright().start()
-        self.browser = self.pw.chromium.launch(args=['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'])
+        self.browser = self.pw.chromium.launch(args=['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] + self.args)
         self.ctx = self.browser.new_context(viewport={'width': W, 'height': H}, device_scale_factor=DPR,
-                                            locale=self.locale, has_touch=True)
+                                            locale=self.locale, has_touch=True,
+                                            permissions=['microphone'] if self.args else [])
         self.page = self.ctx.new_page()
         if self.storage:  # préférences à poser avant le démarrage (shared_preferences web : localStorage « flutter.<clé> »)
             js = ';'.join(f'localStorage.setItem({json.dumps(k)}, {json.dumps(v)})' for k, v in self.storage.items())
@@ -56,6 +59,11 @@ class Session:
               Date.now = () => d0 + (dn() - d0) / K;
               const raf = window.requestAnimationFrame.bind(window);
               window.requestAnimationFrame = cb => raf(ts => cb(p0 + (ts - p0) / K));
+              if ({'true' if self.slow_timers else 'false'}) {{
+                const st = window.setTimeout.bind(window), si = window.setInterval.bind(window);
+                window.setTimeout = (f, d, ...a) => st(f, (d || 0) * K, ...a);
+                window.setInterval = (f, d, ...a) => si(f, (d || 0) * K, ...a);
+              }}
             }})();''')
         self.cdp = self.ctx.new_cdp_session(self.page)
         self.cdp.on('Page.screencastFrame', self._frame)

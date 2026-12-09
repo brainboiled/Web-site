@@ -77,6 +77,54 @@ On the App Store and Google Play, link in bio.
 
 ---
 
+## MorseTree
+
+**EN**
+Morse code you can actually see 📡
+Key in Morse and watch the path light up on an animated circuit board. Write a message and the board plays it, let MorseTree listen and decode live, learn one sign at a time. Nine boards: letters, numbers, accents, Cyrillic, Greek, Japanese.
+On the App Store and Google Play, link in bio.
+#morsecode #morse #hamradio #amateurradio #cw #learnmorse #MorseTree
+
+**FR**
+Le morse, enfin visible 📡
+Tapez en morse et regardez le chemin s'allumer sur une carte électronique animée. Écrivez un message, la carte le joue ; MorseTree écoute et traduit en direct ; apprenez signe après signe. Neuf cartes : lettres, chiffres, accents, cyrillique, grec, japonais.
+Sur l'App Store et Google Play, lien en bio.
+#morse #codemorse #radioamateur #cw #apprendrelemorse #MorseTree
+
+---
+
+## FlowDay
+
+**EN**
+One thing at a time ✨
+FlowDay shows your current activity and its countdown, your whole day with travel and free time, and lets you add an activity on one screen: time, duration, reminder or alarm. Made for people with ADHD and anyone whose days run away from them.
+On the App Store and Google Play, link in bio.
+#adhd #adhdtips #planner #dailyplanner #productivity #executivefunction #FlowDay
+
+**FR**
+Une seule chose à la fois ✨
+FlowDay affiche l'activité en cours et son compte à rebours, toute ta journée avec trajets et temps libres, et te laisse ajouter une activité en un écran : heure, durée, rappel ou alarme. Pensée pour les TDAH et pour tous ceux dont les journées filent.
+Sur l'App Store et Google Play, lien en bio.
+#tdah #tdahadulte #planning #organisation #productivite #FlowDay
+
+---
+
+## RingWise
+
+**EN**
+Score your targets, understand your mistakes 🎯
+RingWise scores your card to the decimal, maps where your shots go, explains the probable causes and the clicks to give your sight, tracks your progress, guns and pellets, and comes with a shooting school and an aiming simulator.
+On the App Store and Google Play, link in bio.
+#sportshooting #airrifle #10mairrifle #issf #shooting #RingWise
+
+**FR**
+Comptez vos cartons, comprenez vos erreurs 🎯
+RingWise compte votre carton au dixième, montre où partent vos coups, explique les causes probables et les clics à donner au dioptre, suit votre progression, vos armes et vos plombs, avec une École de tir et un simulateur de visée.
+Sur l'App Store et Google Play, lien en bio.
+#tirsportif #carabine10m #tir10m #FFTir #issf #RingWise
+
+---
+
 ## Calendrier proposé (heure de Paris)
 
 Une appli tous les deux jours à 18 h 30, en commençant par les applis déjà publiées. Les versions anglaises passent la semaine suivante, même ordre, à 19 h 30.
@@ -93,4 +141,4 @@ Une appli tous les deux jours à 18 h 30, en commençant par les applis déjà p
 | mar. 22 déc. | DrawWise | EN |
 | jeu. 24 déc. | PingWise (teaser) | EN |
 
-FlowDay, MorseTree et RingWise : à ajouter quand leurs vidéos sont tournées (nouvelle session avec leurs dépôts).
+FlowDay, MorseTree et RingWise : vidéos tournées le 9 déc. (MorseTree anglais programmée seule après validation, voir plus bas).

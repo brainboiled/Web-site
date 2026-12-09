@@ -1,0 +1,53 @@
+{
+ "colors": {
+  "fond": "#1B5163",
+  "fond2": "#0B2A35",
+  "texte": "#F5FAFB",
+  "gris": "#B9D2D8",
+  "accent": "#FFC438",
+  "sur_accent": "#0B2A35"
+ },
+ "font_title": "/home/claude/promo/fonts/nunito-800-normal.ttf",
+ "font_body": "/home/claude/promo/fonts/urbanist-600-normal.ttf",
+ "icon": "/home/claude/ios15/FlowDay/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+ "name": "FlowDay",
+ "rec": "/tmp/out/flowday/fr.mp4",
+ "rec_start": 4.001,
+ "rec_end": 34.274,
+ "hook": "Une chose à la fois",
+ "hook_sub": "Le planning visuel de ta journée",
+ "captions": [
+  {
+   "t": 4.001,
+   "title": "Une seule chose à la fois",
+   "sub": "L'activité en cours et son compte à rebours"
+  },
+  {
+   "t": 9.518,
+   "title": "Toute ta journée, en clair",
+   "sub": "Trajets et temps libres compris"
+  },
+  {
+   "t": 14.853,
+   "title": "Une activité en un écran",
+   "sub": "Heure, durée, rappel ou alarme"
+  },
+  {
+   "t": 27.595,
+   "title": "Ta semaine dans l'agenda",
+   "sub": "Toutes tes activités, mois par mois"
+  },
+  {
+   "t": 30.144,
+   "title": "Jour, nuit ou automatique",
+   "sub": "Cinq couleurs au choix"
+  }
+ ],
+ "outro": {
+  "title": "Le planning visuel pour rester concentré",
+  "line": "Sur iPhone et Android",
+  "badge": "stores",
+  "site": "brainboiled.com/flowday",
+  "lang": "fr"
+ }
+}

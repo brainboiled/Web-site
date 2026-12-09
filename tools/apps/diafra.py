@@ -4,7 +4,7 @@ pas d'essai), lib/camera_screen.dart (viseur), lib/lessons.dart, lib/glossary.da
 
 PAGE = dict(
     langs=['fr', 'en', 'es', 'pt', 'de', 'it', 'ja', 'pl', 'nl'], extra=[],
-    play=None, appstore=None, paid='once', trial=False,
+    play="https://play.google.com/store/apps/details?id=com.BrainBoiled.Diafra", appstore=None, paid='once', trial=False,
     emoji=['🎛️', '🌗', '🎯', '📚', '📖', '📐'],
     L={
  'fr': dict(tagline="Apprends la photo en réglant un vrai appareil : simulateur, leçons, exercices.",

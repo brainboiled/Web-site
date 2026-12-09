@@ -241,3 +241,14 @@ img{max-width:100%;height:auto}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .app-note{text-align:center;color:var(--app-gris);font-size:.92rem;margin:-8px auto 22px;max-width:560px}
+
+/* cartes de l'accueil : toute la carte mène à la page de l'appli (lien étiré du titre),
+   l'icône et le badge Google Play mènent au store */
+.app-card{position:relative}
+.app-card .card-link{color:inherit;text-decoration:none}
+.app-card .card-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.app-card .icon-link,.app-card .play-badge{position:relative;z-index:1;display:inline-flex;line-height:0}
+.app-card .play-badge img{height:40px;width:auto}
+.play-badge img{display:block;height:52px;width:auto}
+.app-page .store-col .play-badge{display:inline-block;margin-top:10px}
+.tm-note{margin:28px 0 0;text-align:center;color:var(--app-gris);font-size:.75rem;opacity:.8}

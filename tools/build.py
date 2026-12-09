@@ -122,6 +122,43 @@ def site_foot(lang, app=None):
             f'<nav>{"".join(links)}</nav><span>© 2026 BrainBoiled</span></div></footer>')
 
 
+# ---------------------------------------------------------------- badge Google Play officiel
+# Badges téléchargés depuis https://play.google.com/intl/en_us/badges/ (marges transparentes rognées, rien d'autre
+# n'est modifié) ; la mention de marque est demandée par les règles d'usage du badge.
+GP_ALT = {"en": "Get it on Google Play", "fr": "Disponible sur Google Play", "de": "Jetzt bei Google Play",
+          "pt": "Obter no Google Play", "es": "Disponible en Google Play", "ja": "Google Play で手に入れよう",
+          "it": "Disponibile su Google Play", "nl": "Ontdek het op Google Play", "pl": "Pobierz z Google Play"}
+GP_TM = {"en": "Google Play and the Google Play logo are trademarks of Google LLC.",
+         "fr": "Google Play et le logo Google Play sont des marques de Google LLC.",
+         "de": "Google Play und das Google Play-Logo sind Marken von Google LLC.",
+         "pt": "Google Play e o logótipo Google Play são marcas comerciais da Google LLC.",
+         "es": "Google Play y el logotipo de Google Play son marcas de Google LLC.",
+         "ja": "Google Play および Google Play ロゴは Google LLC の商標です。",
+         "it": "Google Play e il logo Google Play sono marchi di Google LLC.",
+         "nl": "Google Play en het Google Play-logo zijn handelsmerken van Google LLC.",
+         "pl": "Google Play i logo Google Play są znakami towarowymi Google LLC.",
+         "ru": "Google Play и логотип Google Play являются товарными знаками Google LLC.",
+         "el": "Το Google Play και το λογότυπο Google Play είναι εμπορικά σήματα της Google LLC.",
+         "bg": "Google Play и логото на Google Play са търговски марки на Google LLC.",
+         "id": "Google Play dan logo Google Play adalah merek dagang Google LLC.",
+         "fi": "Google Play ja Google Play -logo ovat Google LLC:n tavaramerkkejä.",
+         "ca": "Google Play i el logotip de Google Play són marques comercials de Google LLC.",
+         "sv": "Google Play och Google Play-logotypen är varumärken som tillhör Google LLC.",
+         "da": "Google Play og Google Play-logoet er varemærker tilhørende Google LLC.",
+         "nb": "Google Play og Google Play-logoen er varemerker for Google LLC.",
+         "sk": "Google Play a logo Google Play sú ochranné známky spoločnosti Google LLC."}
+
+
+def play_badge(lang, url, cls="play-badge", h=52):
+    alt = GP_ALT.get(lang, "Google Play")
+    return (f'<a class="{cls}" href="{url}" rel="noopener"><img src="/assets/badges/google-play-{lang}.png" '
+            f'alt="{alt}" height="{h}" width="{round(h * 404 / 120)}" loading="lazy"></a>')
+
+
+def tm_note(lang):
+    return f'<p class="tm-note">{GP_TM.get(lang, GP_TM["en"])}</p>'
+
+
 # ---------------------------------------------------------------- accueil
 def build_home():
     paths = {l: f"/{lp(l)}" for l in LANGS}
@@ -129,17 +166,22 @@ def build_home():
         cards = []
         for a in APPS:
             href = f"/{a['slug']}/{lp(lang)}"
-            chip = (f'<span class="chip live">{HOME["available"][lang]}</span>' if a["live"]
+            play = a.get("play") if a["live"] else None
+            chip = (play_badge(lang, play, h=40) if play else
+                    f'<span class="chip live">{HOME["available"][lang]}</span>' if a["live"]
                     else f'<span class="chip">{HOME["soon"][lang]}</span>')
+            icon = f'<img class="icon" src="/assets/apps/{a["slug"]}-icon-192.png" alt="" width="64" height="64" loading="lazy">'
+            if play:  # l'icône mène au Play Store, le reste de la carte à la page de l'appli
+                icon = f'<a class="icon-link" href="{play}" rel="noopener" aria-label="{a["name"]} — Google Play">{icon}</a>'
             cards.append(f"""
-      <a class="app-card" data-app="{a['slug']}" href="{href}">
+      <article class="app-card" data-app="{a['slug']}">
         <div class="head">
-          <img class="icon" src="/assets/apps/{a['slug']}-icon-192.png" alt="" width="64" height="64" loading="lazy">
-          <div><h3>{a['name']}</h3><p class="kind">{a['kind'][lang]}</p></div>
+          {icon}
+          <div><h3><a class="card-link" href="{href}">{a['name']}</a></h3><p class="kind">{a['kind'][lang]}</p></div>
         </div>
         <p class="pitch">{a['pitch'][lang]}</p>
         <div class="foot">{chip}<span class="go">{HOME['discover'][lang]}</span></div>
-      </a>""")
+      </article>""")
         values = "".join(f'<div class="value"><h3>{h}</h3><p>{p}</p></div>' for h, p in HOME["values"][lang])
         page = head(lang, HOME["title"][lang], HOME["description"][lang], f"/{lp(lang)}", paths) + f"""
 <body data-app="brainboiled">
@@ -158,6 +200,7 @@ def build_home():
     <h2 class="section-title">{HOME['studio_title'][lang]}</h2>
     <div class="values">{values}</div>
   </section>
+  <div class="wrap">{tm_note(lang)}</div>
 </main>
 {site_foot(lang)}
 </body>
@@ -233,8 +276,11 @@ def build_app_pages():
                 paid_line += " · " + C["trial"]
 
             def store(name, url):
-                inner = (f'<a class="store-note" href="{url}">{C["now"]}</a>' if url
-                         else f'<span class="store-note soon">{C["soon"]}</span>')
+                if url and name == 'Google Play':
+                    inner = play_badge(lang, url)
+                else:
+                    inner = (f'<a class="store-note" href="{url}">{C["now"]}</a>' if url
+                             else f'<span class="store-note soon">{C["soon"]}</span>')
                 return f'      <div class="store-col">\n        <h3>{name}</h3>\n        {inner}\n      </div>'
             links = [(legal_path(s, lang, k), LABELS[k].get(lang, LABELS[k]["en"])) for k in LEGAL_KINDS]
             links = "\n      ".join(f'<a href="{p}">{t}</a>' for p, t in links if p)
@@ -302,7 +348,7 @@ def build_app_pages():
       {links}
     </div>
   </footer>
-  <p style="text-align:center"><a class="back" href="{home}">{H('back_home', lang)}</a></p>
+  <p style="text-align:center"><a class="back" href="{home}">{H('back_home', lang)}</a></p>{tm_note(lang) if P['play'] else ''}
 </main>
 {site_foot(lang, app=s)}
 </body>

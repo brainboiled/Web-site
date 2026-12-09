@@ -117,7 +117,7 @@ APPS = [
                "it": "Un'attività alla volta, con conto alla rovescia in tempo reale. Non tutto. Solo adesso.",
                "nl": "Eén taak tegelijk, met live aftelling. Niet alles. Alleen nu.",
                "pl": "Jedno zadanie naraz, z odliczaniem na żywo. Nie wszystko. Tylko teraz."}},
-    {"slug": "diafra", "name": "Diafra", "live": False,
+    {"slug": "diafra", "name": "Diafra", "live": True, "play": "https://play.google.com/store/apps/details?id=com.BrainBoiled.Diafra",
      "kind": {"en": "Learn photography", "fr": "Apprendre la photo", "de": "Fotografieren lernen", "pt": "Aprender fotografia",
               "es": "Aprender fotografía", "ja": "写真を学ぶ", "it": "Imparare la fotografia", "nl": "Fotografie leren",
               "pl": "Nauka fotografii"},

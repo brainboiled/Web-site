@@ -59,7 +59,7 @@ def head(lang, title, desc, canonical_path, alternates, app=None, icon=None, og_
         icons = (f'<link rel="icon" type="image/png" sizes="32x32" href="/assets/apps/{app}-favicon-32.png">\n'
                  f'<link rel="apple-touch-icon" href="/assets/apps/{app}-apple-touch.png">')
         theme = {"flowday": "#123F4E", "diafra": "#16110A", "origins": "#0B0E1C", "morsetree": "#11151E", "ringwise": "#161A20",
-                 "drawwise": "#0B1630", "pingwise": "#06125E", "originstech": "#1C1108", "originskitchen": "#110B07"}[app]
+                 "drawwise": "#0B1630", "pingwise": "#06125E", "originstech": "#0A2345", "originskitchen": "#110B07"}[app]
     else:
         icons = ('<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">\n'
                  '<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">')

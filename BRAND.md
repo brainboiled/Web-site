@@ -130,10 +130,10 @@ Chaque appli a sa personnalité, mais toutes suivent les mêmes règles. C'est c
 | **RingWise** | Charbon `#161A20` | Orange mouche `#FF6A2B` | Crème carton `#F3F0E4` | Barlow Condensed Bold | Cible noire et crème, mouche orange |
 | **DrawWise** | Nuit `#0B1630` | Or étoile `#FFCA2E` | Rouge boule `#DE0214` | Barlow Condensed Bold | Boules 7, 14, 21 sur des barres, étoile dorée |
 | **PingWise** | Bleu nuit `#06125E` (appli : blanc) | Corail `#FF2D50` | Bleu vif `#0069FF` | Barlow Condensed Bold | Raquette corail à barres de stats, balle bleue |
-| **Origins Tech** | Paroi `#1C1108` | Cuivre `#E8894A` | Vert circuit `#9EC984` | Saira Stencil One / Rajdhani SemiBold | Roue dentée en matières successives (pierre, bois, cuivre, acier, circuit) autour d'un biface |
+| **Origins Tech** | Bleu nuit `#0A2345` | Cuivre `#F08534` | Vert circuit `#9EC984` | Saira Stencil One / Rajdhani SemiBold | Roue dentée à plat en matières successives (pierre, bois, cuivre, acier, circuit) autour d'une pointe de silex |
 | **Origins Kitchen** | Brun-noir `#110B07` | Laiton `#D9A65B` | Basilic `#8DB255` | IM Fell English | Toque, épi de blé et basilic dans un hublot de laiton |
 
-Origins Tech et Origins Kitchen sont de la famille Origins (même moteur, même disposition d'écran) : on garde le nom « Origins » suivi d'un mot, et chacun a son fond, sa signature et sa police. Le cuivre d'Origins Tech reste loin de l'orange de RingWise par son fond brun chaud et sa police au pochoir ; le laiton d'Origins Kitchen rappelle volontairement l'or d'Origins, sur un brun au lieu du bleu nuit.
+Origins Tech et Origins Kitchen sont de la famille Origins (même moteur, même disposition d'écran) : on garde le nom « Origins » suivi d'un mot, et chacun a son fond, sa signature et sa police. Le cuivre d'Origins Tech reste loin de l'orange de RingWise par son fond bleu nuit et sa police au pochoir (et loin d'Origins, dont le fond est presque noir et la signature or) ; le laiton d'Origins Kitchen rappelle volontairement l'or d'Origins, sur un brun au lieu du bleu nuit.
 
 Les deux ors (Diafra et Origins) restent distincts : l'or de Diafra est vif et chaud sur un brun, celui d'Origins est patiné, sur un bleu nuit, avec une police à l'ancienne.
 

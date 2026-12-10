@@ -111,8 +111,8 @@
   --app-titre:"Barlow Condensed",var(--font-brand); --app-titre-graisse:700; --app-titre-espace:.01em;
 }
 [data-app="originstech"]{
-  --app-fond:#1C1108; --app-fond-2:#100A05; --app-surface:#2B1A0D; --app-trait:rgba(240,211,168,.14);
-  --app-texte:#F0D3A8; --app-gris:#B39A7A; --app-accent:#E8894A; --app-accent-2:#9EC984; --app-sur-accent:#100A05;
+  --app-fond:#0A2345; --app-fond-2:#061224; --app-surface:#163A68; --app-trait:rgba(236,228,210,.14);
+  --app-texte:#ECE4D2; --app-gris:#9AAAC2; --app-accent:#F08534; --app-accent-2:#9EC984; --app-sur-accent:#061224;
   --app-titre:"Rajdhani",var(--font-brand); --app-titre-graisse:700; --app-titre-espace:.03em;
 }
 [data-app="originskitchen"]{

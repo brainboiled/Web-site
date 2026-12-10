@@ -12,32 +12,32 @@ L'identité est celle d'un **plan d'ingénieur qui traverse les époques** : gri
 
 ## Le logo et l'icône
 
-- **Symbole** : roue dentée en secteurs de matières successives (pierre, bois, cuivre, acier, circuit vert) ; au centre, un biface dans un hublot de cuivre riveté ; fond brun d'atelier.
-- **Icône** : `tools/icons/logo_1024.png` du dépôt OriginsTech (icônes Android et iOS déjà générées). `assets/brand/icon-1024.png` est encore l'ancien logo (engrenage et puce sur plan bleu) : à remplacer.
+- **Symbole** (icône 2D, version 0.8.3) : roue dentée à bord cuivre, en secteurs de matières successives (pierre, bois, cuivre, acier, circuit vert) ; au centre, une pointe de silex blanche dans un disque cuivre ; fond plein `bleu nuit`.
+- **Icône** : `assets/brand/icon-1024.png` du dépôt OriginsTech (même fichier pour Android, iOS et les stores ; fond adaptatif Android `#0A2345`). Copies du site : `assets/apps/originstech-*.png`.
 - **Logo avec le nom** : l'icône suivie de « Origins Tech » en Saira Stencil One, couleur `cuivre`.
-- L'ancien logo (engrenage et puce sur plan bleu) n'est plus utilisé nulle part.
-- Ne jamais redessiner la roue en aplat ni changer l'ordre des matières.
+- Les anciens logos (roue en relief sur fond brun, engrenage et puce sur plan bleu) ne sont plus utilisés nulle part.
+- Ne jamais changer l'ordre des matières de la roue.
 
 ## Les couleurs
 
-Couleurs de la marque (site, store, vidéos), prises du logo et de la première époque du jeu :
+Couleurs de la marque (site, store, vidéos), prises de l'icône et du cadre des captures :
 
 | Rôle | Jeton | Valeur |
 |---|---|---|
-| Fond de la marque, site | `paroi` | `#1C1108` |
-| Surfaces, cartes | `atelier` | `#2B1A0D` |
-| Bas des dégradés | `nuit` | `#100A05` |
-| Couleur signature : nom, boutons, titres des captures | `cuivre` | `#E8894A` |
+| Fond de la marque, site, fond de l'icône | `bleu-nuit` | `#0A2345` |
+| Surfaces, cartes, haut des dégradés | `plan` | `#163A68` |
+| Bas des dégradés, texte sur bouton cuivre | `abysse` | `#061224` |
+| Couleur signature : nom, boutons, titres et cadre des captures | `cuivre` | `#F08534` |
 | Crayon des annotations, mise en avant | `ocre` | `#FFC46B` |
-| Texte sur fond sombre, trait du plan | `trait` | `#F0D3A8` |
-| Filets, trait discret | `trait-discret` | `#8A6440` |
+| Texte sur fond sombre | `trait` | `#ECE4D2` |
+| Filets, trait discret (jamais pour du texte) | `trait-discret` | `#5E7699` |
 | Accent secondaire (l'avenir : électronique) | `circuit` | `#9EC984` |
 
-Contraste : cuivre sur paroi 7,2:1, trait sur paroi 12,9:1.
+Contraste : cuivre sur bleu nuit 6,1:1, trait sur bleu nuit 12,4:1, abysse sur cuivre 7,2:1.
 
 Dans le jeu, la palette change avec l'époque (`lib/theme/app_theme.dart`) : Préhistoire (paroi ocre), Antiquité (terre cuite), Moyen Âge (parchemin à l'encre brune), temps modernes (papier à dessin), révolution industrielle (bleu d'architecte), électronique (circuit imprimé), numérique (écran). Chaque époque a son fond, ses panneaux, son trait, son trait discret et son crayon.
 
-Le cuivre reste à l'écart des signatures voisines : l'orange de RingWise (`#FF6A2B`) est sur un charbon froid en Barlow Condensed ; le cuivre d'Origins Tech est sur un brun chaud, avec un logo au pochoir.
+Le cuivre reste à l'écart des signatures voisines : l'orange de RingWise (`#FF6A2B`) est sur un charbon froid en Barlow Condensed ; le cuivre d'Origins Tech est sur un bleu nuit, avec un logo au pochoir.
 
 ## La typographie
 
@@ -63,9 +63,9 @@ Toutes sous licence OFL, dans `assets/fonts/` du dépôt.
 
 ## Les visuels du store
 
-- **Icône** 512 × 512 (`tools/icons/logo_play_512.png`).
-- **Image de présentation** 1024 × 500 : dégradé `atelier` → `nuit`, grille millimétrée discrète, logo à gauche, « Origins Tech » en `cuivre` (Saira Stencil One), sous-titre en `trait`.
-- **Captures** : titre en `cuivre` (Rajdhani), sous-titre en `trait`, écran réel dans un téléphone.
+- **Icône** 512 × 512 (`store/visuels/icone-512.png`).
+- **Image de présentation** 1024 × 500 : dégradé `plan` → `abysse`, grille millimétrée discrète, logo à gauche, « Origins Tech » en `cuivre` (Saira Stencil One), sous-titre en `trait`.
+- **Captures** : fond dégradé `plan` → `bleu-nuit`, cadre `cuivre`, titre en `cuivre` (Rajdhani), sous-titre en `trait`, écran réel dans un téléphone (`store/shots.json`).
 
 ## L'éditeur
 

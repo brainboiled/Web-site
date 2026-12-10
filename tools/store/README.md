@@ -43,6 +43,10 @@ python3 tools/store/hero.py <dépôt> /tmp/gold/<appli> /tmp/kit/<Appli>   # en-
 - **Nom affiché** sous l'icône : le nom exact de l'appli.
 - **Faits cités** dans les textes (nombre de leçons, d'éléments…) : vérifiés dans le code.
 
+## Plusieurs achats intégrés (packs)
+
+`kit.json` peut porter `"iaps": [{"key", "id", "type", "promo"}]` au lieu d'un seul `"iap"` (Origins Kitchen : `kitchen_pack_italie`, `kitchen_pack_street`). Chaque langue donne alors `play.iaps.<key>` (`name` 55, `desc` 200) et `apple.iaps.<key>` (`name` 30, `desc` 45) ; `build_kit.py` écrit `achat-<key>-nom.txt` et `achat-<key>-description.txt` dans le dossier de la langue, et `commun/achat-<key>-image-promo-1024x1024.png` côté App Store.
+
 ## Langues au-delà des 9 du site
 
 - `kit.json` : chaque langue de fiche peut porter `"shots": "<code>"` (dossier des captures, ex. `nb` pour la fiche `no-NO`). Une langue sans bloc `apple` n'a pas de fiche App Store (le bulgare n'existe pas dans App Store Connect).

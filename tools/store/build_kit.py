@@ -28,6 +28,20 @@ def shots_lang(lc, v):
     return v.get('shots', lc[:2])
 
 
+def products(k):
+    """achats intégrés : liste « iaps » (plusieurs produits, ex. packs) ou l'ancien « iap » seul"""
+    if k.get('iaps'):
+        return k['iaps']
+    return [dict(k['iap'], key='')] if k.get('iap') else []
+
+
+def iap_files(d, p, prefix):
+    """nom et description de chaque produit dans la langue : achat-<clé>-nom.txt…"""
+    for key, t in p.get('iaps', {}).items():
+        write(os.path.join(d, f'achat-{key}-nom.txt'), t['name'])
+        write(os.path.join(d, f'achat-{key}-description.txt'), t['desc'])
+
+
 def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w', encoding='utf-8') as f:
@@ -64,6 +78,12 @@ def main(repo, visuels, out):
         for f, lim in APPLE_LIMITS.items():
             if f in v['apple'] and len(v['apple'][f]) > lim:
                 errors.append(f'Apple {lc} {f} : {len(v["apple"][f])} > {lim}')
+        for key, t in v['apple'].get('iaps', {}).items():
+            if len(t['name']) > 30 or len(t['desc']) > 45:
+                errors.append(f'Apple {lc} achat {key} : nom {len(t["name"])}/30, description {len(t["desc"])}/45')
+        for key, t in v['play'].get('iaps', {}).items():
+            if len(t['name']) > 55 or len(t['desc']) > 200:
+                errors.append(f'Play {lc} achat {key} : nom {len(t["name"])}/55, description {len(t["desc"])}/200')
         kw = v['apple']['keywords']
         if ', ' in kw:
             errors.append(f'Apple {lc} mots-clés : pas d\'espace après les virgules')
@@ -111,6 +131,7 @@ def main(repo, visuels, out):
             assert len(p['sub_benefits']) <= 4 and all(len(b) <= 40 for b in p['sub_benefits']), lc
             write(os.path.join(d, 'abonnement-nom.txt'), p['sub_name'])
             write(os.path.join(d, 'abonnement-avantages.txt'), '\n'.join(p['sub_benefits']))
+        iap_files(d, p, 'play')
         lg = shots_lang(lc, v)
         fp = os.path.join(repo, a['feature_lang'].format(lang=lg))
         rgb_copy(fp if os.path.exists(fp) else os.path.join(repo, a['feature']),
@@ -134,6 +155,14 @@ def main(repo, visuels, out):
                 shutil.copy(s, os.path.join(td, f'{i}.jpg'))
     notes_all = '\n'.join(f'<{lc}>\n{v["play"]["notes"]}\n</{lc}>' for lc, v in L.items())
     write(os.path.join(gp, 'commun', 'notes-de-version-toutes-langues.txt'), notes_all)
+    P = products(k)
+    if len(P) > 1:
+        play_iap = ('créer les produits intégrés ' + ', '.join(f"`{q['id']}`" for q in P) + ' (' + P[0]['type']
+                    + '), chacun avec son prix, et pour chaque langue son nom et sa description : `achat-<pack>-nom.txt` et `achat-<pack>-description.txt` du dossier de la langue.')
+    elif P:
+        play_iap = 'créer le produit intégré `' + P[0]['id'] + '` (' + P[0]['type'] + '), avec son prix.'
+    else:
+        play_iap = 'aucun produit intégré.'
     langs_list = ', '.join(f'`{lc}`' for lc in L if lc != k['default_lang']) or 'aucune'
     write(os.path.join(gp, '00-A-LIRE-Google-Play.md'), f"""
 # {app} — publication sur Google Play
@@ -153,7 +182,7 @@ Langue par défaut : {LANG_NAME[k['default_lang']]} (`{k['default_lang']}`). Aut
    - Captures d'écran du téléphone : `captures-telephone/1.jpg` à `{n_shots}.jpg`, dans l'ordre
    - Captures tablette 7 et 10 pouces : `captures-tablette-7/` et `captures-tablette-10/` (mêmes écrans, format tablette)
 5. **Traductions** (même page, *Gérer les traductions > Ajouter vos propres traductions*) : coche toutes les langues de la liste ci-dessus, puis pour chacune colle ses trois fichiers texte numérotés et envoie ses visuels (*Éléments graphiques localisés*).
-6. **Monétisation** : {('créer le produit intégré `' + k['iap']['id'] + '` (' + k['iap']['type'] + '), avec son prix.') if k.get('iap') else 'aucun produit intégré.'}
+6. **Monétisation** : {play_iap}
 7. **Tests** : piste de test fermé, App Bundle signé : `{k['build_play']}` → `build/app/outputs/bundle/release/app-release.aab`. Les notes de version de toutes les langues, au format attendu par la console, sont dans `commun/notes-de-version-toutes-langues.txt` (à coller tel quel).
 8. **Production** : un compte développeur personnel créé après le 13 novembre 2023 doit d'abord faire tourner un test fermé avec au moins 12 testeurs pendant 14 jours.
 
@@ -171,10 +200,22 @@ Les captures sont des rendus réels de l'appli (code de l'appli exécuté avec d
     pw = os.path.join(visuels, 'paywall_en.png')
     if os.path.exists(pw):
         rgb_copy(pw, os.path.join(c, 'achat-capture-revue.png'))
-    promo = os.path.join(repo, 'store/visuels/achat-promo-1024.png')
-    if k.get('iap') and os.path.exists(promo):
-        rgb_copy(promo, os.path.join(c, 'achat-image-promo-1024x1024.png'), (1024, 1024))
-        check_image(os.path.join(c, 'achat-image-promo-1024x1024.png'), (1024, 1024), alpha_ok=False)
+    P = products(k)
+    for q in P:
+        promo = os.path.join(repo, q.get('promo', 'store/visuels/achat-promo-1024.png'))
+        name = f"achat-{q['key']}-image-promo-1024x1024.png" if q.get('key') else 'achat-image-promo-1024x1024.png'
+        if os.path.exists(promo):
+            rgb_copy(promo, os.path.join(c, name), (1024, 1024))
+            check_image(os.path.join(c, name), (1024, 1024), alpha_ok=False)
+    iap_line = ', '.join(f"{q['id']} — {q['type']}" for q in P) or 'aucun'
+    if len(P) > 1:
+        apple_iap = ('5. **Achats intégrés** : créer ' + ', '.join(f"`{q['id']}`" for q in P) + ' (' + P[0]['type']
+                     + '), puis pour chaque langue le nom et la description de chaque produit : `achat-<pack>-nom.txt` et `achat-<pack>-description.txt`. Capture de revue (la même pour tous) : `commun/achat-capture-revue.png`. Image de chaque achat : `commun/achat-<pack>-image-promo-1024x1024.png`, sans texte, différente de l\'icône comme l\'exige Apple.')
+    elif P:
+        apple_iap = ('5. **Achats intégrés** : créer `' + P[0]['id'] + '` (' + P[0]['type'] + '), nom et description de chaque langue dans `achat-nom.txt` et `achat-description.txt`, capture de revue `commun/achat-capture-revue.png`. Image de l\'achat (section *Image* ou *App Store Promotion*) : `commun/achat-image-promo-1024x1024.png`, une seule image sans texte pour tous les pays, différente de l\'icône comme l\'exige Apple.')
+    else:
+        apple_iap = '5. **Achats intégrés** : aucun.'
+
     write(os.path.join(c, 'informations-generales.md'), f"""
 # Informations générales — {app}
 
@@ -191,7 +232,7 @@ Les captures sont des rendus réels de l'appli (code de l'appli exécuté avec d
 | URL de la politique de confidentialité | {k['privacy_url']} |
 | Copyright | {k['copyright']} |
 | Prix | {k['price']} |
-| Achat intégré | {(k['iap']['id'] + ' — ' + k['iap']['type']) if k.get('iap') else 'aucun'} |
+| Achats intégrés | {iap_line} |
 """)
     for lc, v in L.items():
         if 'apple' not in v:
@@ -205,7 +246,9 @@ Les captures sont des rendus réels de l'appli (code de l'appli exécuté avec d
         write(os.path.join(d, '4-description.txt'), p['description'])
         write(os.path.join(d, '5-mots-cles.txt'), p['keywords'])
         write(os.path.join(d, '6-nouveautes.txt'), p['whatsnew'])
-        if 'iap_name' in p:
+        if 'iaps' in p:
+            iap_files(d, p, 'apple')
+        elif 'iap_name' in p:
             write(os.path.join(d, 'achat-nom.txt'), p['iap_name'])
             write(os.path.join(d, 'achat-description.txt'), p['iap_desc'])
         # Message de fidélisation d'un abonnement (facultatif) : titre 66, texte 144.
@@ -245,7 +288,7 @@ Langue principale : {LANG_NAME[k['default_lang']]}. Localisations : {loc_list}.
 ## Avant App Store Connect
 
 1. **Compte Apple Developer** (99 USD par an) au nom sous lequel l'appli doit apparaître.
-2. **Identifiant** : dans *Certificates, Identifiers & Profiles > Identifiers*, créer l'App ID `{k['bundle_id']}`{' avec la capacité *In-App Purchase*' if k.get('iap') else ''}.
+2. **Identifiant** : dans *Certificates, Identifiers & Profiles > Identifiers*, créer l'App ID `{k['bundle_id']}`{' avec la capacité *In-App Purchase*' if P else ''}.
 3. **Compilation** : sur un Mac avec Xcode, `{k['build_apple']}`, puis envoyer `build/ios/ipa/*.ipa` avec l'appli *Transporter* (ou ouvrir `ios/Runner.xcworkspace` dans Xcode : *Product > Archive > Distribute App*). Signature : *Automatically manage signing* avec ton équipe.
 
 ## Dans App Store Connect, dans cet ordre
@@ -254,7 +297,7 @@ Langue principale : {LANG_NAME[k['default_lang']]}. Localisations : {loc_list}.
 2. **Informations sur l'app** : catégories, URL de confidentialité, copyright, droits sur le contenu (`commun/informations-generales.md`).
 3. **Confidentialité de l'app** : `commun/reponses-formulaires.md`.
 4. **Prix et disponibilité** : {k['price']}.
-{'5. **Achats intégrés** : créer `' + k['iap']['id'] + '` (' + k['iap']['type'] + '), nom et description de chaque langue dans `achat-nom.txt` et `achat-description.txt`, capture de revue `commun/achat-capture-revue.png`. Image de l\'achat (section *Image* ou *App Store Promotion*) : `commun/achat-image-promo-1024x1024.png`, une seule image sans texte pour tous les pays, différente de l\'icône comme l\'exige Apple.' if k.get('iap') else '5. **Achats intégrés** : aucun.'}
+{apple_iap}
 6. **Page de version 1.0**, pour chaque langue (menu des langues en haut à droite), avec le dossier de la langue :
    - Un fichier texte par champ, numérotés : `1-nom.txt`, `2-sous-titre.txt`, `3-texte-promotionnel.txt`, `4-description.txt`, `5-mots-cles.txt`, `6-nouveautes.txt` —
      texte promotionnel (170 max, modifiable sans nouvelle version), description, mots-clés (100 max, virgules sans espace),

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Origins Kitchen (com.BrainBoiled.OriginsKitchen), version 1.0 — d'après le dépôt OriginsKitchen : README.md et assets/data (version 1.0 : 101 recettes gratuites : bases, pâtes, sauces, grands classiques ; packs payants
 Italie kitchen_pack_italie, plus de 60 recettes, et Street food du monde kitchen_pack_street), docs/styles.md (trois styles), lib/services/premium.dart,
-9 langues. En ligne sur l'App Store (id6844086703) depuis le 11 déc. 2026 avec Italie et Street food ;
-Japon, Mexique, Fermentations et Pâtisserie & viennoiserie arrivent avec la 1.2.0 (comptes de recettes lus dans assets/data/elements.json)."""
+9 langues. En ligne sur l'App Store (id6844086703) depuis le 11 déc. 2026 ; les six packs
+(Italie, Street food, Japon, Mexique, Fermentations, Pâtisserie & viennoiserie) sont en vente (comptes de recettes lus dans assets/data/elements.json)."""
 
 PAGE = dict(
     langs=['fr', 'en', 'es', 'pt', 'de', 'it', 'nl', 'pl', 'ja'], extra=[],
@@ -21,7 +21,7 @@ PAGE = dict(
             free=['Les bases, les pâtes, les sauces et les grands classiques', '117 recettes'],
             product="Les packs",
             paid_line="À l'unité, sans abonnement",
-            paid=["Chaque pack s'achète une fois et se garde", 'Italie : 62 recettes (carbonara, pizzas, lasagnes, risotto, tiramisu)', 'Street food du monde : 62 recettes (galette-saucisse, tacos al pastor, takoyaki, falafels)', 'Japon (bientôt) : 62 recettes (ramen, sushis, tempura, donburi, wagashi)', 'Mexique (bientôt) : 59 recettes (tortillas, tamales, salsas, moles, tacos)', 'Fermentations (bientôt) : 63 recettes (yaourts, fromages, choucroute, kimchi, miso, kombucha)', 'Pâtisserie & viennoiserie (bientôt) : 59 recettes (macarons, canelés, kouign-amann, Paris-Brest, opéra)']),
+            paid=["Chaque pack s'achète une fois et se garde", 'Italie : 62 recettes (carbonara, pizzas, lasagnes, risotto, tiramisu)', 'Street food du monde : 62 recettes (galette-saucisse, tacos al pastor, takoyaki, falafels)', 'Japon : 62 recettes (ramen, sushis, tempura, donburi, wagashi)', 'Mexique : 59 recettes (tortillas, tamales, salsas, moles, tacos)', 'Fermentations : 63 recettes (yaourts, fromages, choucroute, kimchi, miso, kombucha)', 'Pâtisserie & viennoiserie : 59 recettes (macarons, canelés, kouign-amann, Paris-Brest, opéra)']),
  'en': dict(tagline="Mix what's in the pantry and rediscover real cooking recipes.",
             intro=["Flour, egg, milk, butter, a whisk, a pan, an oven: by mixing them you rediscover crêpe batter, béchamel, mayonnaise, shortcrust pastry… Every discovery explains why it works and, when we know it, where it comes from."],
             features=["The Origins gesture: pick up an ingredient, drop it on another, and a recipe is born",
@@ -34,7 +34,7 @@ PAGE = dict(
             free=['The basics, pastry, sauces and the great classics', '117 recipes'],
             product="Packs",
             paid_line="One at a time, no subscription",
-            paid=['Buy each pack once and keep it', 'Italy: 62 recipes (carbonara, pizza, lasagne, risotto, tiramisu)', 'World street food: 62 recipes (galette-saucisse, tacos al pastor, takoyaki, falafel)', 'Japan (coming soon): 62 recipes (ramen, sushi, tempura, donburi, wagashi)', 'Mexico (coming soon): 59 recipes (tortillas, tamales, salsas, moles, tacos)', 'Fermentation (coming soon): 63 recipes (yoghurt, cheese, sauerkraut, kimchi, miso, kombucha)', 'Pastry & viennoiserie (coming soon): 59 recipes (macarons, canelés, kouign-amann, Paris-Brest, opéra)']),
+            paid=['Buy each pack once and keep it', 'Italy: 62 recipes (carbonara, pizza, lasagne, risotto, tiramisu)', 'World street food: 62 recipes (galette-saucisse, tacos al pastor, takoyaki, falafel)', 'Japan: 62 recipes (ramen, sushi, tempura, donburi, wagashi)', 'Mexico: 59 recipes (tortillas, tamales, salsas, moles, tacos)', 'Fermentation: 63 recipes (yoghurt, cheese, sauerkraut, kimchi, miso, kombucha)', 'Pastry & viennoiserie: 59 recipes (macarons, canelés, kouign-amann, Paris-Brest, opéra)']),
  'es': dict(tagline="Mezcla lo que hay en la despensa y redescubre las verdaderas recetas de cocina.",
             intro=["Harina, huevo, leche, mantequilla, unas varillas, una sartén, un horno: mezclando redescubres la masa de crepes, la bechamel, la mayonesa, la masa quebrada… Cada descubrimiento explica por qué funciona y, cuando se sabe, de dónde viene."],
             features=["El gesto de Origins: toma un producto, suéltalo sobre otro y nace una receta",
@@ -47,7 +47,7 @@ PAGE = dict(
             free=['Las bases, las masas, las salsas y los grandes clásicos', '117 recetas'],
             product="Los packs",
             paid_line="Por unidad, sin suscripción",
-            paid=['Cada pack se compra una vez y es tuyo para siempre', 'Italia: 62 recetas (carbonara, pizzas, lasaña, risotto, tiramisú)', 'Street food del mundo: 62 recetas (galette-saucisse, tacos al pastor, takoyaki, falafel)', 'Japón (próximamente): 62 recetas (ramen, sushi, tempura, donburi, wagashi)', 'México (próximamente): 59 recetas (tortillas, tamales, salsas, moles, tacos)', 'Fermentaciones (próximamente): 63 recetas (yogures, quesos, chucrut, kimchi, miso, kombucha)', 'Pastelería y bollería (próximamente): 59 recetas (macarons, canelés, kouign-amann, Paris-Brest, ópera)']),
+            paid=['Cada pack se compra una vez y es tuyo para siempre', 'Italia: 62 recetas (carbonara, pizzas, lasaña, risotto, tiramisú)', 'Street food del mundo: 62 recetas (galette-saucisse, tacos al pastor, takoyaki, falafel)', 'Japón: 62 recetas (ramen, sushi, tempura, donburi, wagashi)', 'México: 59 recetas (tortillas, tamales, salsas, moles, tacos)', 'Fermentaciones: 63 recetas (yogures, quesos, chucrut, kimchi, miso, kombucha)', 'Pastelería y bollería: 59 recetas (macarons, canelés, kouign-amann, Paris-Brest, ópera)']),
  'pt': dict(tagline="Misture o que há na despensa e redescubra as verdadeiras receitas de cozinha.",
             intro=["Farinha, ovo, leite, manteiga, um batedor, uma frigideira, um forno: misturando, você redescobre a massa de crepe, o molho bechamel, a maionese, a massa podre… Cada descoberta explica por que funciona e, quando se sabe, de onde vem."],
             features=["O gesto de Origins: pegue um produto, solte-o sobre outro e nasce uma receita",
@@ -60,7 +60,7 @@ PAGE = dict(
             free=['As bases, as massas, os molhos e os grandes clássicos', '117 receitas'],
             product="Os pacotes",
             paid_line="Avulsos, sem assinatura",
-            paid=['Cada pacote é comprado uma vez e fica seu', 'Itália: 62 receitas (carbonara, pizzas, lasanha, risoto, tiramisù)', 'Street food do mundo: 62 receitas (galette-saucisse, tacos al pastor, takoyaki, falafel)', 'Japão (em breve): 62 receitas (lámen, sushi, tempurá, donburi, wagashi)', 'México (em breve): 59 receitas (tortilhas, tamales, salsas, moles, tacos)', 'Fermentações (em breve): 63 receitas (iogurtes, queijos, chucrute, kimchi, missô, kombucha)', 'Confeitaria e viennoiserie (em breve): 59 receitas (macarons, canelés, kouign-amann, Paris-Brest, ópera)']),
+            paid=['Cada pacote é comprado uma vez e fica seu', 'Itália: 62 receitas (carbonara, pizzas, lasanha, risoto, tiramisù)', 'Street food do mundo: 62 receitas (galette-saucisse, tacos al pastor, takoyaki, falafel)', 'Japão: 62 receitas (lámen, sushi, tempurá, donburi, wagashi)', 'México: 59 receitas (tortilhas, tamales, salsas, moles, tacos)', 'Fermentações: 63 receitas (iogurtes, queijos, chucrute, kimchi, missô, kombucha)', 'Confeitaria e viennoiserie: 59 receitas (macarons, canelés, kouign-amann, Paris-Brest, ópera)']),
  'de': dict(tagline="Misch, was die Vorratskammer hergibt, und entdecke echte Kochrezepte wieder.",
             intro=["Mehl, Ei, Milch, Butter, ein Schneebesen, eine Pfanne, ein Ofen: Beim Mischen entdeckst du Crêpeteig, Béchamel, Mayonnaise, Mürbeteig … Jede Entdeckung erklärt, warum es funktioniert, und, wenn man es weiß, woher sie kommt."],
             features=["Die Geste von Origins: Nimm eine Zutat, leg sie auf eine andere, und ein Rezept entsteht",
@@ -73,7 +73,7 @@ PAGE = dict(
             free=['Die Grundlagen, Teige, Saucen und die großen Klassiker', '117 Rezepte'],
             product="Die Pakete",
             paid_line="Einzeln, kein Abo",
-            paid=['Jedes Paket einmal kaufen und behalten', 'Italien: 62 Rezepte (Carbonara, Pizza, Lasagne, Risotto, Tiramisu)', 'Streetfood der Welt: 62 Rezepte (Galette-Saucisse, Tacos al Pastor, Takoyaki, Falafel)', 'Japan (demnächst): 62 Rezepte (Ramen, Sushi, Tempura, Donburi, Wagashi)', 'Mexiko (demnächst): 59 Rezepte (Tortillas, Tamales, Salsas, Moles, Tacos)', 'Fermentation (demnächst): 63 Rezepte (Joghurt, Käse, Sauerkraut, Kimchi, Miso, Kombucha)', 'Patisserie & Viennoiserie (demnächst): 59 Rezepte (Macarons, Canelés, Kouign-Amann, Paris-Brest, Opéra)']),
+            paid=['Jedes Paket einmal kaufen und behalten', 'Italien: 62 Rezepte (Carbonara, Pizza, Lasagne, Risotto, Tiramisu)', 'Streetfood der Welt: 62 Rezepte (Galette-Saucisse, Tacos al Pastor, Takoyaki, Falafel)', 'Japan: 62 Rezepte (Ramen, Sushi, Tempura, Donburi, Wagashi)', 'Mexiko: 59 Rezepte (Tortillas, Tamales, Salsas, Moles, Tacos)', 'Fermentation: 63 Rezepte (Joghurt, Käse, Sauerkraut, Kimchi, Miso, Kombucha)', 'Patisserie & Viennoiserie: 59 Rezepte (Macarons, Canelés, Kouign-Amann, Paris-Brest, Opéra)']),
  'it': dict(tagline="Mescola ciò che c'è in dispensa e ritrova le vere ricette di cucina.",
             intro=["Farina, uova, latte, burro, una frusta, una padella, un forno: mescolando ritrovi la pastella per crêpe, la besciamella, la maionese, la pasta brisée… Ogni scoperta spiega perché funziona e, quando si sa, da dove viene."],
             features=["Il gesto di Origins: prendi un prodotto, posalo su un altro e nasce una ricetta",
@@ -86,7 +86,7 @@ PAGE = dict(
             free=['Le basi, gli impasti, le salse e i grandi classici', '117 ricette'],
             product="I pacchetti",
             paid_line="Uno alla volta, senza abbonamento",
-            paid=['Ogni pacchetto si compra una volta e resta tuo', 'Italia: 62 ricette (carbonara, pizza, lasagne, risotto, tiramisù)', 'Street food dal mondo: 62 ricette (galette-saucisse, tacos al pastor, takoyaki, falafel)', 'Giappone (prossimamente): 62 ricette (ramen, sushi, tempura, donburi, wagashi)', 'Messico (prossimamente): 59 ricette (tortillas, tamales, salse, mole, tacos)', 'Fermentazioni (prossimamente): 63 ricette (yogurt, formaggi, crauti, kimchi, miso, kombucha)', 'Pasticceria e viennoiserie (prossimamente): 59 ricette (macaron, canelé, kouign-amann, Paris-Brest, opéra)']),
+            paid=['Ogni pacchetto si compra una volta e resta tuo', 'Italia: 62 ricette (carbonara, pizza, lasagne, risotto, tiramisù)', 'Street food dal mondo: 62 ricette (galette-saucisse, tacos al pastor, takoyaki, falafel)', 'Giappone: 62 ricette (ramen, sushi, tempura, donburi, wagashi)', 'Messico: 59 ricette (tortillas, tamales, salse, mole, tacos)', 'Fermentazioni: 63 ricette (yogurt, formaggi, crauti, kimchi, miso, kombucha)', 'Pasticceria e viennoiserie: 59 ricette (macaron, canelé, kouign-amann, Paris-Brest, opéra)']),
  'nl': dict(tagline="Meng wat er in de voorraadkast staat en ontdek echte recepten opnieuw.",
             intro=["Bloem, ei, melk, boter, een garde, een pan, een oven: door te mengen ontdek je pannenkoekbeslag, bechamel, mayonaise, kruimeldeeg… Elke ontdekking legt uit waarom het werkt en, als we het weten, waar ze vandaan komt."],
             features=["Het gebaar van Origins: pak een product, leg het op een ander en er ontstaat een recept",
@@ -99,7 +99,7 @@ PAGE = dict(
             free=['De basis, deeg, sauzen en de grote klassiekers', '117 recepten'],
             product="De pakketten",
             paid_line="Los te koop, geen abonnement",
-            paid=['Elk pakket koop je één keer en blijft van jou', 'Italië: 62 recepten (carbonara, pizza, lasagne, risotto, tiramisu)', 'Streetfood van de wereld: 62 recepten (galette-saucisse, tacos al pastor, takoyaki, falafel)', 'Japan (binnenkort): 62 recepten (ramen, sushi, tempura, donburi, wagashi)', 'Mexico (binnenkort): 59 recepten (tortilla’s, tamales, salsa’s, moles, taco’s)', 'Fermentatie (binnenkort): 63 recepten (yoghurt, kaas, zuurkool, kimchi, miso, kombucha)', 'Patisserie & viennoiserie (binnenkort): 59 recepten (macarons, canelés, kouign-amann, Paris-Brest, opéra)']),
+            paid=['Elk pakket koop je één keer en blijft van jou', 'Italië: 62 recepten (carbonara, pizza, lasagne, risotto, tiramisu)', 'Streetfood van de wereld: 62 recepten (galette-saucisse, tacos al pastor, takoyaki, falafel)', 'Japan: 62 recepten (ramen, sushi, tempura, donburi, wagashi)', 'Mexico: 59 recepten (tortilla’s, tamales, salsa’s, moles, taco’s)', 'Fermentatie: 63 recepten (yoghurt, kaas, zuurkool, kimchi, miso, kombucha)', 'Patisserie & viennoiserie: 59 recepten (macarons, canelés, kouign-amann, Paris-Brest, opéra)']),
  'pl': dict(tagline="Mieszaj to, co masz w spiżarni, i odkrywaj prawdziwe przepisy kulinarne.",
             intro=["Mąka, jajko, mleko, masło, trzepaczka, patelnia, piekarnik: mieszając, odkrywasz ciasto na naleśniki, beszamel, majonez, kruche ciasto… Każde odkrycie wyjaśnia, dlaczego to działa, i, jeśli wiadomo, skąd pochodzi."],
             features=["Gest z Origins: weź produkt, upuść go na inny i powstaje przepis",
@@ -112,7 +112,7 @@ PAGE = dict(
             free=['Podstawy, ciasta, sosy i wielkie klasyki', '117 przepisów'],
             product="Pakiety",
             paid_line="Pojedynczo, bez subskrypcji",
-            paid=['Każdy pakiet kupujesz raz i zostaje twój', 'Włochy: 62 przepisy (carbonara, pizza, lasagne, risotto, tiramisu)', 'Street food świata: 62 przepisy (galette-saucisse, tacos al pastor, takoyaki, falafel)', 'Japonia (wkrótce): 62 przepisy (ramen, sushi, tempura, donburi, wagashi)', 'Meksyk (wkrótce): 59 przepisów (tortille, tamales, salsy, mole, tacos)', 'Fermentacja (wkrótce): 63 przepisy (jogurty, sery, kapusta kiszona, kimchi, miso, kombucha)', 'Cukiernia i wypieki drożdżowe (wkrótce): 59 przepisów (makaroniki, canelés, kouign-amann, Paris-Brest, opéra)']),
+            paid=['Każdy pakiet kupujesz raz i zostaje twój', 'Włochy: 62 przepisy (carbonara, pizza, lasagne, risotto, tiramisu)', 'Street food świata: 62 przepisy (galette-saucisse, tacos al pastor, takoyaki, falafel)', 'Japonia: 62 przepisy (ramen, sushi, tempura, donburi, wagashi)', 'Meksyk: 59 przepisów (tortille, tamales, salsy, mole, tacos)', 'Fermentacja: 63 przepisy (jogurty, sery, kapusta kiszona, kimchi, miso, kombucha)', 'Cukiernia i wypieki drożdżowe: 59 przepisów (makaroniki, canelés, kouign-amann, Paris-Brest, opéra)']),
  'ja': dict(tagline="食料庫の材料を混ぜて、本物の料理レシピを見つけよう。",
             intro=["小麦粉、卵、牛乳、バター、泡立て器、フライパン、オーブン。混ぜ合わせると、クレープ生地、ベシャメル、マヨネーズ、パート・ブリゼ…が見つかります。発見ごとに、うまくいく理由と、わかっている場合はその由来を解説します。"],
             features=["Originsと同じ操作：材料を取って別の材料に重ねると、レシピが生まれる",
@@ -125,6 +125,6 @@ PAGE = dict(
             free=['基本、生地、ソース、定番料理', '117のレシピ'],
             product="パック",
             paid_line="1つずつ購入、サブスクリプションなし",
-            paid=['各パックは一度買えばずっと使えます', 'イタリア：62のレシピ（カルボナーラ、ピッツァ、ラザニア、リゾット、ティラミス）', '世界の屋台料理：62のレシピ（ガレット・ソシス、タコス・アル・パストール、たこ焼き、ファラフェル）', '日本（近日公開）：62のレシピ（ラーメン、寿司、天ぷら、丼、和菓子）', 'メキシコ（近日公開）：59のレシピ（トルティーヤ、タマル、サルサ、モレ、タコス）', '発酵（近日公開）：63のレシピ（ヨーグルト、チーズ、ザワークラウト、キムチ、味噌、コンブチャ）', 'パティスリーとヴィエノワズリー（近日公開）：59のレシピ（マカロン、カヌレ、クイニーアマン、パリ・ブレスト、オペラ）']),
+            paid=['各パックは一度買えばずっと使えます', 'イタリア：62のレシピ（カルボナーラ、ピッツァ、ラザニア、リゾット、ティラミス）', '世界の屋台料理：62のレシピ（ガレット・ソシス、タコス・アル・パストール、たこ焼き、ファラフェル）', '日本：62のレシピ（ラーメン、寿司、天ぷら、丼、和菓子）', 'メキシコ：59のレシピ（トルティーヤ、タマル、サルサ、モレ、タコス）', '発酵：63のレシピ（ヨーグルト、チーズ、ザワークラウト、キムチ、味噌、コンブチャ）', 'パティスリーとヴィエノワズリー：59のレシピ（マカロン、カヌレ、クイニーアマン、パリ・ブレスト、オペラ）']),
     },
 )

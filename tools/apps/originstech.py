@@ -6,7 +6,7 @@ tech_complet, nom « Version complète »), lib/l10n/strings.dart (9 langues). P
 
 PAGE = dict(
     langs=['fr', 'en', 'es', 'pt', 'de', 'it', 'nl', 'pl', 'ja'], extra=[],
-    play=None, appstore=None, paid='once', trial=False,
+    play=None, appstore='https://apps.apple.com/app/id6844076625', paid='once', trial=False,
     emoji=['🪨', '🔥', '🧵', '⚙️', '📐', '📜', '💡'],
     L={
  'fr': dict(tagline="Reconstruis les inventions humaines pièce par pièce, de la pierre taillée à aujourd'hui.",

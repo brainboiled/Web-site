@@ -234,5 +234,5 @@ APPS = [
                "pl": "Mieszanie zapasów ze spiżarni i odkrywanie prawdziwych przepisów: dlaczego się udają i skąd pochodzą."}},]
 
 # Ordre des tuiles de l'accueil (et des listes d'applis du site)
-APP_ORDER = ["flowday", "diafra", "morsetree", "origins", "originskitchen", "originstech", "pingwise", "ringwise", "drawwise"]
+APP_ORDER = ["flowday", "diafra", "morsetree", "origins", "originstech", "originskitchen", "pingwise", "ringwise", "drawwise"]
 APPS.sort(key=lambda a: APP_ORDER.index(a["slug"]) if a["slug"] in APP_ORDER else len(APP_ORDER))

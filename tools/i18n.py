@@ -232,3 +232,7 @@ APPS = [
                "it": "Mescolare la dispensa e ritrovare le vere ricette, con il perché e da dove vengono.",
                "nl": "De voorraadkast mengen en echte recepten herontdekken, met waarom ze werken en waar ze vandaan komen.",
                "pl": "Mieszanie zapasów ze spiżarni i odkrywanie prawdziwych przepisów: dlaczego się udają i skąd pochodzą."}},]
+
+# Ordre des tuiles de l'accueil (et des listes d'applis du site)
+APP_ORDER = ["flowday", "diafra", "morsetree", "origins", "originskitchen", "originstech", "pingwise", "ringwise", "drawwise"]
+APPS.sort(key=lambda a: APP_ORDER.index(a["slug"]) if a["slug"] in APP_ORDER else len(APP_ORDER))

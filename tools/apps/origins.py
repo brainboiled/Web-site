@@ -5,7 +5,7 @@ et lib/services/premium.dart (achat unique origines_temps_humains, pas d'essai) 
 
 PAGE = dict(
     langs=['fr', 'en', 'es', 'pt', 'de', 'it', 'nl', 'pl', 'ja'], extra=[],
-    play=None, appstore="https://apps.apple.com/app/id6841986125", paid='once', trial=False,
+    play="https://play.google.com/store/apps/details?id=com.BrainBoiled.Origins", appstore="https://apps.apple.com/app/id6841986125", paid='once', trial=False,
     emoji=['⚡', '🧪', '📜', '🌍', '🧑‍🔬', '📓', '💡'],
     L={
  'fr': dict(tagline="Combine les éléments et refais l'histoire du monde, du Big Bang à aujourd'hui.",

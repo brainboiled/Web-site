@@ -9,7 +9,7 @@ fédérations rangées par pays dans lib/federations.dart), lib/school_data.dart
 
 PAGE = dict(
     langs=['fr', 'en', 'de', 'da', 'it', 'nl', 'pt', 'sv', 'sk'], extra=['da', 'sv', 'sk'],
-    play=None, appstore=None, paid='sub', trial=True,
+    play="https://play.google.com/store/apps/details?id=com.BrainBoiled.RingWise", appstore=None, paid='sub', trial=True,
     emoji=['🎯', '📷', '📊', '🧠', '🔧', '🗒️', '📘'],
     L={
  'fr': dict(tagline="Comptez vos cartons de tir, comprenez vos erreurs et réglez votre visée.",

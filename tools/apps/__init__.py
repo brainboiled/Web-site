@@ -83,8 +83,8 @@ ENDONYMS = {'en': "English", 'fr': "Français", 'de': "Deutsch", 'pt': "Portugu�
             'it': "Italiano", 'nl': "Nederlands", 'pl': "Polski", 'ru': "Русский", 'el': "Ελληνικά", 'bg': "Български",
             'id': "Bahasa Indonesia", 'fi': "Suomi", 'ca': "Català", 'sv': "Svenska", 'da': "Dansk", 'nb': "Norsk bokmål", 'sk': "Slovenčina"}
 
-from . import flowday, diafra, origins, morsetree, ringwise, drawwise, pingwise, originstech, originskitchen  # noqa: E402
+from . import flowday, diafra, origins, morsetree, ringwise, drawwise, pingwise, originstech, originskitchen, collecwise  # noqa: E402
 
 PAGES = {'flowday': flowday.PAGE, 'diafra': diafra.PAGE, 'origins': origins.PAGE, 'morsetree': morsetree.PAGE,
-         'ringwise': ringwise.PAGE, 'drawwise': drawwise.PAGE, 'pingwise': pingwise.PAGE,
+         'ringwise': ringwise.PAGE, 'drawwise': drawwise.PAGE, 'pingwise': pingwise.PAGE, 'collecwise': collecwise.PAGE,
          'originstech': originstech.PAGE, 'originskitchen': originskitchen.PAGE}

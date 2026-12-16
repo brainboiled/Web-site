@@ -110,6 +110,11 @@
   --app-texte:#FFFFFF; --app-gris:#C9D3F5; --app-accent:#FF2D50; --app-accent-2:#0069FF; --app-sur-accent:#FFFFFF;
   --app-titre:"Barlow Condensed",var(--font-brand); --app-titre-graisse:700; --app-titre-espace:.01em;
 }
+[data-app="collecwise"]{
+  --app-fond:#172442; --app-fond-2:#121A2A; --app-surface:#1E2A44; --app-trait:rgba(245,241,232,.16);
+  --app-texte:#F5F1E8; --app-gris:#A8B0C0; --app-accent:#FF7A59; --app-accent-2:#A9BCE0; --app-sur-accent:#121A2A;
+  --app-titre:Georgia,"Times New Roman",serif; --app-titre-graisse:600; --app-titre-espace:0;
+}
 [data-app="originstech"]{
   --app-fond:#0A2345; --app-fond-2:#061224; --app-surface:#163A68; --app-trait:rgba(236,228,210,.14);
   --app-texte:#ECE4D2; --app-gris:#9AAAC2; --app-accent:#F08534; --app-accent-2:#9EC984; --app-sur-accent:#061224;

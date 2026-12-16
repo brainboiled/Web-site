@@ -474,3 +474,19 @@ for _s, _langs in _TK.items():
         _v['del_extra'] = [(h, t.replace('Origins', _nm)) for h, t in _o['del_extra']]
         _v['updated'] = _UPD[_l]
         A[_s]['L'][_l] = _v
+
+# ------------------------------------------------------------------ CollecWise
+A['collecwise'] = {'email': 'collecwise@brainboiled.com', 'iap': True, 'L': {
+ 'en': dict(desc="CollecWise helps you catalogue your collections (books, comics, manga, records, films, video games and collections you create), find the right edition of a series and follow what you paid.",
+            what="CollecWise Pro (purchase statistics by collection, year and publisher, second-hand savings, budget to complete your series)",
+            ip="Covers, titles and trademarks shown in the app belong to their respective owners.",
+            note=["Item details and covers come from public catalogues and from a retail partner. They may contain gaps or errors: you can correct them in the app.",
+                  "Some links lead to a retail partner (Fnac) through the Awin affiliate network: BrainBoiled may receive a commission on purchases made after tapping them, at no extra cost to you."],
+            data="collection, collections you created, cover and spine photos, downloaded covers, settings"),
+ 'fr': dict(desc="CollecWise vous aide à cataloguer vos collections (livres, BD, mangas, disques, films, jeux vidéo et collections que vous créez), à trouver la bonne édition d'une série et à suivre ce que vous avez payé.",
+            what="CollecWise Pro (statistiques d'achat par collection, par année et par éditeur, économies en occasion, budget pour compléter vos séries)",
+            ip="Les couvertures, titres et marques affichés dans l'appli appartiennent à leurs propriétaires respectifs.",
+            note=["Les fiches et couvertures proviennent de catalogues publics et d'un marchand partenaire. Elles peuvent comporter des manques ou des erreurs : vous pouvez les corriger dans l'appli.",
+                  "Certains liens mènent vers un marchand partenaire (la Fnac) par le réseau d'affiliation Awin : BrainBoiled peut recevoir une commission sur les achats faits après les avoir touchés, sans surcoût pour vous."],
+            data="collection, collections créées, photos de couvertures et de tranches, couvertures téléchargées, réglages"),
+}}

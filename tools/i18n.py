@@ -190,6 +190,19 @@ APPS = [
               "it": "Le statistiche descrivono le estrazioni passate: non cambiano le probabilità di un'estrazione. Riservato ai maggiori di 18 anni. Gioca responsabilmente.",
               "nl": "Statistieken beschrijven eerdere trekkingen: ze veranderen de kansen niet. 18+. Speel verantwoord.",
               "pl": "Statystyki opisują minione losowania: nie zmieniają szans w losowaniu. Od 18 lat. Graj odpowiedzialnie."}},
+    {"slug": "collecwise", "name": "CollecWise", "live": False,
+     "kind": {"en": "Collection manager", "fr": "Gestion de collection", "de": "Sammlungsverwaltung", "pt": "Gestão de coleções",
+              "es": "Gestión de colecciones", "ja": "コレクション管理", "it": "Gestione delle collezioni", "nl": "Verzamelbeheer",
+              "pl": "Zarządzanie kolekcją"},
+     "pitch": {"en": "Comics, manga, books, records, films, games and every kind of collection: scan, find the right edition, complete your series.",
+               "fr": "BD, mangas, livres, disques, films, jeux et collections en tout genre : scanner, trouver la bonne édition, compléter ses séries.",
+               "de": "Comics, Manga, Bücher, Platten, Filme, Spiele und Sammlungen aller Art: scannen, die richtige Ausgabe finden, Reihen vervollständigen.",
+               "pt": "Banda desenhada, mangás, livros, discos, filmes, jogos e coleções de todo o tipo: digitalizar, encontrar a edição certa, completar as séries.",
+               "es": "Cómics, mangas, libros, discos, películas, juegos y colecciones de todo tipo: escanear, encontrar la edición correcta, completar las series.",
+               "ja": "マンガ、BD、本、レコード、映画、ゲーム、あらゆるコレクションを。スキャンして正しい版を見つけ、シリーズを完成。",
+               "it": "Fumetti, manga, libri, dischi, film, giochi e collezioni di ogni tipo: scansionare, trovare l'edizione giusta, completare le serie.",
+               "nl": "Strips, manga, boeken, platen, films, games en verzamelingen van elke soort: scannen, de juiste editie vinden, reeksen aanvullen.",
+               "pl": "Komiksy, mangi, książki, płyty, filmy, gry i kolekcje wszelkiego rodzaju: skanowanie, właściwe wydanie, uzupełnianie serii."}},
     {"slug": "pingwise", "name": "PingWise", "live": False,
      "kind": {"en": "Table tennis · FFTT", "fr": "Tennis de table · FFTT", "de": "Tischtennis · FFTT", "pt": "Ténis de mesa · FFTT",
               "es": "Tenis de mesa · FFTT", "ja": "卓球・FFTT", "it": "Tennis tavolo · FFTT", "nl": "Tafeltennis · FFTT",
@@ -234,5 +247,5 @@ APPS = [
                "pl": "Mieszanie zapasów ze spiżarni i odkrywanie prawdziwych przepisów: dlaczego się udają i skąd pochodzą."}},]
 
 # Ordre des tuiles de l'accueil (et des listes d'applis du site)
-APP_ORDER = ["flowday", "diafra", "morsetree", "origins", "originstech", "originskitchen", "pingwise", "ringwise", "drawwise"]
+APP_ORDER = ["flowday", "diafra", "morsetree", "origins", "originstech", "originskitchen", "collecwise", "pingwise", "ringwise", "drawwise"]
 APPS.sort(key=lambda a: APP_ORDER.index(a["slug"]) if a["slug"] in APP_ORDER else len(APP_ORDER))

@@ -37,20 +37,25 @@ Fichiers de l'icône : `assets/icone/` du dépôt StopWise (dessin vectoriel `st
 
 Le turquoise est assez loin du vert de MorseTree (`#3DDC84`) : plus de 40° d'écart de teinte. Il ne ressemble à aucune autre signature de la famille.
 
-### Disponibilité des bornes
+### Actualisation de l'opérateur
 
-Ces couleurs servent pour les pastilles de la carte, les fiches et les listes. Les pastilles sont foncées, avec le nombre de points libres en blanc. Le contraste dépasse 4,5:1, ce qui les rend lisibles sur le fond de carte clair comme en mode sombre.
+La couleur des pastilles (carte, liste, fiche) dit depuis quand l'opérateur de la station a envoyé ses dernières données. Le chiffre est le nombre de points libres ; le liseré détache la pastille du fond de carte.
 
-| État | Jeton | Pastille | Texte sur fond sombre |
+| Âge des données | Jeton | Pastille | Chiffre |
 |---|---|---|---|
-| Disponibilité fiable | `dispo-fiable` | `#15803D` | `#22C55E` |
-| Données approximatives | `dispo-approx` | `#B45309` | `#F59E0B` |
-| Disponibilité inconnue | `dispo-inconnue` | `#6B7280` | `#8A8F98` |
-| Complet ou hors service | `dispo-complet` | `#B91C1C` | `#F87171` |
+| moins de 15 min | `frais-15min` | `#15803D` vert | blanc (5,0:1) |
+| moins de 1 h | `frais-1h` | `#4D7C0F` vert olive | blanc (5,0:1) |
+| moins de 12 h | `frais-12h` | `#EAB308` jaune, liseré `#854D0E` | charbon (9,1:1) |
+| moins de 24 h | `frais-24h` | `#A16207` doré | blanc (4,9:1) |
+| plus de 24 h | `frais-ancien` | `#B91C1C` rouge | blanc (6,5:1) |
+| station saturée | `frais-saturee` | `#6D28D9` violet | blanc (7,1:1) |
+| pas de mise à jour opérateur | `frais-aucune` | blanche, liseré `#64748B`, « ? » | ardoise |
+
+« Plus de 24 h » passe avant « saturée » : une station annoncée pleine depuis la veille n'est pas une information fiable.
+
+Dans la voiture, Android Auto n'affiche que quelques couleurs : vert (moins de 1 h), jaune (moins de 24 h), rouge (plus de 24 h), violet (saturée), gris (pas de mise à jour).
 
 Pour les horaires des lieux, « Ouvert » s'écrit en vert `#22C55E` et « Fermé » en rouge `#F87171` sur fond sombre.
-
-Dans la voiture, Android Auto impose ses propres couleurs (vert, jaune, gris par défaut) : on garde le même sens.
 
 ## La typographie
 

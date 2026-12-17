@@ -13,7 +13,7 @@ from terms_apps import A
 
 APP_NAMES = {'diafra': 'Diafra', 'origins': 'Origins', 'morsetree': 'MorseTree', 'ringwise': 'RingWise',
              'drawwise': 'DrawWise', 'pingwise': 'PingWise', 'collecwise': 'CollecWise',
-             'originstech': 'Origins Tech', 'originskitchen': 'Origins Kitchen'}
+             'originstech': 'Origins Tech', 'originskitchen': 'Origins Kitchen', 'stopwise': 'StopWise'}
 
 
 def e(s):

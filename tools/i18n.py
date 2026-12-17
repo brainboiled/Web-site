@@ -33,15 +33,15 @@ HOME = {
         "nl": "Bruisende ideeën, apps voor elke dag",
         "pl": "Kipiące pomysły, aplikacje na co dzień"},
     "description": {
-        "en": "BrainBoiled is an independent publisher of mobile apps: FlowDay, Diafra, Origins, MorseTree, RingWise, DrawWise and PingWise.",
-        "fr": "BrainBoiled est un éditeur indépendant d'applis mobiles : FlowDay, Diafra, Origins, MorseTree, RingWise, DrawWise et PingWise.",
-        "de": "BrainBoiled ist ein unabhängiger Herausgeber mobiler Apps: FlowDay, Diafra, Origins, MorseTree, RingWise, DrawWise und PingWise.",
-        "pt": "BrainBoiled é um editor independente de apps móveis: FlowDay, Diafra, Origins, MorseTree, RingWise, DrawWise e PingWise.",
-        "es": "BrainBoiled es un editor independiente de apps móviles: FlowDay, Diafra, Origins, MorseTree, RingWise, DrawWise y PingWise.",
-        "ja": "BrainBoiled はモバイルアプリの独立系パブリッシャーです：FlowDay、Diafra、Origins、MorseTree、RingWise、DrawWise、PingWise。",
-        "it": "BrainBoiled è un editore indipendente di app mobili: FlowDay, Diafra, Origins, MorseTree, RingWise, DrawWise e PingWise.",
-        "nl": "BrainBoiled is een onafhankelijke uitgever van mobiele apps: FlowDay, Diafra, Origins, MorseTree, RingWise, DrawWise en PingWise.",
-        "pl": "BrainBoiled to niezależny wydawca aplikacji mobilnych: FlowDay, Diafra, Origins, MorseTree, RingWise, DrawWise i PingWise."},
+        "en": "BrainBoiled is an independent publisher of mobile apps: FlowDay, Diafra, Origins, MorseTree, RingWise, DrawWise, PingWise and StopWise.",
+        "fr": "BrainBoiled est un éditeur indépendant d'applis mobiles : FlowDay, Diafra, Origins, MorseTree, RingWise, DrawWise, PingWise et StopWise.",
+        "de": "BrainBoiled ist ein unabhängiger Herausgeber mobiler Apps: FlowDay, Diafra, Origins, MorseTree, RingWise, DrawWise, PingWise und StopWise.",
+        "pt": "BrainBoiled é um editor independente de apps móveis: FlowDay, Diafra, Origins, MorseTree, RingWise, DrawWise, PingWise e StopWise.",
+        "es": "BrainBoiled es un editor independiente de apps móviles: FlowDay, Diafra, Origins, MorseTree, RingWise, DrawWise, PingWise y StopWise.",
+        "ja": "BrainBoiled はモバイルアプリの独立系パブリッシャーです：FlowDay、Diafra、Origins、MorseTree、RingWise、DrawWise、PingWise、StopWise。",
+        "it": "BrainBoiled è un editore indipendente di app mobili: FlowDay, Diafra, Origins, MorseTree, RingWise, DrawWise, PingWise e StopWise.",
+        "nl": "BrainBoiled is een onafhankelijke uitgever van mobiele apps: FlowDay, Diafra, Origins, MorseTree, RingWise, DrawWise, PingWise en StopWise.",
+        "pl": "BrainBoiled to niezależny wydawca aplikacji mobilnych: FlowDay, Diafra, Origins, MorseTree, RingWise, DrawWise, PingWise i StopWise."},
     "apps_title": {"en": "Our apps", "fr": "Nos applis", "de": "Unsere Apps", "pt": "As nossas apps", "es": "Nuestras apps",
                    "ja": "アプリ", "it": "Le nostre app", "nl": "Onze apps", "pl": "Nasze aplikacje"},
     "studio_title": {"en": "The studio", "fr": "Le studio", "de": "Das Studio", "pt": "O estúdio", "es": "El estudio",
@@ -219,6 +219,19 @@ APPS = [
      "note": {"en": "Unofficial app, FFTT data.", "fr": "Application non officielle, données FFTT.", "de": "Inoffizielle App, Daten der FFTT.",
               "pt": "Aplicação não oficial, dados da FFTT.", "es": "Aplicación no oficial, datos de la FFTT.", "ja": "非公式アプリ。データはFFTT提供。",
               "it": "App non ufficiale, dati FFTT.", "nl": "Onofficiële app, gegevens van de FFTT.", "pl": "Nieoficjalna aplikacja, dane FFTT."}},
+    {"slug": "stopwise", "name": "StopWise", "live": False,
+     "kind": {"en": "EV charging · live", "fr": "Bornes de recharge · en direct", "de": "Ladesäulen · live", "pt": "Postos de carregamento · em direto",
+              "es": "Puntos de recarga · en directo", "ja": "EV充電・リアルタイム", "it": "Colonnine di ricarica · in diretta", "nl": "Laadpalen · live",
+              "pl": "Ładowarki EV · na żywo"},
+     "pitch": {"en": "Free EV charging points around you, live, with what's open on foot while you charge. On your phone and in Android Auto.",
+               "fr": "Les bornes de recharge libres autour de toi, en direct, avec ce qui est ouvert à pied pendant la charge. Sur le téléphone et dans Android Auto.",
+               "de": "Freie Ladepunkte in deiner Nähe, live, und was zu Fuß während des Ladens geöffnet hat. Auf dem Handy und in Android Auto.",
+               "pt": "Os postos de carregamento livres à tua volta, em direto, e o que está aberto a pé enquanto carregas. No telemóvel e no Android Auto.",
+               "es": "Los puntos de recarga libres a tu alrededor, en directo, y lo que está abierto a pie mientras cargas. En el móvil y en Android Auto.",
+               "ja": "周辺の空いているEV充電器と、充電中に歩いて行ける営業中のお店をリアルタイムで。スマホとAndroid Autoで。",
+               "it": "Le colonnine di ricarica libere intorno a te, in diretta, e cosa è aperto a piedi mentre ricarichi. Sul telefono e in Android Auto.",
+               "nl": "Vrije laadpunten bij jou in de buurt, live, en wat er te voet open is terwijl je laadt. Op je telefoon en in Android Auto.",
+               "pl": "Wolne ładowarki EV w pobliżu, na żywo, i to, co jest otwarte pieszo podczas ładowania. W telefonie i w Android Auto."}},
     {"slug": "originstech", "name": "Origins Tech", "live": True, "appstore": "https://apps.apple.com/app/id6844076625",
      "kind": {"en": "Inventions game", "fr": "Jeu d'inventions", "de": "Erfinder-Spiel", "pt": "Jogo de invenções",
               "es": "Juego de inventos", "ja": "発明ゲーム", "it": "Gioco di invenzioni", "nl": "Uitvindersspel",
@@ -247,5 +260,5 @@ APPS = [
                "pl": "Mieszanie zapasów ze spiżarni i odkrywanie prawdziwych przepisów: dlaczego się udają i skąd pochodzą."}},]
 
 # Ordre des tuiles de l'accueil (et des listes d'applis du site)
-APP_ORDER = ["flowday", "diafra", "morsetree", "origins", "originstech", "originskitchen", "pingwise", "ringwise", "drawwise", "collecwise"]
+APP_ORDER = ["flowday", "diafra", "morsetree", "origins", "originstech", "originskitchen", "pingwise", "ringwise", "drawwise", "collecwise", "stopwise"]
 APPS.sort(key=lambda a: APP_ORDER.index(a["slug"]) if a["slug"] in APP_ORDER else len(APP_ORDER))

@@ -59,7 +59,7 @@ def head(lang, title, desc, canonical_path, alternates, app=None, icon=None, og_
         icons = (f'<link rel="icon" type="image/png" sizes="32x32" href="/assets/apps/{app}-favicon-32.png">\n'
                  f'<link rel="apple-touch-icon" href="/assets/apps/{app}-apple-touch.png">')
         theme = {"flowday": "#123F4E", "diafra": "#16110A", "origins": "#0B0E1C", "morsetree": "#11151E", "ringwise": "#161A20",
-                 "drawwise": "#0B1630", "pingwise": "#06125E", "collecwise": "#172442", "originstech": "#0A2345", "originskitchen": "#110B07"}[app]
+                 "drawwise": "#0B1630", "pingwise": "#06125E", "stopwise": "#151B20", "collecwise": "#172442", "originstech": "#0A2345", "originskitchen": "#110B07"}[app]
     else:
         icons = ('<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">\n'
                  '<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">')
@@ -326,7 +326,7 @@ def build_app_pages():
                               for em, t in zip(P["emoji"], T["features"]))
             li = lambda items: "\n".join(f"          <li>{e(x)}</li>" for x in items)
             paid_line = T.get("paid_line") or (C["once"] if P["paid"] == "once" else C["sub"])
-            if P["trial"]:
+            if P["trial"] and P["paid"]:
                 paid_line += " · " + C["trial"]
 
             def store(name, url):
@@ -344,6 +344,26 @@ def build_app_pages():
             base = f'\n    <p class="baseline">{e(T["baseline"])}</p>' if T.get("baseline") else ""
             note_html = f'\n  <p class="app-note">{e(note)}</p>' if note else ""
             home = f"/{lp(lang)}" if lang in LANGS else "/"
+            # Appli gratuite sans offre payante (paid=None) : pas de section « Formules ».
+            plans_html = "" if not P["paid"] else f"""  <section>
+    <h2>{C['plans']}</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>{C['free']}</h3>
+        <div class="price">{e(T.get('free_line') or C['free_line'])}</div>
+        <ul>
+{li(T['free'])}
+        </ul>
+      </div>
+      <div class="plan pro">
+        <h3>{e(T['product'])}</h3>
+        <div class="price">{paid_line}</div>
+        <ul>
+{li(T['paid'])}
+        </ul>
+      </div>
+    </div>
+  </section>"""
             page = head(lang, title, T["tagline"], f"/{s}/{lp(lang)}", paths, app=s) + f"""
 <body data-app="{s}" class="app-page">
 {topbar(lang, paths, app=s)}
@@ -365,25 +385,7 @@ def build_app_pages():
     </div>
   </section>
 
-  <section>
-    <h2>{C['plans']}</h2>
-    <div class="plans">
-      <div class="plan">
-        <h3>{C['free']}</h3>
-        <div class="price">{e(T.get('free_line') or C['free_line'])}</div>
-        <ul>
-{li(T['free'])}
-        </ul>
-      </div>
-      <div class="plan pro">
-        <h3>{e(T['product'])}</h3>
-        <div class="price">{paid_line}</div>
-        <ul>
-{li(T['paid'])}
-        </ul>
-      </div>
-    </div>
-  </section>
+{plans_html}
 
   <section>
     <h2>{C['langs']}</h2>

@@ -110,6 +110,11 @@
   --app-texte:#FFFFFF; --app-gris:#C9D3F5; --app-accent:#FF2D50; --app-accent-2:#0069FF; --app-sur-accent:#FFFFFF;
   --app-titre:"Barlow Condensed",var(--font-brand); --app-titre-graisse:700; --app-titre-espace:.01em;
 }
+[data-app="stopwise"]{
+  --app-fond:#151B20; --app-fond-2:#0E1317; --app-surface:#1F2930; --app-trait:rgba(34,211,238,.18);
+  --app-texte:#E9F4F6; --app-gris:#A9BCC2; --app-accent:#22D3EE; --app-accent-2:#FFD43B; --app-sur-accent:#151B20;
+  --app-titre:"Exo 2",var(--font-brand); --app-titre-graisse:700; --app-titre-espace:.01em;
+}
 [data-app="collecwise"]{
   --app-fond:#172442; --app-fond-2:#121A2A; --app-surface:#1E2A44; --app-trait:rgba(245,241,232,.16);
   --app-texte:#F5F1E8; --app-gris:#A8B0C0; --app-accent:#FF7A59; --app-accent-2:#A9BCE0; --app-sur-accent:#121A2A;

@@ -6,7 +6,7 @@ Un module par appli (diafra.py, origins.py…) définit PAGE :
   extra    : langues de l'appli hors des 9 du site, qui ont aussi leur page
   play     : lien Google Play si l'appli est publiée, sinon None (« Bientôt »)
   appstore : lien App Store si publiée, sinon None
-  paid     : 'once' (achat unique, sans abonnement), 'sub' (abonnement) ou 'packs' (achats à l'unité :
+  paid     : None (gratuite, sans section « Formules »), 'once' (achat unique, sans abonnement), 'sub' (abonnement) ou 'packs' (achats à l'unité :
              la ligne de prix vient alors de L[langue]['paid_line'])
   trial    : True si un essai gratuit de 7 jours existe
   emoji    : un emoji par fonctionnalité
@@ -83,8 +83,8 @@ ENDONYMS = {'en': "English", 'fr': "Français", 'de': "Deutsch", 'pt': "Portugu�
             'it': "Italiano", 'nl': "Nederlands", 'pl': "Polski", 'ru': "Русский", 'el': "Ελληνικά", 'bg': "Български",
             'id': "Bahasa Indonesia", 'fi': "Suomi", 'ca': "Català", 'sv': "Svenska", 'da': "Dansk", 'nb': "Norsk bokmål", 'sk': "Slovenčina"}
 
-from . import flowday, diafra, origins, morsetree, ringwise, drawwise, pingwise, originstech, originskitchen, collecwise  # noqa: E402
+from . import flowday, diafra, origins, morsetree, ringwise, drawwise, pingwise, originstech, originskitchen, collecwise, stopwise  # noqa: E402
 
 PAGES = {'flowday': flowday.PAGE, 'diafra': diafra.PAGE, 'origins': origins.PAGE, 'morsetree': morsetree.PAGE,
-         'ringwise': ringwise.PAGE, 'drawwise': drawwise.PAGE, 'pingwise': pingwise.PAGE, 'collecwise': collecwise.PAGE,
+         'ringwise': ringwise.PAGE, 'drawwise': drawwise.PAGE, 'pingwise': pingwise.PAGE, 'collecwise': collecwise.PAGE, 'stopwise': stopwise.PAGE,
          'originstech': originstech.PAGE, 'originskitchen': originskitchen.PAGE}

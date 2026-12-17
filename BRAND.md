@@ -132,8 +132,11 @@ Chaque appli a sa personnalité, mais toutes suivent les mêmes règles. C'est c
 | **PingWise** | Bleu nuit `#06125E` (appli : blanc) | Corail `#FF2D50` | Bleu vif `#0069FF` | Barlow Condensed Bold | Raquette corail à barres de stats, balle bleue |
 | **Origins Tech** | Bleu nuit `#0A2345` | Cuivre `#F08534` | Vert circuit `#9EC984` | Saira Stencil One / Rajdhani SemiBold | Roue dentée à plat en matières successives (pierre, bois, cuivre, acier, circuit) autour d'une pointe de silex |
 | **Origins Kitchen** | Brun-noir `#110B07` | Laiton `#D9A65B` | Basilic `#8DB255` | IM Fell English | Toque, épi de blé et basilic dans un hublot de laiton |
+| **StopWise** | Charbon `#151B20` | Turquoise `#22D3EE` | Jaune éclair `#FFD43B` | Exo 2 Bold | Prise blanche et éclair jaune dans un octogone turquoise (panneau stop) |
 
 Origins Tech et Origins Kitchen sont de la famille Origins (même moteur, même disposition d'écran) : on garde le nom « Origins » suivi d'un mot, et chacun a son fond, sa signature et sa police. Le cuivre d'Origins Tech reste loin de l'orange de RingWise par son fond bleu nuit et sa police au pochoir (et loin d'Origins, dont le fond est presque noir et la signature or) ; le laiton d'Origins Kitchen rappelle volontairement l'or d'Origins, sur un brun au lieu du bleu nuit.
+
+Le turquoise de StopWise est à plus de 40° du vert de MorseTree, et sa police (Exo 2) n'est utilisée par aucune autre appli.
 
 Les deux ors (Diafra et Origins) restent distincts : l'or de Diafra est vif et chaud sur un brun, celui d'Origins est patiné, sur un bleu nuit, avec une police à l'ancienne.
 

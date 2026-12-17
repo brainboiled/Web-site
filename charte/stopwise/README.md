@@ -45,7 +45,7 @@ La couleur des pastilles (carte, liste, fiche) dit depuis quand l'opérateur de 
 |---|---|---|---|
 | moins de 15 min | `frais-15min` | `#15803D` vert | blanc (5,0:1) |
 | moins de 1 h | `frais-1h` | `#4D7C0F` vert olive | blanc (5,0:1) |
-| moins de 12 h | `frais-12h` | `#EAB308` jaune, liseré `#854D0E` | charbon (9,1:1) |
+| moins de 12 h | `frais-12h` | `#EAB308` jaune | blanc (choix assumé : contraste 2,2:1, lu en gras) |
 | moins de 24 h | `frais-24h` | `#A16207` doré | blanc (4,9:1) |
 | plus de 24 h | `frais-ancien` | `#B91C1C` rouge | blanc (6,5:1) |
 | station saturée | `frais-saturee` | `#6D28D9` violet | blanc (7,1:1) |

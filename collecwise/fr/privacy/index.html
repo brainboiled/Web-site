@@ -35,7 +35,7 @@
 
 <p>L'appli enregistre sur votre téléphone : votre collection (titres, séries, codes-barres, prix payés, états, dates d'achat, notes), les collections que vous créez, les photos de couvertures et de tranches que vous prenez, les couvertures téléchargées et vos réglages. Ces informations ne nous sont pas envoyées. Elles sont effacées quand vous désinstallez l'appli ou effacez ses données.</p>
 
-<p>CollecWise n'a ni compte, ni publicité, ni outil de mesure d'audience.</p>
+<p>CollecWise n'a ni publicité, ni outil de mesure d'audience. Le compte est facultatif : il ne sert qu'à la synchronisation de CollecWise Pro (voir plus bas).</p>
 
 <h2>Appareil photo</h2>
 
@@ -57,16 +57,24 @@
 
 <p>Certains écrans proposent un lien pour acheter un objet, neuf ou d'occasion, chez un marchand partenaire. Ces liens passent par le réseau d'affiliation Awin : si vous achetez après avoir touché un lien, BrainBoiled peut recevoir une commission, sans changer le prix que vous payez. Le lien s'ouvre dans votre navigateur ; Awin et le marchand y déposent alors leurs propres cookies, selon leurs politiques. L'appli elle-même ne transmet aucune donnée personnelle à Awin ni au marchand. Politique de confidentialité d'Awin : <a href="https://www.awin.com/fr/politique-de-confidentialite">https://www.awin.com/fr/politique-de-confidentialite</a></p>
 
-<h2>Sauvegarde (CollecWise Pro)</h2>
+<h2>Compte et synchronisation (CollecWise Pro)</h2>
 
-<p>Si vous avez CollecWise Pro et activez la sauvegarde, l'appli copie votre collection, vos réglages et vos photos dans un seul fichier :</p>
+<p>Avec CollecWise Pro, vous pouvez vous connecter avec votre compte Google, ou votre compte Apple sur iPhone, pour retrouver votre collection sur tous vos appareils. La connexion passe par Firebase Authentication (Google) : BrainBoiled reçoit un identifiant de compte et votre adresse e-mail (Apple peut la masquer), jamais votre mot de passe.</p>
+
+<p>Une fois connecté, l'appli enregistre sur les serveurs Firebase de Google, dans votre espace réservé :</p>
 
 <ul>
-  <li>sur Android, dans le dossier privé de l'appli sur votre Google Drive (autorisation « drive.appdata » : CollecWise ne voit pas vos autres fichiers, et le fichier n'apparaît pas dans votre Drive) ;</li>
-  <li>sur iPhone, dans iCloud, avec le compte Apple du téléphone.</li>
+  <li>votre collection, vos collections créées et vos réglages, dans Firestore, à Paris (Union européenne) ;</li>
+  <li>vos photos personnelles (photos d'objets et de tranches, icônes et fonds que vous avez choisis), réduites à la taille d'affichage de l'appli, dans Cloud Storage, aux États-Unis. Ce transfert est encadré par les clauses contractuelles types et le Data Privacy Framework auxquels Google adhère.</li>
 </ul>
 
-<p>Ce fichier est sur votre compte Google ou Apple, et seulement là : BrainBoiled n'y a pas accès. Vous pouvez arrêter la sauvegarde, vous déconnecter de Google dans Réglages, ou supprimer le fichier depuis les réglages de stockage de votre compte Google ou iCloud.</p>
+<p>Les couvertures communes ne sont pas copiées dans votre compte : seul le code-barres de chaque objet est enregistré. Les règles de sécurité de la base n'autorisent que votre compte à lire ou modifier ces données. BrainBoiled ne les consulte pas, ne les vend pas et ne les partage avec personne.</p>
+
+<p>Vous pouvez vous déconnecter à tout moment (la collection reste sur le téléphone), ou supprimer votre compte et toutes vos données en ligne dans Réglages › Compte et synchronisation › Supprimer mes données en ligne.</p>
+
+<h2>Ancienne sauvegarde (Google Drive ou iCloud)</h2>
+
+<p>Les versions précédentes de CollecWise Pro proposaient une sauvegarde dans le dossier privé de l'appli sur Google Drive (autorisation « drive.appdata ») ou dans iCloud. La synchronisation la remplace. Une sauvegarde déjà faite reste sur votre compte Google ou Apple, et seulement là, et peut être restaurée depuis les Réglages. Vous pouvez la supprimer depuis les réglages de stockage de votre compte Google ou iCloud.</p>
 
 <h2>Achat de CollecWise Pro</h2>
 
@@ -78,7 +86,7 @@
 
 <h2>Vos droits et contact</h2>
 
-<p>BrainBoiled ne détient pas de données permettant de vous identifier : désinstaller l'appli supprime ce qui est sur le téléphone, et la sauvegarde se supprime depuis votre compte Google ou iCloud. Pour toute question : <a href="mailto:collecwise@brainboiled.com">collecwise@brainboiled.com</a></p>
+<p>Sans compte, BrainBoiled ne détient aucune donnée permettant de vous identifier. Avec un compte, vous pouvez à tout moment supprimer vos données en ligne depuis l'appli (Réglages › Compte et synchronisation), ou nous écrire pour exercer vos droits d'accès, de rectification et de suppression. Désinstaller l'appli supprime ce qui est sur le téléphone. Pour toute question : <a href="mailto:collecwise@brainboiled.com">collecwise@brainboiled.com</a></p>
 </main>
 <footer class="site-foot"><div class="wrap"><a href="/fr/"><img src="/assets/brand/brainboiled-logo-horizontal.png" alt="BrainBoiled" width="110" height="28"></a><nav><a href="mailto:contact@brainboiled.com">Contact</a></nav><span>© 2026 BrainBoiled</span></div></footer>
 </body>

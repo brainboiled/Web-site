@@ -8,7 +8,7 @@
 
 <p>The app stores on your phone: your collection (titles, series, barcodes, prices paid, condition, purchase dates, notes), the collections you create, the cover and spine photos you take, downloaded covers and your settings. This information is not sent to us. It is erased when you uninstall the app or clear its data.</p>
 
-<p>CollecWise has no account, no ads and no analytics.</p>
+<p>CollecWise has no ads and no analytics. An account is optional: it is only used for CollecWise Pro sync (see below).</p>
 
 <h2>Camera</h2>
 
@@ -30,16 +30,24 @@
 
 <p>Some screens offer a link to buy an item, new or second-hand, from a partner retailer. These links go through the Awin affiliate network: if you buy after tapping a link, BrainBoiled may receive a commission, at no extra cost to you. The link opens in your browser, where Awin and the retailer set their own cookies under their own policies. The app itself sends no personal data to Awin or to the retailer. Awin's privacy policy: <a href="https://www.awin.com/gb/privacy">https://www.awin.com/gb/privacy</a></p>
 
-<h2>Backup (CollecWise Pro)</h2>
+<h2>Account and sync (CollecWise Pro)</h2>
 
-<p>If you have CollecWise Pro and turn on backup, the app copies your collection, settings and photos into a single file:</p>
+<p>With CollecWise Pro, you can sign in with your Google account, or your Apple account on iPhone, to find your collection on all your devices. Sign-in goes through Firebase Authentication (Google): BrainBoiled receives an account identifier and your email address (Apple may hide it), never your password.</p>
+
+<p>Once signed in, the app stores on Google's Firebase servers, in your private space:</p>
 
 <ul>
-  <li>on Android, into the app's private folder in your Google Drive ("drive.appdata" permission: CollecWise cannot see your other files, and the file does not appear in your Drive);</li>
-  <li>on iPhone, into iCloud, with the phone's Apple account.</li>
+  <li>your collection, the collections you create and your settings, in Firestore, in Paris (European Union);</li>
+  <li>your personal photos (item and spine photos, icons and backgrounds you chose), reduced to the app's display size, in Cloud Storage, in the United States. This transfer is covered by the Standard Contractual Clauses and the Data Privacy Framework Google adheres to.</li>
 </ul>
 
-<p>This file is in your Google or Apple account, and only there: BrainBoiled has no access to it. You can stop the backup, disconnect Google in Settings, or delete the file from your Google or iCloud storage settings.</p>
+<p>Shared covers are not copied into your account: only each item's barcode is stored. The database security rules only let your account read or change this data. BrainBoiled does not look at it, sell it or share it with anyone.</p>
+
+<p>You can sign out at any time (the collection stays on your phone), or delete your account and all your online data in Settings › Account and sync › Delete my online data.</p>
+
+<h2>Previous backup (Google Drive or iCloud)</h2>
+
+<p>Earlier versions of CollecWise Pro offered a backup into the app's private folder on Google Drive ("drive.appdata" permission) or into iCloud. Sync replaces it. A backup already made stays in your Google or Apple account, and only there, and can be restored from Settings. You can delete it from your Google or iCloud storage settings.</p>
 
 <h2>Buying CollecWise Pro</h2>
 
@@ -51,4 +59,4 @@
 
 <h2>Your rights and contact</h2>
 
-<p>BrainBoiled holds no data that identifies you: uninstalling the app deletes what is on the phone, and the backup is deleted from your Google or iCloud account. For any question: <a href="mailto:collecwise@brainboiled.com">collecwise@brainboiled.com</a></p>
+<p>Without an account, BrainBoiled holds no data that identifies you. With an account, you can delete your online data from the app at any time (Settings › Account and sync), or write to us to exercise your rights of access, correction and deletion. Uninstalling the app deletes what is on the phone. For any question: <a href="mailto:collecwise@brainboiled.com">collecwise@brainboiled.com</a></p>

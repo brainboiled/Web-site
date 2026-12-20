@@ -181,7 +181,21 @@ def pingwise():
     save(im, 'pingwise_premium-promo-1024')
     return gold, dark
 
-for f, n in [(drawwise, 'drawwise'), (diafra, 'diafra'), (origins, 'origins'), (ringwise, 'ringwise'), (flowday, 'flowday'), (morsetree, 'morsetree'), (pingwise, 'pingwise')]:
+# ---------------- StopWise+ (abonnement)
+def stopwise():
+    gold, dark = '#F0C454', '#151B20'
+    im = radial('#1C3A44', '#0B1114', r=0.72)
+    glow(im, 760, hexc('#22D3EE', 60), 180)
+    ic = Image.open(A+'stopwise-icon-1024.png').convert('RGBA').resize((1500, 1500), Image.LANCZOS)
+    m = Image.new('L', ic.size, 0); ImageDraw.Draw(m).ellipse((0, 0, 1499, 1499), fill=255); ic.putalpha(m)
+    ring(im, 930, 24, hexc(gold)); ring(im, 800, 12, hexc('#22D3EE', 200))
+    paste_center(im, ic, 1500)
+    put_badge(im, gold, dark)
+    save(im, 'stopwise_plus-promo-1024')
+    return gold, dark
+
+
+for f, n in [(drawwise, 'drawwise'), (diafra, 'diafra'), (origins, 'origins'), (ringwise, 'ringwise'), (flowday, 'flowday'), (morsetree, 'morsetree'), (pingwise, 'pingwise'), (stopwise, 'stopwise')]:
     g, d = f()
     for sz in (512, 128):
         badge(g, d, sz*2).resize((sz, sz), Image.LANCZOS).save(OUT+f'{n}-badge-premium-{sz}.png')

@@ -34,7 +34,7 @@
   <a class="back" href="/stopwise/">← StopWise</a>
 <h1>StopWise Privacy Policy</h1>
 
-<div class="updated">Last updated: December 18, 2026</div>
+<div class="updated">Last updated: December 20, 2026</div>
 
 <p>StopWise is an app for Android, Android Auto and iOS that shows free electric vehicle charging points live, published by BrainBoiled (brainboiled.com). This page explains what the app does with your data. In short: your location is used to find nearby chargers and is not stored; there is no account, no advertising and no tracking.</p>
 
@@ -49,6 +49,12 @@
 <h2>Android Auto</h2>
 
 <p>In the car, the app reads the battery level and range reported by the car, to sort chargers by what you have left. These values stay on the phone. Searching for a town or address sends the text you type to the geocoding service of IGN, the French mapping agency (Géoplateforme, data.geopf.fr).</p>
+
+<h2>App verification and StopWise+ subscription</h2>
+
+<p>So that the server only answers the genuine StopWise app, the app proves it is authentic when it starts: on Android with Play Integrity (Google confirms the app comes from Google Play, on a normal device), on iPhone with App Attest (a key created in the phone&#x27;s secure chip, certified by Apple). The server keeps the App Attest public key and a random installation identifier; it issues a session token valid for 7 days, kept on the phone.</p>
+
+<p>If you subscribe to StopWise+, payment goes entirely through Google Play or the App Store: BrainBoiled never sees your payment details or your Google or Apple account. The app sends the server the proof of purchase provided by the store; the server checks it with Google or through Apple&#x27;s signature, works out the end date of the subscription, writes it into your session token, and does not keep the proof of purchase.</p>
 
 <h2>What stays on your phone</h2>
 
@@ -79,7 +85,7 @@
 
 <h2>Your rights</h2>
 
-<p>Since the server keeps neither your location nor, beyond 2 hours, your alert token, we hold nothing that could identify you. For any question, including under the GDPR, write to us.</p>
+<p>The server keeps neither your location nor, beyond 2 hours, your alert token. It only keeps the random installation identifier and, on iPhone, the App Attest public key, which cannot identify you. For any question, including under the GDPR, write to us.</p>
 
 <h2>Changes</h2>
 

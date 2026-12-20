@@ -34,7 +34,7 @@
   <a class="back" href="/stopwise/de/">← StopWise</a>
 <h1>Datenschutzerklärung von StopWise</h1>
 
-<div class="updated">Zuletzt aktualisiert: 18. Dezember 2026</div>
+<div class="updated">Zuletzt aktualisiert: 20. Dezember 2026</div>
 
 <p>StopWise ist eine App für Android, Android Auto und iOS, die freie Ladepunkte für Elektrofahrzeuge live anzeigt, herausgegeben von BrainBoiled (brainboiled.com). Diese Seite erklärt, was die App mit deinen Daten macht. Kurz gesagt: Dein Standort dient zur Suche nach Ladesäulen in der Nähe und wird nicht gespeichert; es gibt kein Konto, keine Werbung und kein Tracking.</p>
 
@@ -49,6 +49,12 @@
 <h2>Android Auto</h2>
 
 <p>Im Auto liest die App den Akkustand und die Reichweite, die das Fahrzeug meldet, um die Ladesäulen nach deiner Restreichweite zu sortieren. Diese Werte bleiben auf dem Telefon. Die Suche nach einem Ort oder einer Adresse sendet den eingegebenen Text an den Geocodierungsdienst des IGN, der französischen Landesvermessung (Géoplateforme, data.geopf.fr).</p>
+
+<h2>Prüfung der App und Abo StopWise+</h2>
+
+<p>Damit der Server nur der echten StopWise-App antwortet, weist die App beim Start ihre Echtheit nach: auf Android mit Play Integrity (Google bestätigt, dass die App aus Google Play stammt und auf einem normalen Gerät läuft), auf dem iPhone mit App Attest (ein Schlüssel im Sicherheitschip des Telefons, von Apple bestätigt). Der Server speichert den öffentlichen App-Attest-Schlüssel und eine zufällige Installationskennung; er stellt ein 7 Tage gültiges Sitzungstoken aus, das auf dem Telefon bleibt.</p>
+
+<p>Wenn du StopWise+ abonnierst, läuft die Zahlung vollständig über Google Play oder den App Store: BrainBoiled sieht weder deine Zahlungsdaten noch dein Google- oder Apple-Konto. Die App sendet dem Server den Kaufnachweis des Stores; der Server prüft ihn bei Google bzw. über die Signatur von Apple, ermittelt das Ablaufdatum des Abos, trägt es in dein Sitzungstoken ein und speichert den Kaufnachweis nicht.</p>
 
 <h2>Was auf deinem Telefon bleibt</h2>
 
@@ -79,7 +85,7 @@
 
 <h2>Deine Rechte</h2>
 
-<p>Da der Server weder deinen Standort noch, über 2 Stunden hinaus, dein Benachrichtigungs-Token speichert, haben wir nichts, was dich identifizieren könnte. Bei Fragen, auch nach der DSGVO, schreib uns.</p>
+<p>Der Server speichert weder deinen Standort noch, länger als 2 Stunden, dein Benachrichtigungs-Token. Er behält nur die zufällige Installationskennung und auf dem iPhone den öffentlichen App-Attest-Schlüssel, die dich nicht identifizieren. Bei Fragen, auch zur DSGVO, schreib uns.</p>
 
 <h2>Änderungen</h2>
 

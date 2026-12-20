@@ -34,7 +34,7 @@
   <a class="back" href="/stopwise/pl/">← StopWise</a>
 <h1>Polityka prywatności StopWise</h1>
 
-<div class="updated">Ostatnia aktualizacja: 18 grudnia 2026</div>
+<div class="updated">Ostatnia aktualizacja: 20 grudnia 2026</div>
 
 <p>StopWise to aplikacja na Androida, Android Auto i iOS, która pokazuje na żywo wolne punkty ładowania pojazdów elektrycznych, wydawana przez BrainBoiled (brainboiled.com). Ta strona wyjaśnia, co aplikacja robi z Twoimi danymi. W skrócie: Twoja lokalizacja służy do znalezienia pobliskich ładowarek i nie jest przechowywana; nie ma konta, reklam ani śledzenia.</p>
 
@@ -49,6 +49,12 @@
 <h2>Android Auto</h2>
 
 <p>W samochodzie aplikacja odczytuje poziom baterii i zasięg podawane przez pojazd, aby uporządkować ładowarki według pozostałego zasięgu. Te wartości zostają w telefonie. Wyszukiwanie miejscowości lub adresu wysyła wpisany tekst do usługi geokodowania IGN, francuskiego instytutu geograficznego (Géoplateforme, data.geopf.fr).</p>
+
+<h2>Weryfikacja aplikacji i subskrypcja StopWise+</h2>
+
+<p>Aby serwer odpowiadał tylko prawdziwej aplikacji StopWise, aplikacja przy uruchomieniu potwierdza swoją autentyczność: na Androidzie przez Play Integrity (Google potwierdza, że aplikacja pochodzi z Google Play i działa na zwykłym urządzeniu), na iPhonie przez App Attest (klucz utworzony w bezpiecznym układzie telefonu, poświadczony przez Apple). Serwer przechowuje klucz publiczny App Attest i losowy identyfikator instalacji; wydaje token sesji ważny 7 dni, przechowywany w telefonie.</p>
+
+<p>Jeśli wykupisz StopWise+, płatność odbywa się w całości przez Google Play lub App Store: BrainBoiled nigdy nie widzi twoich danych płatniczych ani konta Google lub Apple. Aplikacja przesyła serwerowi dowód zakupu wydany przez sklep; serwer sprawdza go w Google lub na podstawie podpisu Apple, ustala datę końca subskrypcji, zapisuje ją w tokenie sesji i nie przechowuje dowodu zakupu.</p>
 
 <h2>Co zostaje w telefonie</h2>
 
@@ -79,7 +85,7 @@
 
 <h2>Twoje prawa</h2>
 
-<p>Ponieważ serwer nie przechowuje Twojej lokalizacji ani, dłużej niż 2 godziny, tokenu powiadomień, nie mamy niczego, co pozwalałoby Cię zidentyfikować. W razie pytań, także w ramach RODO, napisz do nas.</p>
+<p>Serwer nie przechowuje twojej lokalizacji ani, dłużej niż 2 godziny, tokenu powiadomień. Zachowuje jedynie losowy identyfikator instalacji oraz, na iPhonie, klucz publiczny App Attest, które nie pozwalają cię zidentyfikować. W razie pytań, także dotyczących RODO, napisz do nas.</p>
 
 <h2>Zmiany</h2>
 

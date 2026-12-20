@@ -34,7 +34,7 @@
   <a class="back" href="/stopwise/fr/">← StopWise</a>
 <h1>Politique de confidentialité de StopWise</h1>
 
-<div class="updated">Dernière mise à jour : 18 décembre 2026</div>
+<div class="updated">Dernière mise à jour : 20 décembre 2026</div>
 
 <p>StopWise est une appli pour Android, Android Auto et iOS qui montre en direct les bornes de recharge libres pour véhicules électriques, éditée par BrainBoiled (brainboiled.com). Cette page explique ce que l&#x27;appli fait de vos données. En résumé : votre position sert à trouver les bornes proches et n&#x27;est pas conservée ; il n&#x27;y a ni compte, ni publicité, ni pistage.</p>
 
@@ -49,6 +49,12 @@
 <h2>Android Auto</h2>
 
 <p>Dans la voiture, l&#x27;appli lit le niveau de batterie et l&#x27;autonomie que la voiture communique, pour trier les bornes selon ce qu&#x27;il vous reste. Ces valeurs restent sur le téléphone. La recherche d&#x27;une ville ou d&#x27;une adresse envoie le texte tapé au service de géocodage de l&#x27;IGN (Géoplateforme, data.geopf.fr).</p>
+
+<h2>Vérification de l&#x27;appli et abonnement StopWise+</h2>
+
+<p>Pour que le serveur ne réponde qu&#x27;à la vraie appli StopWise, celle-ci prouve son authenticité au démarrage : sur Android par Play Integrity (Google confirme que l&#x27;appli vient du Play Store, sur un appareil normal), sur iPhone par App Attest (une clé créée dans la puce sécurisée du téléphone, attestée par Apple). Le serveur garde la clé publique App Attest et un identifiant d&#x27;installation tiré au hasard ; il délivre un jeton de session valable 7 jours, conservé sur le téléphone.</p>
+
+<p>Si vous souscrivez à StopWise+, le paiement passe entièrement par Google Play ou l&#x27;App Store : BrainBoiled ne voit jamais vos moyens de paiement ni votre compte Google ou Apple. L&#x27;appli transmet au serveur la preuve d&#x27;achat fournie par le store ; le serveur la vérifie auprès de Google ou par la signature d&#x27;Apple, en déduit la date de fin de l&#x27;abonnement, l&#x27;inscrit dans votre jeton de session, et ne conserve pas la preuve d&#x27;achat.</p>
 
 <h2>Ce qui reste sur votre téléphone</h2>
 
@@ -79,7 +85,7 @@
 
 <h2>Vos droits</h2>
 
-<p>Comme le serveur ne garde ni votre position ni, au-delà de 2 heures, votre jeton d&#x27;alerte, nous ne détenons rien qui permette de vous identifier. Pour toute question, y compris au titre du RGPD, écrivez-nous.</p>
+<p>Le serveur ne garde ni votre position ni, au-delà de 2 heures, votre jeton d&#x27;alerte. Il conserve seulement l&#x27;identifiant d&#x27;installation aléatoire et, sur iPhone, la clé publique App Attest, qui ne permettent pas de vous identifier. Pour toute question, y compris au titre du RGPD, écrivez-nous.</p>
 
 <h2>Modifications</h2>
 

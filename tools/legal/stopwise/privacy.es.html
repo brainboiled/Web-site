@@ -1,6 +1,6 @@
 <h1>Política de privacidad de StopWise</h1>
 
-<div class="updated">Última actualización: 18 de diciembre de 2026</div>
+<div class="updated">Última actualización: 20 de diciembre de 2026</div>
 
 <p>StopWise es una app para Android, Android Auto e iOS que muestra en directo los puntos de recarga libres para vehículos eléctricos, publicada por BrainBoiled (brainboiled.com). Esta página explica qué hace la app con tus datos. En resumen: tu ubicación sirve para encontrar los cargadores cercanos y no se guarda; no hay cuenta, ni publicidad, ni seguimiento.</p>
 
@@ -15,6 +15,12 @@
 <h2>Android Auto</h2>
 
 <p>En el coche, la app lee el nivel de batería y la autonomía que comunica el vehículo, para ordenar los cargadores según lo que te queda. Estos valores se quedan en el teléfono. La búsqueda de una ciudad o dirección envía el texto escrito al servicio de geocodificación del IGN, el instituto geográfico francés (Géoplateforme, data.geopf.fr).</p>
+
+<h2>Verificación de la app y suscripción StopWise+</h2>
+
+<p>Para que el servidor solo responda a la app StopWise auténtica, la app demuestra su autenticidad al iniciarse: en Android con Play Integrity (Google confirma que la app viene de Google Play, en un dispositivo normal), en iPhone con App Attest (una clave creada en el chip seguro del teléfono, certificada por Apple). El servidor guarda la clave pública de App Attest y un identificador de instalación aleatorio; emite un token de sesión válido 7 días, que se guarda en el teléfono.</p>
+
+<p>Si te suscribes a StopWise+, el pago pasa íntegramente por Google Play o el App Store: BrainBoiled nunca ve tus datos de pago ni tu cuenta de Google o Apple. La app envía al servidor el comprobante de compra que da la tienda; el servidor lo verifica con Google o mediante la firma de Apple, deduce la fecha de fin de la suscripción, la escribe en tu token de sesión y no guarda el comprobante.</p>
 
 <h2>Lo que se queda en tu teléfono</h2>
 
@@ -45,7 +51,7 @@
 
 <h2>Tus derechos</h2>
 
-<p>Como el servidor no guarda tu ubicación ni, más allá de 2 horas, tu token de aviso, no tenemos nada que permita identificarte. Para cualquier pregunta, también en virtud del RGPD, escríbenos.</p>
+<p>El servidor no guarda tu ubicación ni, más de 2 horas, tu token de alerta. Solo conserva el identificador de instalación aleatorio y, en iPhone, la clave pública de App Attest, que no permiten identificarte. Para cualquier pregunta, también en virtud del RGPD, escríbenos.</p>
 
 <h2>Cambios</h2>
 

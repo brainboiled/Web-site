@@ -18,7 +18,7 @@
 
 <p>Pour trouver la fiche d'un objet, l'appli envoie le code-barres ou les mots que vous avez tapés à des catalogues publics : le catalogue général de la Bibliothèque nationale de France, AniList (mangas), la base musicale ouverte MusicBrainz et Cover Art Archive (disques), Open Products Facts et Open Food Facts (objets divers). Pour afficher une couverture, elle peut demander l'image d'un code-barres à Open Library et au serveur de BrainBoiled. Ces demandes ne contiennent ni votre nom, ni votre collection, ni aucun identifiant personnel ; comme toute connexion internet, elles laissent voir l'adresse IP de votre connexion au service interrogé.</p>
 
-<p>Le serveur de BrainBoiled répond avec l'adresse de l'image, des prix et les liens du produit chez nos marchands partenaires. Il ne garde pas les codes demandés, en dehors d'un journal technique de courte durée qui sert à corriger les pannes.</p>
+<p>Le serveur de BrainBoiled répond avec l'adresse de l'image, des prix et les liens du produit chez nos marchands partenaires. Il ne garde ni les codes demandés, ni le texte de vos recherches : son journal technique note seulement le type de demande, sa durée et son résultat. Les réponses du catalogue de jeux vidéo y sont gardées au plus 7 jours, sans le texte cherché et sans lien avec vous, pour ne pas redemander la même chose.</p>
 
 <h2>Base CollecWise</h2>
 
@@ -32,7 +32,7 @@
 
 <h2>Compte et synchronisation (CollecWise Pro)</h2>
 
-<p>Avec CollecWise Pro, vous pouvez vous connecter avec votre compte Google ou votre compte Apple, pour retrouver votre collection sur tous vos appareils. La connexion passe par Firebase Authentication (Google) : BrainBoiled reçoit un identifiant de compte et votre adresse e-mail (Apple peut la masquer), jamais votre mot de passe.</p>
+<p>Avec CollecWise Pro, vous pouvez vous connecter avec votre compte Google ou votre compte Apple, pour retrouver votre collection sur tous vos appareils. La connexion passe par Firebase Authentication (Google) : BrainBoiled reçoit un identifiant de compte et votre adresse e-mail (Apple peut la masquer), jamais votre mot de passe. Avec un compte Google, Firebase enregistre aussi le nom et l'adresse de la photo de profil de ce compte ; l'appli ne s'en sert pas.</p>
 
 <p>Une fois connecté, l'appli enregistre sur les serveurs Firebase de Google, dans votre espace réservé :</p>
 

@@ -45,7 +45,7 @@
 
 <p>To find an item's details, the app sends the barcode or the words you typed to public catalogues: the general catalogue of the Bibliothèque nationale de France, AniList (manga), the open music database MusicBrainz and Cover Art Archive (records), Open Products Facts and Open Food Facts (miscellaneous items). To show a cover, it may request the image for a barcode from Open Library and the BrainBoiled server. These requests contain neither your name, nor your collection, nor any personal identifier; like any internet connection, they reveal your connection's IP address to the service queried.</p>
 
-<p>The BrainBoiled server replies with the image address, prices and the product's links at our partner retailers. It does not keep the barcodes requested, apart from a short-lived technical log used to fix faults.</p>
+<p>The BrainBoiled server replies with the image address, prices and the product's links at our partner retailers. It keeps neither the barcodes requested nor the text of your searches: its technical log only notes the type of request, how long it took and its result. Replies from the video game catalogue are kept for at most 7 days, without the text searched and with no link to you, to avoid asking for the same thing again.</p>
 
 <h2>CollecWise database</h2>
 
@@ -59,7 +59,7 @@
 
 <h2>Account and sync (CollecWise Pro)</h2>
 
-<p>With CollecWise Pro, you can sign in with your Google account or your Apple account, to find your collection on all your devices. Sign-in goes through Firebase Authentication (Google): BrainBoiled receives an account identifier and your email address (Apple may hide it), never your password.</p>
+<p>With CollecWise Pro, you can sign in with your Google account or your Apple account, to find your collection on all your devices. Sign-in goes through Firebase Authentication (Google): BrainBoiled receives an account identifier and your email address (Apple may hide it), never your password. With a Google account, Firebase also stores that account's name and the address of its profile picture; the app does not use them.</p>
 
 <p>Once signed in, the app stores on Google's Firebase servers, in your private space:</p>
 

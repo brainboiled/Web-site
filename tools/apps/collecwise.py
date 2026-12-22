@@ -6,7 +6,7 @@ statistiques d'achat et synchronisation), lib/i18n.dart (français et anglais)."
 
 PAGE = dict(
     langs=['fr', 'en'], extra=[],
-    play=None, appstore="https://apps.apple.com/app/id6848688989", paid='sub', trial=True,
+    play=None, appstore="https://apps.apple.com/app/id6848688989", paid='sub', trial='7_14',
     emoji=['📷', '📚', '🧩', '🎨', '📅', '📊'],
     L={
  'fr': dict(tagline="BD, mangas, livres, disques, films, jeux et collections en tout genre, rangés en un instant.",

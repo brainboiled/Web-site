@@ -6,7 +6,7 @@ navigation), i18n/textes.py (9 langues). Formule StopWise+ (abonnement mensuel o
 
 PAGE = dict(
     langs=['fr', 'en', 'de', 'pt', 'es', 'ja', 'it', 'nl', 'pl'], extra=[],
-    play=None, appstore=None, paid='sub', trial=True,
+    play=None, appstore=None, paid='sub', trial='7_14',
     emoji=['⚡', '🎨', '🗺️', '☕', '🚗', '🔔'],
     L={
  'fr': dict(tagline="Les bornes de recharge libres autour de toi, en direct.",

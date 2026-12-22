@@ -327,7 +327,7 @@ def build_app_pages():
             li = lambda items: "\n".join(f"          <li>{e(x)}</li>" for x in items)
             paid_line = T.get("paid_line") or (C["once"] if P["paid"] == "once" else C["sub"])
             if P["trial"] and P["paid"]:
-                paid_line += " · " + C["trial"]
+                paid_line += " · " + (C["trial14"] if P["trial"] == "7_14" else C["trial"])
 
             def store(name, url):
                 if url and name == 'Google Play':

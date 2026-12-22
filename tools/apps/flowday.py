@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """FlowDay (com.BrainBoiled.FlowDay) — textes repris de la page publiée (ancien site flowdayapp.com),
-vérifiés sur le code : abonnement FlowDay Pro mensuel ou annuel avec essai de 7 jours (pro_service.dart,
+vérifiés sur le code : abonnement FlowDay Pro mensuel ou annuel avec essai de 7 jours (mensuel) ou 14 jours (annuel) (pro_service.dart,
 pro_screen), son d'alarme, sauvegarde Google Drive, Google Agenda, partage en lecture seule, 5 couleurs, widget."""
 
 PAGE = dict(
     langs=['fr', 'en', 'es', 'pt', 'de', 'ja', 'it', 'nl', 'pl'], extra=[],
     play="https://play.google.com/store/apps/details?id=com.BrainBoiled.FlowDay", appstore=None,
-    paid='sub', trial=True,
+    paid='sub', trial='7_14',
     emoji=['📱', '🚶', '🔔', '📅', '🎨', '📲'],
     L={'en': {'tagline': 'A visual planner to stay focused on what matters.',
         'baseline': 'Not everything. Just now.',

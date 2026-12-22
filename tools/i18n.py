@@ -190,7 +190,7 @@ APPS = [
               "it": "Le statistiche descrivono le estrazioni passate: non cambiano le probabilità di un'estrazione. Riservato ai maggiori di 18 anni. Gioca responsabilmente.",
               "nl": "Statistieken beschrijven eerdere trekkingen: ze veranderen de kansen niet. 18+. Speel verantwoord.",
               "pl": "Statystyki opisują minione losowania: nie zmieniają szans w losowaniu. Od 18 lat. Graj odpowiedzialnie."}},
-    {"slug": "collecwise", "name": "CollecWise", "live": False,
+    {"slug": "collecwise", "name": "CollecWise", "live": True, "appstore": "https://apps.apple.com/app/id6848688989",
      "kind": {"en": "Collection manager", "fr": "Gestion de collection", "de": "Sammlungsverwaltung", "pt": "Gestão de coleções",
               "es": "Gestión de colecciones", "ja": "コレクション管理", "it": "Gestione delle collezioni", "nl": "Verzamelbeheer",
               "pl": "Zarządzanie kolekcją"},

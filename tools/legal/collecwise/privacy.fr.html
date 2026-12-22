@@ -1,6 +1,6 @@
 <h1>Politique de confidentialité de CollecWise</h1>
 
-<div class="updated">Dernière mise à jour : 19 décembre 2026</div>
+<div class="updated">Dernière mise à jour : 22 décembre 2026</div>
 
 <p>CollecWise est une application de gestion de collections (livres, BD, mangas, disques, films, jeux vidéo et collections créées par l'utilisateur), pour Android et iOS, éditée par BrainBoiled (brainboiled.com). Cette page explique ce que l'appli fait de vos données.</p>
 
@@ -8,7 +8,7 @@
 
 <p>L'appli enregistre sur votre téléphone : votre collection (titres, séries, codes-barres, prix payés, états, dates d'achat, notes), les collections que vous créez, les photos de couvertures et de tranches que vous prenez, les couvertures téléchargées et vos réglages. Ces informations ne nous sont pas envoyées. Elles sont effacées quand vous désinstallez l'appli ou effacez ses données.</p>
 
-<p>CollecWise n'a ni publicité, ni outil de mesure d'audience. Le compte est facultatif : il ne sert qu'à la synchronisation de CollecWise Pro (voir plus bas).</p>
+<p>CollecWise n'a ni publicité, ni outil de mesure d'audience. Le compte est facultatif : il sert à la synchronisation de CollecWise Pro et à reconnaître votre abonnement sur vos appareils (voir plus bas).</p>
 
 <h2>Appareil photo</h2>
 
@@ -16,7 +16,7 @@
 
 <h2>Recherches et couvertures</h2>
 
-<p>Pour trouver la fiche d'un objet, l'appli envoie le code-barres ou les mots que vous avez tapés à des catalogues publics : le catalogue général de la Bibliothèque nationale de France, la base musicale ouverte MusicBrainz et Cover Art Archive (disques). Pour afficher une couverture, elle peut demander l'image d'un code-barres à Google Livres, à Open Library et au serveur de BrainBoiled. Ces demandes ne contiennent ni votre nom, ni votre collection, ni aucun identifiant personnel ; comme toute connexion internet, elles laissent voir l'adresse IP de votre connexion au service interrogé.</p>
+<p>Pour trouver la fiche d'un objet, l'appli envoie le code-barres ou les mots que vous avez tapés à des catalogues publics : le catalogue général de la Bibliothèque nationale de France, AniList (mangas), la base musicale ouverte MusicBrainz et Cover Art Archive (disques), Open Products Facts et Open Food Facts (objets divers). Pour afficher une couverture, elle peut demander l'image d'un code-barres à Open Library et au serveur de BrainBoiled. Ces demandes ne contiennent ni votre nom, ni votre collection, ni aucun identifiant personnel ; comme toute connexion internet, elles laissent voir l'adresse IP de votre connexion au service interrogé.</p>
 
 <p>Le serveur de BrainBoiled répond avec l'adresse de l'image, des prix et les liens du produit chez nos marchands partenaires. Il ne garde pas les codes demandés, en dehors d'un journal technique de courte durée qui sert à corriger les pannes.</p>
 
@@ -32,7 +32,7 @@
 
 <h2>Compte et synchronisation (CollecWise Pro)</h2>
 
-<p>Avec CollecWise Pro, vous pouvez vous connecter avec votre compte Google, ou votre compte Apple sur iPhone, pour retrouver votre collection sur tous vos appareils. La connexion passe par Firebase Authentication (Google) : BrainBoiled reçoit un identifiant de compte et votre adresse e-mail (Apple peut la masquer), jamais votre mot de passe.</p>
+<p>Avec CollecWise Pro, vous pouvez vous connecter avec votre compte Google ou votre compte Apple, pour retrouver votre collection sur tous vos appareils. La connexion passe par Firebase Authentication (Google) : BrainBoiled reçoit un identifiant de compte et votre adresse e-mail (Apple peut la masquer), jamais votre mot de passe.</p>
 
 <p>Une fois connecté, l'appli enregistre sur les serveurs Firebase de Google, dans votre espace réservé :</p>
 
@@ -52,6 +52,8 @@
 <h2>Achat de CollecWise Pro</h2>
 
 <p>L'achat se fait par Google Play ou l'App Store, qui traitent le paiement selon leurs propres politiques. BrainBoiled ne reçoit pas vos coordonnées de paiement.</p>
+
+<p>Si vous êtes connecté à votre compte, l'appli transmet au serveur de BrainBoiled la référence de votre abonnement (jeton d'achat Google Play ou numéro de transaction App Store), avec un jeton de connexion qui identifie votre compte. Le serveur vérifie l'abonnement auprès de Google ou d'Apple, pour l'activer sur tous vos appareils et sur le site. Il garde l'identifiant du compte, cette référence, la formule, l'état et la date de fin de l'abonnement, l'indication d'un achat de test et la date de la dernière vérification. Ces informations sont effacées environ 60 jours après la fin de l'abonnement, ou lorsque vous supprimez vos données en ligne. Elles ne servent à rien d'autre et ne sont partagées avec personne d'autre que Google ou Apple, pour cette vérification.</p>
 
 <h2>Enfants</h2>
 

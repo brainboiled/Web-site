@@ -661,12 +661,37 @@ def build_links():
   <h2 class="section-title">{follow}</h2>
   {social_buttons()}
   {tm_note(lang, apple=True)}
+  <p class="tm-note"><a href="/credits/">Credits</a></p>
 </main>
 {site_foot(lang)}
 </body>
 </html>
 """
         write(f"{lp(lang)}links/index.html", page)
+
+
+def build_credits():
+    """Mentions demandées par les licences des voix de nos vidéos (CC BY, CC BY-SA)."""
+    a = lambda u, t: f'<a href="{u}" rel="noopener">{t}</a>'
+    by, bysa = a("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0"), a("https://creativecommons.org/licenses/by-sa/4.0/", "CC BY-SA 4.0")
+    page = head("en", "Credits — BrainBoiled", "Synthetic voices and icons used in our videos and on this site.", "/credits/", {"en": "/credits/"}) + f"""
+<body data-app="brainboiled" class="app-page legal">
+{topbar("en", {"en": "/credits/"})}
+<main class="wrap">
+  <h1>Credits / Crédits</h1>
+  <p>The voices in our videos are synthetic. / Les voix de nos vidéos sont des voix de synthèse.</p>
+  <ul>
+    <li>{a("https://huggingface.co/hexgrad/Kokoro-82M", "Kokoro-82M")}, hexgrad, Apache 2.0</li>
+    <li>French / français: {a("https://datashare.ed.ac.uk/handle/10283/2353", "SIWIS French Speech Synthesis Database")}, {by}</li>
+    <li>French / français: {a("https://github.com/marytts/upmc-jessica-data", "UPMC Jessica")}, {a("https://github.com/marytts/upmc-pierre-data", "UPMC Pierre")}, {bysa}; {a("https://huggingface.co/rhasspy/piper-voices", "Piper")} voice models, trained from the {a("https://www.openslr.org/109/", "Hi-Fi TTS")} dataset, {by}</li>
+    <li>Social network icons / icônes des réseaux: {a("https://simpleicons.org", "Simple Icons")}, CC0</li>
+  </ul>
+</main>
+{site_foot("en")}
+</body>
+</html>
+"""
+    write("credits/index.html", page)
 
 
 def sitemap():
@@ -683,6 +708,7 @@ if __name__ == "__main__":
     build_legal()
     build_morse()
     build_links()
+    build_credits()
     if len(sys.argv) > 1:
         migrate_flowday(sys.argv[1])
     else:

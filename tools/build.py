@@ -24,7 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import morse
 
 # ---------- mesure d'audience et liens de suivi (valeurs publiques, visibles dans les pages) ----------
-CF_TOKEN = ""   # Cloudflare > Web Analytics > Gérer le site : le « token » de l'extrait JavaScript. Vide = pas de mesure.
+CF_TOKEN = "f5705f7626ce49cbb95db63f5011f520"   # Cloudflare > Web Analytics > Gérer le site : le « token » de l'extrait JavaScript. Vide = pas de mesure.
 APPLE_PT = ""   # App Store Connect > Analyses > Acquisition > Campagnes : le nombre après « pt= ». Vide = liens sans suivi.
 
 SOCIAL = [("Instagram", "https://www.instagram.com/brainboiled/"), ("TikTok", "https://www.tiktok.com/@brainboiled"),
@@ -45,7 +45,7 @@ LINKS_T = {"en": ("Links", "All our apps and accounts in one place.", "Follow us
 
 
 def beacon():
-    return ("" if not CF_TOKEN else '\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+    return ("" if not CF_TOKEN else '\n<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" '
             f"data-cf-beacon='{{\"token\": \"{CF_TOKEN}\"}}'></script>")
 
 
@@ -641,5 +641,9 @@ if __name__ == "__main__":
         for sub in FD_PAGES[1:]:
             for lang in LANGS:
                 URLS.append(f"/flowday/{lp(lang)}{sub}")
+                f = os.path.join(ROOT, "flowday", lp(lang), sub, "index.html")  # pages reprises, non régénérées : y poser la mesure
+                t = open(f, encoding="utf-8").read()
+                if CF_TOKEN and "cloudflareinsights" not in t:
+                    write(os.path.relpath(f, ROOT), t.replace("\n</head>", beacon() + "\n</head>", 1))
     sitemap()
     print(len(set(URLS)), "pages")

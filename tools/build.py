@@ -11,6 +11,7 @@
 - Pages légales des applis : tools/legal/<appli>/<privacy|terms|delete-account>.<langue>.html
   -> /<appli>/<page>/ (anglais) et /<appli>/<langue>/<page>/
   (conditions et suppression générées par tools/legal/make_terms.py)
+- Traducteur morse (tools/morse.py) et page de liens /links/ (« lien en bio » des réseaux)
 - sitemap.xml
 
 Tout est statique (GitHub Pages). La mise en forme vient de /assets/css/brainboiled.css.
@@ -20,6 +21,39 @@ import os, re, sys, html
 from i18n import LANGS, LANG_NAMES, SITE, CONTACT, HOME, APPS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import morse
+
+# ---------- mesure d'audience et liens de suivi (valeurs publiques, visibles dans les pages) ----------
+CF_TOKEN = ""   # Cloudflare > Web Analytics > Gérer le site : le « token » de l'extrait JavaScript. Vide = pas de mesure.
+APPLE_PT = ""   # App Store Connect > Analyses > Acquisition > Campagnes : le nombre après « pt= ». Vide = liens sans suivi.
+
+SOCIAL = [("Instagram", "https://www.instagram.com/brainboiled/"), ("TikTok", "https://www.tiktok.com/@brainboiled"),
+          ("YouTube", "https://www.youtube.com/channel/UCSB6QfvhD0NEWnHP2lILn0w"),
+          ("Facebook", "https://www.facebook.com/1387328144473857"), ("Threads", "https://www.threads.com/@brainboiled")]
+# Vidéos des pages d'applis : assets/video/<appli>-<fr|en>.mp4 et .jpg (jamais media/promo, purgé après 90 jours)
+VIDEO = {"morsetree": ["en", "fr"], "origins": ["en", "fr"]}
+CF_NOTE = {"en": "Visits are counted without cookies, by Cloudflare Web Analytics.", "fr": "Les visites sont comptées sans cookies, par Cloudflare Web Analytics.",
+           "de": "Besuche werden ohne Cookies mit Cloudflare Web Analytics gezählt.", "pt": "As visitas são contadas sem cookies, pelo Cloudflare Web Analytics.",
+           "es": "Las visitas se cuentan sin cookies, con Cloudflare Web Analytics.", "ja": "訪問数は Cookie を使わず、Cloudflare Web Analytics で計測しています。",
+           "it": "Le visite sono contate senza cookie, con Cloudflare Web Analytics.", "nl": "Bezoeken worden zonder cookies geteld met Cloudflare Web Analytics.",
+           "pl": "Wizyty są liczone bez plików cookie przez Cloudflare Web Analytics."}
+LINKS_T = {"en": ("Links", "All our apps and accounts in one place.", "Follow us", "Tools"), "fr": ("Liens", "Toutes nos applis et tous nos comptes au même endroit.", "Nous suivre", "Outils"),
+           "de": ("Links", "Alle unsere Apps und Konten an einem Ort.", "Folgen Sie uns", "Werkzeuge"), "pt": ("Ligações", "Todas as nossas apps e contas num só lugar.", "Siga-nos", "Ferramentas"),
+           "es": ("Enlaces", "Todas nuestras apps y cuentas en un solo sitio.", "Síguenos", "Herramientas"), "ja": ("リンク", "アプリと公式アカウントの一覧です。", "フォローする", "ツール"),
+           "it": ("Link", "Tutte le nostre app e i nostri profili in un solo posto.", "Seguici", "Strumenti"), "nl": ("Links", "Al onze apps en accounts op één plek.", "Volg ons", "Tools"),
+           "pl": ("Linki", "Wszystkie nasze aplikacje i profile w jednym miejscu.", "Obserwuj nas", "Narzędzia")}
+
+
+def beacon():
+    return ("" if not CF_TOKEN else '\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+            f"data-cf-beacon='{{\"token\": \"{CF_TOKEN}\"}}'></script>")
+
+
+def play_url(url, camp):
+    """lien Google Play suivi : la Play Console le range dans Acquisition d'utilisateurs"""
+    return f"{url}&amp;referrer=utm_source%3Dbrainboiled.com%26utm_medium%3Dweb%26utm_campaign%3D{camp}"
+
+
 from apps import PAGES, LABELS as APP_LABELS, ENDONYMS
 OWN_PAGES = set(PAGES)  # applis qui ont leur vraie page (tools/apps/<appli>.py) : pas de page d'attente
 # Langues des applis au-delà des 9 langues du site (MorseTree, DrawWise) : page de l'appli et pages légales.
@@ -50,7 +84,7 @@ def write(rel, content):
         f.write(content)
 
 
-def head(lang, title, desc, canonical_path, alternates, app=None, icon=None, og_image="/assets/brand/og-brainboiled.jpg"):
+def head(lang, title, desc, canonical_path, alternates, app=None, icon=None, og_image="/assets/brand/og-brainboiled.jpg", banner=None):
     """alternates : {lang: chemin} pour les balises hreflang"""
     alt = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{p}">' for l, p in alternates.items())
     if "en" in alternates:
@@ -65,6 +99,10 @@ def head(lang, title, desc, canonical_path, alternates, app=None, icon=None, og_
                  '<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">')
         theme = "#041431"
     URLS.append(canonical_path)
+    smart = ""
+    if banner:  # bannière « Ouvrir dans l'App Store » de Safari sur iPhone
+        aff = f", affiliate-data=pt={APPLE_PT}&amp;ct=banner" if APPLE_PT else ""
+        smart = f'\n<meta name="apple-itunes-app" content="app-id={re.search(r"id([0-9]+)", banner).group(1)}{aff}">'
     t = html.escape(title, quote=True)
     d = html.escape(desc, quote=True)
     return f"""<!DOCTYPE html>
@@ -74,7 +112,7 @@ def head(lang, title, desc, canonical_path, alternates, app=None, icon=None, og_
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{t}</title>
 <meta name="description" content="{d}">
-<meta name="theme-color" content="{theme}">
+<meta name="theme-color" content="{theme}">{smart}
 <link rel="canonical" href="{SITE}{canonical_path}">
 {alt}
 {icons}
@@ -85,7 +123,7 @@ def head(lang, title, desc, canonical_path, alternates, app=None, icon=None, og_
 <meta property="og:image" content="{SITE}{og_image}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/urbanist-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/brainboiled.css">
+<link rel="stylesheet" href="/assets/css/brainboiled.css">{beacon()}
 </head>"""
 
 
@@ -116,10 +154,13 @@ def topbar(lang, paths, app=None):
 
 def site_foot(lang, app=None):
     home = f"/{lp(lang)}" if lang in LANGS else "/"
-    links = [f'<a href="mailto:{CONTACT}">{H("contact", lang)}</a>']
+    l2 = lang if lang in LANGS else "en"
+    links = [f'<a href="{morse.path(l2)}">{html.escape(morse.T[l2]["nav"], quote=False)}</a>'] + [f'<a href="{u}" rel="noopener me">{n}</a>' for n, u in SOCIAL]
+    links.append(f'<a href="mailto:{CONTACT}">{H("contact", lang)}</a>')
+    note = f'<p class="cf-note">{CF_NOTE[l2]}</p>' if CF_TOKEN else ""
     return (f'<footer class="site-foot"><div class="wrap">'
             f'<a href="{home}"><img src="/assets/brand/brainboiled-logo-horizontal.png" alt="BrainBoiled" width="110" height="28"></a>'
-            f'<nav>{"".join(links)}</nav><span>© 2026 BrainBoiled</span></div></footer>')
+            f'<nav>{"".join(links)}</nav><span>© 2026 BrainBoiled</span>{note}</div></footer>')
 
 
 # ---------------------------------------------------------------- badge Google Play officiel
@@ -149,7 +190,8 @@ GP_TM = {"en": "Google Play and the Google Play logo are trademarks of Google LL
          "sk": "Google Play a logo Google Play sú ochranné známky spoločnosti Google LLC."}
 
 
-def play_badge(lang, url, cls="play-badge", h=52):
+def play_badge(lang, url, cls="play-badge", h=52, camp="page"):
+    url = play_url(url, camp)
     alt = GP_ALT.get(lang, "Google Play")
     return (f'<a class="{cls}" href="{url}" rel="noopener"><img src="/assets/badges/google-play-{lang}.png" '
             f'alt="{alt}" height="{h}" width="{round(h * 404 / 120)}" loading="lazy"></a>')
@@ -191,7 +233,7 @@ AS_COUNTRY = {"fr": "fr", "en": "gb", "de": "de", "es": "es", "it": "it", "nl": 
 AS_MISSING = {"6842394568": {"us", "jp", "id"}}
 
 
-def apple_url(url, lang):
+def apple_url(url, lang, camp="page"):
     import re as _re
     m = _re.search(r"id(\d+)", url or "")
     if not m:
@@ -199,12 +241,12 @@ def apple_url(url, lang):
     cc = AS_COUNTRY.get(lang, "fr")
     if cc in AS_MISSING.get(m.group(1), set()):
         cc = "fr"
-    return f"https://apps.apple.com/{cc}/app/id{m.group(1)}"
+    return f"https://apps.apple.com/{cc}/app/id{m.group(1)}" + (f"?pt={APPLE_PT}&amp;ct={camp}&amp;mt=8" if APPLE_PT else "")
 
 
-def as_badge(lang, url, cls="as-badge", h=52):
+def as_badge(lang, url, cls="as-badge", h=52, camp="page"):
     # badge officiel d'Apple (developer.apple.com), en anglais : la version traduite n'est pas téléchargeable d'ici
-    url = apple_url(url, lang)
+    url = apple_url(url, lang, camp)
     return (f'<a class="{cls}" href="{url}" rel="noopener"><img src="/assets/badges/app-store.svg" '
             f'alt="{AS_ALT}" height="{h}" width="{round(h * 119.66 / 40)}" loading="lazy"></a>')
 
@@ -218,12 +260,12 @@ def build_home():
             href = f"/{a['slug']}/{lp(lang)}"
             play = a.get("play") if a["live"] else None
             apple = a.get("appstore") if a["live"] else None
-            badges = (play_badge(lang, play, h=36) if play else "") + (as_badge(lang, apple, h=36) if apple else "")
+            badges = (play_badge(lang, play, h=36, camp="home") if play else "") + (as_badge(lang, apple, h=36, camp="home") if apple else "")
             chip = (f'<span class="badges">{badges}</span>' if badges else
                     f'<span class="chip live">{HOME["available"][lang]}</span>' if a["live"]
                     else f'<span class="chip">{HOME["soon"][lang]}</span>')
             icon = f'<img class="icon" src="/assets/apps/{a["slug"]}-icon-192.png" alt="" width="64" height="64" loading="lazy">'
-            store_url = play or apple_url(apple, lang)
+            store_url = play_url(play, "home") if play else apple_url(apple, lang, "home")
             if store_url:  # l'icône mène au store, le reste de la carte à la page de l'appli
                 label = "Google Play" if play else "App Store"
                 icon = f'<a class="icon-link" href="{store_url}" rel="noopener" aria-label="{a["name"]} — {label}">{icon}</a>'
@@ -364,7 +406,12 @@ def build_app_pages():
       </div>
     </div>
   </section>"""
-            page = head(lang, title, T["tagline"], f"/{s}/{lp(lang)}", paths, app=s) + f"""
+            video = ""
+            if s in VIDEO:
+                v = f"/assets/video/{s}-{'fr' if lang == 'fr' and 'fr' in VIDEO[s] else 'en'}"
+                video = f'\n  <video class="app-video" controls playsinline preload="none" poster="{v}.jpg" width="720" height="1280" aria-label="{a["name"]}"><source src="{v}.mp4" type="video/mp4"></video>'
+            tool = f'\n    <p><a href="{morse.path(lang if lang in LANGS else "en")}">{e(morse.T[lang if lang in LANGS else "en"]["nav"])}</a></p>' if s == "morsetree" else ""
+            page = head(lang, title, T["tagline"], f"/{s}/{lp(lang)}", paths, app=s, banner=P["appstore"]) + f"""
 <body data-app="{s}" class="app-page">
 {topbar(lang, paths, app=s)}
 <main class="wrap narrow">
@@ -372,10 +419,10 @@ def build_app_pages():
     <img class="logo" src="/assets/apps/{s}-icon-192.png" alt="" width="104" height="104">
     <h1>{a['name']}</h1>
     <p class="tagline">{e(T['tagline'])}</p>{base}
-  </header>{note_html}
+  </header>{note_html}{video}
 
   <section>
-    {intro}
+    {intro}{tool}
   </section>
 
   <section>
@@ -519,6 +566,60 @@ def migrate_flowday(src):
             write(f"flowday/{lp(lang)}{sub}index.html", page)
 
 
+# ---------------------------------------------------------------- traducteur morse et page de liens
+def build_morse():
+    paths = {l: morse.path(l) for l in LANGS}
+    P = PAGES["morsetree"]
+    for lang in LANGS:
+        t = morse.T[lang]
+        badges = play_badge(lang, P["play"], h=44, camp="morse") + as_badge(lang, P["appstore"], h=44, camp="morse")
+        page = head(lang, t["title"], t["desc"], paths[lang], paths, app="morsetree", og_image="/assets/brand/og-morse.jpg") + f"""
+<body data-app="morsetree" class="app-page">
+{topbar(lang, paths)}
+{morse.body(lang, lambda x: html.escape(x), badges)}
+<div class="wrap">{tm_note(lang, apple=True)}</div>
+{site_foot(lang)}
+</body>
+</html>
+"""
+        write(paths[lang].strip("/") + "/index.html", page)
+
+
+def build_links():
+    paths = {l: f"/{lp(l)}links/" for l in LANGS}
+    for lang in LANGS:
+        name, desc, follow, tools = LINKS_T[lang]
+        rows = ""
+        for a in APPS:
+            play, apple = a.get("play") if a["live"] else None, a.get("appstore") if a["live"] else None
+            if not (play or apple):
+                continue
+            b = (play_badge(lang, play, h=38, camp="bio") if play else "") + (as_badge(lang, apple, h=38, camp="bio") if apple else "")
+            rows += f"""
+    <div class="link-app" data-app="{a['slug']}"><a class="who" href="/{a['slug']}/{lp(lang)}"><img src="/assets/apps/{a['slug']}-icon-192.png" alt="" width="52" height="52"><span><strong>{a['name']}</strong><small>{a['kind'][lang]}</small></span></a><span class="badges">{b}</span></div>"""
+        # /links/ est l'adresse des bios : au premier passage, on ouvre la page dans la langue du téléphone
+        go = "" if lang != "en" else ("<script>(function(){var l=(navigator.language||'en').slice(0,2);if(" + repr([x for x in LANGS if x != 'en']) +
+                                      ".indexOf(l)>=0&&document.referrer.indexOf(location.origin)!==0)location.replace('/'+l+'/links/')})()</script>\n")
+        page = head(lang, f"BrainBoiled — {name}", desc, paths[lang], paths) + f"""
+<body data-app="brainboiled">
+{go}{topbar(lang, paths)}
+<main class="wrap links-page">
+  <h1>{desc}</h1>
+  <div>{rows}
+  </div>
+  <h2 class="section-title">{tools}</h2>
+  <p class="pills"><a href="{morse.path(lang)}">{html.escape(morse.T[lang]['nav'], quote=False)}</a></p>
+  <h2 class="section-title">{follow}</h2>
+  <p class="pills">{''.join(f'<a href="{u}" rel="noopener me">{n}</a>' for n, u in SOCIAL)}</p>
+  {tm_note(lang, apple=True)}
+</main>
+{site_foot(lang)}
+</body>
+</html>
+"""
+        write(f"{lp(lang)}links/index.html", page)
+
+
 def sitemap():
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     xml += [f"  <url><loc>{SITE}{u}</loc></url>" for u in sorted(set(URLS))]
@@ -531,6 +632,8 @@ if __name__ == "__main__":
     build_placeholders()
     build_app_pages()
     build_legal()
+    build_morse()
+    build_links()
     if len(sys.argv) > 1:
         migrate_flowday(sys.argv[1])
     else:

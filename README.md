@@ -13,6 +13,9 @@ Site de l'éditeur **BrainBoiled** : un accueil qui présente les applis, et un 
 | `assets/fonts/` | Polices auto-hébergées |
 | `BRAND.md` | Charte BrainBoiled et règles communes aux applis |
 | `charte/<appli>/` | Charte de chaque appli (`README.md` + `tokens.json`) |
+| `morse-code-translator/`, `fr/traducteur-morse/`… | Traducteur morse en ligne (généré par `tools/morse.py`, script `assets/js/morse.js`) |
+| `links/`, `fr/links/`… | Page de liens pour la bio des réseaux (générée) |
+| `assets/video/` | Vidéos des pages d'applis (`<appli>-<fr\|en>.mp4` et `.jpg`), déclarées dans `VIDEO` de `build.py` |
 | `tools/` | `i18n.py` (textes) et `build.py` (génération) |
 | `tools/legal/<appli>/privacy.<langue>.html` | Texte des politiques de confidentialité ; génère `/<appli>/privacy/` (anglais) et `/<appli>/<langue>/privacy/`, avec un lien depuis la page de l'appli |
 
@@ -23,6 +26,11 @@ python3 tools/build.py
 ```
 
 Les pages de `flowday/` ne sont pas réécrites (sauf si on passe le chemin du dépôt flowday-legal en argument, pour refaire la migration).
+
+## Mesure d'audience et liens de suivi
+
+En haut de `tools/build.py` : `CF_TOKEN` (Cloudflare Web Analytics) et `APPLE_PT` (App Store Connect). Vides, rien n'est mesuré. Après modification, relancer `tools/build.py`.
+Les liens Google Play portent déjà `utm_source=brainboiled.com` et la campagne `home`, `page`, `morse` ou `bio`.
 
 ## Mise en ligne (GitHub Pages)
 

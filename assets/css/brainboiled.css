@@ -332,3 +332,16 @@ img{max-width:100%;height:auto}
 .mapp img{border-radius:var(--r-icone)}
 .mapp .badges{display:flex;flex-wrap:wrap;gap:10px}.mapp .badges img{height:44px;width:auto;border-radius:0}
 @media (max-width:560px){.mapp{flex-direction:column}.app-page .mtool{padding:16px}}
+
+/* ---------- Nous suivre et traducteur sur l'accueil ---------- */
+.follow-p{margin:-6px 0 18px;color:var(--bb-gris)}
+.social{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px}
+.social a{display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 18px;border-radius:var(--r-m);background:var(--bb-nuit-2);border:1px solid var(--bb-trait);color:var(--bb-blanc);text-decoration:none;font-weight:700}
+.social a:hover{background:var(--bb-nuit-3);border-color:var(--bb-cyan)}
+.morse-card{padding:24px;border-radius:var(--r-l);background:linear-gradient(160deg,var(--app-surface),var(--app-fond-2));border:1px solid var(--app-trait);color:var(--app-texte)}
+.morse-card p{margin:0 0 16px;color:var(--app-gris)}
+.morse-card div{display:flex;flex-wrap:wrap;gap:10px}
+.morse-card input{flex:1 1 220px;min-width:0;padding:13px 16px;border-radius:999px;border:1px solid var(--app-trait);background:var(--app-fond-2);color:var(--app-texte);font:500 1.05rem var(--font-brand)}
+.morse-card input::placeholder{color:var(--app-gris)}
+.morse-card button{padding:13px 26px;border:0;border-radius:999px;background:var(--app-accent);color:var(--app-sur-accent);font:700 1.05rem var(--font-brand);cursor:pointer}
+@media (max-width:560px){.social{grid-template-columns:1fr 1fr}.social a:last-child:nth-child(odd){grid-column:1/-1}.morse-card button{flex:1 1 100%}}

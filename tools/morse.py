@@ -124,6 +124,9 @@ T = {
   app="Kod Morse'a w telefonie", app_p="MorseTree pokazuje, jak kod powstaje na animowanej płytce drukowanej. Aplikacja odczytuje też kod usłyszany przez mikrofon i uczy go znak po znaku.", more="Poznaj MorseTree"),
 }
 
+# bouton du champ de l'accueil
+GO = {"en": "Translate", "fr": "Traduire", "de": "Übersetzen", "pt": "Traduzir", "es": "Traducir", "ja": "変換", "it": "Traduci", "nl": "Vertalen", "pl": "Przetłumacz"}
+
 
 def path(lang):
     return f"/{'' if lang == 'en' else lang + '/'}{SLUG[lang]}/"

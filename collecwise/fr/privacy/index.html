@@ -28,7 +28,7 @@
   <a class="back" href="/collecwise/fr/">← CollecWise</a>
 <h1>Politique de confidentialité de CollecWise</h1>
 
-<div class="updated">Dernière mise à jour : 23 décembre 2026</div>
+<div class="updated">Dernière mise à jour : 24 décembre 2026</div>
 
 <p>CollecWise est une application de gestion de collections (livres, BD, mangas, disques, films, jeux vidéo et collections créées par l'utilisateur), pour Android et iOS, éditée par BrainBoiled (brainboiled.com). Cette page explique ce que l'appli fait de vos données.</p>
 
@@ -46,7 +46,9 @@
 
 <p>Pour trouver la fiche d'un objet, l'appli envoie le code-barres ou les mots que vous avez tapés à des catalogues publics : le catalogue général de la Bibliothèque nationale de France, AniList (mangas), la base musicale ouverte MusicBrainz et Cover Art Archive (disques), Open Products Facts et Open Food Facts (objets divers). Pour afficher une couverture, elle peut demander l'image d'un code-barres à Open Library et au serveur de BrainBoiled. Ces demandes ne contiennent ni votre nom, ni votre collection, ni aucun identifiant personnel ; comme toute connexion internet, elles laissent voir l'adresse IP de votre connexion au service interrogé.</p>
 
-<p>Le serveur de BrainBoiled répond avec l'adresse de l'image, des prix et les liens du produit chez nos marchands partenaires. Il ne garde ni les codes demandés, ni le texte de vos recherches : son journal technique note seulement le type de demande, sa durée et son résultat. Les réponses du catalogue de jeux vidéo y sont gardées au plus 7 jours, sans le texte cherché et sans lien avec vous, pour ne pas redemander la même chose.</p>
+<p>Pour les livres étrangers, l'appli envoie l'ISBN ou les mots cherchés, avec la langue choisie, au serveur de BrainBoiled. C'est lui qui interroge les catalogues : la Deutsche Nationalbibliothek (Allemagne), Libris (Suède), le catalogue OPAC SBN (Italie) et Open Library. Ils reçoivent seulement cet ISBN ou ces mots, et voient l'adresse de notre serveur, pas la vôtre.</p>
+
+<p>Le serveur de BrainBoiled répond avec l'adresse de l'image, des prix et les liens du produit chez nos marchands partenaires. Il ne garde ni les codes demandés, ni le texte de vos recherches : son journal technique note seulement le type de demande, sa durée et son résultat. Les réponses du catalogue de jeux vidéo y sont gardées au plus 7 jours, celles des catalogues de livres étrangers au plus 30 jours, sans le texte cherché et sans lien avec vous, pour ne pas redemander la même chose.</p>
 
 <h2>Base CollecWise</h2>
 
@@ -66,6 +68,9 @@
 
 <ul>
   <li>votre collection, vos collections créées et vos réglages, dans Firestore, à Paris (Union européenne) ;</li>
+</ul>
+
+<ul>
   <li>vos photos personnelles (photos d'objets et de tranches, icônes et fonds que vous avez choisis), réduites à la taille d'affichage de l'appli, dans Cloud Storage, aux États-Unis. Ce transfert est encadré par les clauses contractuelles types et le Data Privacy Framework auxquels Google adhère.</li>
 </ul>
 

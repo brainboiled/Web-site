@@ -701,6 +701,21 @@ def sitemap():
     write("sitemap.xml", "\n".join(xml))
 
 
+def build_jp_aliases():
+    """Adresses en /jp/ (code pays) au lieu de /ja/ (code langue) : page de redirection vers la page japonaise."""
+    for dirpath, dirs, files in os.walk(ROOT):
+        rel = os.path.relpath(dirpath, ROOT)
+        parts = rel.split(os.sep)
+        if parts[0] in ("tools", "assets", "media", "charte", ".git") or "ja" not in parts or "index.html" not in files:
+            continue
+        target = "/" + "/".join(parts) + "/"
+        alias = os.path.join(*["jp" if x == "ja" else x for x in parts], "index.html")
+        write(alias, f'<!doctype html>\n<html lang="ja"><head><meta charset="utf-8"><title>BrainBoiled</title>\n'
+                     f'<meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{target}">\n'
+                     f'<meta http-equiv="refresh" content="0; url={target}"></head>\n'
+                     f'<body><p><a href="{target}">{SITE}{target}</a></p></body></html>\n')
+
+
 if __name__ == "__main__":
     build_home()
     build_placeholders()
@@ -720,5 +735,6 @@ if __name__ == "__main__":
                 t = open(f, encoding="utf-8").read()
                 if CF_TOKEN and "cloudflareinsights" not in t:
                     write(os.path.relpath(f, ROOT), t.replace("\n</head>", beacon() + "\n</head>", 1))
+    build_jp_aliases()
     sitemap()
     print(len(set(URLS)), "pages")

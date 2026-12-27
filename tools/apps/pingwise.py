@@ -5,7 +5,7 @@ Drive), lib/i18n.dart (français et anglais). Application non officielle, donné
 
 PAGE = dict(
     langs=['fr', 'en'], extra=[],
-    play=None, appstore=None, paid='once', trial=True,
+    play="https://play.google.com/store/apps/details?id=com.BrainBoiled.PingWise", appstore=None, paid='once', trial=True,
     emoji=['📈', '🔮', '📊', '🏓', '📅', '🧰', '📲'],
     L={
  'fr': dict(tagline="Points, stats, préparation de match et agenda pour les pongistes licenciés.",

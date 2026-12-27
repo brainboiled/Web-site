@@ -203,7 +203,7 @@ APPS = [
                "it": "Fumetti, manga, libri, dischi, film, giochi e collezioni di ogni tipo: scansionare, trovare l'edizione giusta, completare le serie.",
                "nl": "Strips, manga, boeken, platen, films, games en verzamelingen van elke soort: scannen, de juiste editie vinden, reeksen aanvullen.",
                "pl": "Komiksy, mangi, książki, płyty, filmy, gry i kolekcje wszelkiego rodzaju: skanowanie, właściwe wydanie, uzupełnianie serii."}},
-    {"slug": "pingwise", "name": "PingWise", "live": False,
+    {"slug": "pingwise", "name": "PingWise", "live": True, "play": "https://play.google.com/store/apps/details?id=com.BrainBoiled.PingWise",
      "kind": {"en": "Table tennis · FFTT", "fr": "Tennis de table · FFTT", "de": "Tischtennis · FFTT", "pt": "Ténis de mesa · FFTT",
               "es": "Tenis de mesa · FFTT", "ja": "卓球・FFTT", "it": "Tennis tavolo · FFTT", "nl": "Tafeltennis · FFTT",
               "pl": "Tenis stołowy · FFTT"},

@@ -6,7 +6,7 @@ Italie kitchen_pack_italie, plus de 60 recettes, et Street food du monde kitchen
 
 PAGE = dict(
     langs=['fr', 'en', 'es', 'pt', 'de', 'it', 'nl', 'pl', 'ja'], extra=[],
-    play="https://play.google.com/store/apps/details?id=com.BrainBoiled.OriginsKitchen", appstore='https://apps.apple.com/app/id6844086703', paid='packs', trial=False,
+    play=None, appstore='https://apps.apple.com/app/id6844086703', paid='packs', trial=False,
     emoji=['🥣', '🍳', '📖', '🧪', '🌾', '🎨', '🍝'],
     L={
  'fr': dict(tagline="Mélange les produits du garde-manger et retrouve les vraies recettes de cuisine.",

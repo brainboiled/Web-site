@@ -245,7 +245,7 @@ APPS = [
                "it": "Dalla pietra scheggiata a oggi: ricostruire le invenzioni umane pezzo per pezzo, ogni materiale con la sua origine.",
                "nl": "Van vuistbijl tot nu: de uitvindingen van de mens stuk voor stuk nabouwen, elk materiaal met zijn oorsprong.",
                "pl": "Od łupanego kamienia do dziś: odtwarzanie wynalazków ludzkości krok po kroku, każdy materiał z jego pochodzeniem."}},
-    {"slug": "originskitchen", "name": "Origins Kitchen", "live": True, "play": "https://play.google.com/store/apps/details?id=com.BrainBoiled.OriginsKitchen", "appstore": "https://apps.apple.com/app/id6844086703",
+    {"slug": "originskitchen", "name": "Origins Kitchen", "live": True, "appstore": "https://apps.apple.com/app/id6844086703",
      "kind": {"en": "Cooking game", "fr": "Jeu de cuisine", "de": "Kochspiel", "pt": "Jogo de cozinha",
               "es": "Juego de cocina", "ja": "料理ゲーム", "it": "Gioco di cucina", "nl": "Kookspel",
               "pl": "Gra kulinarna"},

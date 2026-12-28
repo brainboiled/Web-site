@@ -5,7 +5,7 @@ banque d'icônes), lib/ui/stats_page.dart et lib/ui/pro_page.dart (CollecWise Pr
 statistiques d'achat et synchronisation), lib/i18n.dart (français et anglais)."""
 
 PAGE = dict(
-    langs=['fr', 'en'], extra=[],
+    langs=['fr', 'en', 'de', 'it'], extra=[],
     play=None, appstore="https://apps.apple.com/app/id6848688989", paid='sub', trial='7_14',
     emoji=['📷', '📚', '🧩', '🎨', '🎮', '📊'],
     L={

@@ -58,6 +58,10 @@ python3 tools/store/hero.py <dépôt> /tmp/gold/<appli> /tmp/kit/<Appli>   # en-
 
 En test, Flutter n'a aucune police de secours : une police doit être chargée ET désignée. Les emoji (FlowDay) passent par `fontFamilyFallback: ['Noto Color Emoji']`, activé seulement avec `--dart-define=STORE_SHOTS=true`.
 
+## Format du zip livré : toujours le même
+
+Un seul zip par appli, `<Appli>-kit-stores-<version>.zip`, avec un dossier `<Appli>/` qui contient `Google Play/` et `App Store/`. `<Appli>` s'écrit sans espace (`OriginsTech`). Jamais un zip par store, ni un zip de captures à part : si une chose change, on refait le kit entier. Pour CollecWise, `tool/kit_stores.sh` fait le zip et le contrôle.
+
 ## Demandes d'Easydore pour les prochains kits (2 déc. 2026)
 
 - Google Play et App Store : **un fichier par champ**, numérotés dans l'ordre de la console (Play : `1-titre.txt`… ; Apple : `1-nom.txt`…, `achat-nom.txt`, `achat-description.txt`). Le fichier unique `fiche.txt` a été essayé puis abandonné le 2 déc. 2026 : ouvrir un fichier est plus rapide que chercher la section.

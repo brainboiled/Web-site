@@ -42,7 +42,7 @@
 
 <h2>Appareil photo</h2>
 
-<p>L'appareil photo sert à lire les codes-barres et, si vous le souhaitez, à photographier une couverture ou une étagère. Les images restent sur votre téléphone, sauf dans un cas : pour reconnaître un timbre, une monnaie, un billet, une carte ou une figurine par son image, et seulement si vous l'acceptez, l'appli envoie une copie réduite de la photo au serveur de BrainBoiled. Le serveur la compare aux images de la base, renvoie les fiches les plus proches et l'efface aussitôt : il ne l'enregistre pas, ne la partage pas et ne l'inscrit pas dans son journal. Le texte d'une photo est lu sur votre téléphone ; sur Android, cette lecture utilise ML Kit de Google, qui peut envoyer à Google des mesures techniques d'utilisation, jamais la photo. Vous pouvez changer d'avis à tout moment dans les réglages de l'appli.</p>
+<p>L'appareil photo sert à lire les codes-barres et, si vous le souhaitez, à photographier une couverture ou une étagère. Les images restent sur votre téléphone, sauf si vous activez le partage de vos photos (voir « Photos partagées ») et dans un cas : pour reconnaître un timbre, une monnaie, un billet, une carte ou une figurine par son image, et seulement si vous l'acceptez, l'appli envoie une copie réduite de la photo au serveur de BrainBoiled. Le serveur la compare aux images de la base, renvoie les fiches les plus proches et l'efface aussitôt : il ne l'enregistre pas, ne la partage pas et ne l'inscrit pas dans son journal. Le texte d'une photo est lu sur votre téléphone ; sur Android, cette lecture utilise ML Kit de Google, qui peut envoyer à Google des mesures techniques d'utilisation, jamais la photo. Vous pouvez changer d'avis à tout moment dans les réglages de l'appli.</p>
 
 <h2>Recherches et couvertures</h2>
 
@@ -54,9 +54,15 @@
 
 <h2>Base CollecWise</h2>
 
-<p>Pour les objets que les catalogues publics ne connaissent pas (jouets, miniatures, timbres…), l'appli consulte la base CollecWise, rédigée par BrainBoiled. Quand vous cherchez un objet, l'appli envoie au serveur de BrainBoiled le texte ou le code-barres recherché, et rien d'autre, sauf la photo si vous acceptez la comparaison d'images décrite plus haut. Les fiches et photos que vous saisissez restent dans votre collection : elles ne sont pas envoyées et ne sont pas montrées aux autres utilisateurs.</p>
+<p>Pour les objets que les catalogues publics ne connaissent pas (jouets, miniatures, timbres…), l'appli consulte la base CollecWise, rédigée par BrainBoiled. Quand vous cherchez un objet, l'appli envoie au serveur de BrainBoiled le texte ou le code-barres recherché, et rien d'autre, sauf la photo si vous acceptez la comparaison d'images décrite plus haut. Les fiches et photos que vous saisissez restent dans votre collection : elles ne sont pas envoyées et ne sont pas montrées aux autres utilisateurs, sauf les photos que vous choisissez de partager (voir « Photos partagées »).</p>
 
 <p>Quand un objet de votre collection n'a pas de couverture, ou que son code-barres n'est connu d'aucun catalogue, l'appli le signale au serveur de BrainBoiled pour que nous complétions la base. Ce signalement contient seulement le code-barres et ce que l'appli sait de l'objet (titre, série, numéro, auteurs, éditeur, année, type). Il ne contient aucun identifiant, ni rien sur vous ou sur le reste de votre collection. Le serveur compte combien de fois chaque code a été signalé ; le compte disparaît quand la fiche est complétée.</p>
+
+<h2>Photos partagées (facultatif)</h2>
+
+<p>Dans les réglages, vous pouvez activer « Proposer mes photos pour la base ». Cette option est désactivée au départ. Une fois activée, quand vous prenez en photo avec l'appli un objet qui n'a pas d'image dans CollecWise, l'appli envoie au serveur de BrainBoiled la photo principale de cet objet et ce qui le décrit (titre, série, numéro, auteurs, éditeur, année, code-barres, type et caractéristiques). Ne sont jamais envoyés : votre nom, votre compte, vos prix, vos notes, vos factures, ni les photos choisies dans vos images. Le lieu et les autres informations cachées de la photo sont retirés avant l'envoi. Un identifiant tiré au hasard à l'installation est joint ; le serveur n'en garde qu'une empreinte, pour limiter le nombre d'envois et vous permettre de retirer vos photos.</p>
+
+<p>Chaque photo est regardée par BrainBoiled. Refusée, elle est effacée. Acceptée, elle est montrée à tous les utilisateurs de CollecWise, sans mention de vous, jusqu'à ce que vous la retiriez. Vous pouvez désactiver l'option à tout moment, et effacer de la base les photos déjà envoyées avec « Retirer mes photos de la base » dans les réglages ; une copie déjà téléchargée peut rester un temps sur l'appareil d'autres utilisateurs. Après une réinstallation de l'appli, écrivez-nous pour les faire retirer. Ce traitement repose sur votre consentement.</p>
 
 <h2>Suggestions</h2>
 

@@ -20,7 +20,7 @@ LANG_NAME = {'fr-FR': 'Français (France)', 'en-US': 'Anglais (États-Unis)', 'e
              'pt-BR': 'Portugais (Brésil)', 'de-DE': 'Allemand', 'it-IT': 'Italien', 'ja-JP': 'Japonais',
              'pl-PL': 'Polonais', 'nl-NL': 'Néerlandais', 'pt-PT': 'Portugais (Portugal)', 'ru-RU': 'Russe',
              'el-GR': 'Grec', 'bg': 'Bulgare', 'id': 'Indonésien', 'fi-FI': 'Finnois', 'ca': 'Catalan',
-             'sv-SE': 'Suédois', 'da-DK': 'Danois', 'no-NO': 'Norvégien', 'sk': 'Slovaque'}
+             'sv-SE': 'Suédois', 'da-DK': 'Danois', 'no-NO': 'Norvégien', 'sk': 'Slovaque', 'lt': 'Lituanien'}
 
 
 def shots_lang(lc, v):

@@ -195,6 +195,10 @@ def render(title, date, sections):
     return '\n'.join(out)
 
 
+# Norvégien, suédois, finnois, lituanien et grec (30 décembre 2026)
+from stopwise_extra_privacy import P_EXTRA
+P.update(P_EXTRA)
+
 if __name__ == '__main__':
     d = os.path.join(HERE, 'stopwise')
     os.makedirs(d, exist_ok=True)

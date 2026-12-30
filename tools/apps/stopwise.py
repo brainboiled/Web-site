@@ -5,7 +5,8 @@ réglages des centres d'intérêt, alerte « M'alerter »), car/ (Android Auto :
 navigation), i18n/textes.py (9 langues). Formule StopWise+ (abonnement mensuel ou annuel, essai gratuit) : alertes, écran voiture, affluence, parkings."""
 
 PAGE = dict(
-    langs=['fr', 'en', 'de', 'pt', 'es', 'ja', 'it', 'nl', 'pl'], extra=[],
+    langs=['fr', 'en', 'de', 'pt', 'es', 'ja', 'it', 'nl', 'pl', 'nb', 'sv', 'fi', 'lt', 'el'],
+    extra=['nb', 'sv', 'fi', 'lt', 'el'],
     play=None, appstore=None, paid='sub', trial='7_14',
     emoji=['⚡', '🎨', '🗺️', '☕', '🚗', '🔔'],
     L={
@@ -101,3 +102,6 @@ PAGE = dict(
             free=['Mapa wszystkich ładowarek we Francji', 'Dostępność na żywo', 'Wyszukiwanie i filtry', 'Miejsca otwarte w zasięgu spaceru'], product='StopWise+', paid=['Powiadomienia o zwolnionym punkcie', 'Android Auto (CarPlay wkrótce)', 'Typowe obłożenie godzina po godzinie', 'Wolne miejsca na pobliskich parkingach']),
     },
 )
+
+from .stopwise_extra import L_EXTRA
+PAGE['L'].update(L_EXTRA)

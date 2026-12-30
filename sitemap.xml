@@ -386,10 +386,18 @@
   <url><loc>https://brainboiled.com/stopwise/de/privacy/</loc></url>
   <url><loc>https://brainboiled.com/stopwise/de/terms/</loc></url>
   <url><loc>https://brainboiled.com/stopwise/delete-account/</loc></url>
+  <url><loc>https://brainboiled.com/stopwise/el/</loc></url>
+  <url><loc>https://brainboiled.com/stopwise/el/delete-account/</loc></url>
+  <url><loc>https://brainboiled.com/stopwise/el/privacy/</loc></url>
+  <url><loc>https://brainboiled.com/stopwise/el/terms/</loc></url>
   <url><loc>https://brainboiled.com/stopwise/es/</loc></url>
   <url><loc>https://brainboiled.com/stopwise/es/delete-account/</loc></url>
   <url><loc>https://brainboiled.com/stopwise/es/privacy/</loc></url>
   <url><loc>https://brainboiled.com/stopwise/es/terms/</loc></url>
+  <url><loc>https://brainboiled.com/stopwise/fi/</loc></url>
+  <url><loc>https://brainboiled.com/stopwise/fi/delete-account/</loc></url>
+  <url><loc>https://brainboiled.com/stopwise/fi/privacy/</loc></url>
+  <url><loc>https://brainboiled.com/stopwise/fi/terms/</loc></url>
   <url><loc>https://brainboiled.com/stopwise/fr/</loc></url>
   <url><loc>https://brainboiled.com/stopwise/fr/delete-account/</loc></url>
   <url><loc>https://brainboiled.com/stopwise/fr/privacy/</loc></url>
@@ -402,6 +410,14 @@
   <url><loc>https://brainboiled.com/stopwise/ja/delete-account/</loc></url>
   <url><loc>https://brainboiled.com/stopwise/ja/privacy/</loc></url>
   <url><loc>https://brainboiled.com/stopwise/ja/terms/</loc></url>
+  <url><loc>https://brainboiled.com/stopwise/lt/</loc></url>
+  <url><loc>https://brainboiled.com/stopwise/lt/delete-account/</loc></url>
+  <url><loc>https://brainboiled.com/stopwise/lt/privacy/</loc></url>
+  <url><loc>https://brainboiled.com/stopwise/lt/terms/</loc></url>
+  <url><loc>https://brainboiled.com/stopwise/nb/</loc></url>
+  <url><loc>https://brainboiled.com/stopwise/nb/delete-account/</loc></url>
+  <url><loc>https://brainboiled.com/stopwise/nb/privacy/</loc></url>
+  <url><loc>https://brainboiled.com/stopwise/nb/terms/</loc></url>
   <url><loc>https://brainboiled.com/stopwise/nl/</loc></url>
   <url><loc>https://brainboiled.com/stopwise/nl/delete-account/</loc></url>
   <url><loc>https://brainboiled.com/stopwise/nl/privacy/</loc></url>
@@ -415,5 +431,9 @@
   <url><loc>https://brainboiled.com/stopwise/pt/delete-account/</loc></url>
   <url><loc>https://brainboiled.com/stopwise/pt/privacy/</loc></url>
   <url><loc>https://brainboiled.com/stopwise/pt/terms/</loc></url>
+  <url><loc>https://brainboiled.com/stopwise/sv/</loc></url>
+  <url><loc>https://brainboiled.com/stopwise/sv/delete-account/</loc></url>
+  <url><loc>https://brainboiled.com/stopwise/sv/privacy/</loc></url>
+  <url><loc>https://brainboiled.com/stopwise/sv/terms/</loc></url>
   <url><loc>https://brainboiled.com/stopwise/terms/</loc></url>
 </urlset>

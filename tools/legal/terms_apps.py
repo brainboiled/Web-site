@@ -558,3 +558,7 @@ A['stopwise'] = {'email': 'stopwise@brainboiled.com', 'iap': 'sub', 'L': {
             del_extra=[('Powiadomienia „ładowarka wolna”', 'Jeśli włączyłeś powiadomienie, serwer StopWise przechowuje token powiadomień, stację i Twoje filtry najwyżej 2 godziny, a potem automatycznie je usuwa. Aby usunąć je od razu, napisz do nas, podając godzinę powiadomienia i stację.')],
             updated='Ostatnia aktualizacja: 20 grudnia 2026'),
 }}
+
+# StopWise en norvégien, suédois, finnois, lituanien et grec (30 décembre 2026)
+from stopwise_extra_terms import TERMS_L as _SW_EXTRA
+A['stopwise']['L'].update(_SW_EXTRA)

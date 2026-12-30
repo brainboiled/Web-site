@@ -1,0 +1,62 @@
+<h1>Integritetspolicy för StopWise</h1>
+
+<div class="updated">Senast uppdaterad: 20 december 2026</div>
+
+<p>StopWise är en app för Android, Android Auto och iOS som visar lediga laddpunkter för elbil i realtid, utgiven av BrainBoiled (brainboiled.com). Den här sidan förklarar vad appen gör med dina uppgifter. Kort sagt: din position används för att hitta laddare i närheten och sparas inte; det finns inget konto, ingen reklam och ingen spårning.</p>
+
+<h2>Din position</h2>
+
+<p>För att visa laddarna runt dig ber appen om åtkomst till din position, bara medan den är öppen. Koordinaterna skickas krypterat (HTTPS) till StopWise-servern (stopwise.brainboiled.com), som skickar tillbaka laddarna i närheten. Servern sparar dem inte: loggen innehåller bara vilken sida som begärdes, utan positionen. När du flyttar kartan skickas koordinaterna för det visade området på samma sätt.</p>
+
+<h2>Aviseringar om ”ledig laddare” (Android)</h2>
+
+<p>Om du trycker på ”Meddela mig” på en station ber appen om tillstånd att visa aviseringar och skickar till servern en aviseringstoken från Firebase Cloud Messaging (en teknisk identifierare för appen på din telefon, inte kopplad till din identitet), den valda stationen och dina filter (effekt, kontakt). Servern sparar uppgifterna i högst 2 timmar, tillräckligt länge för att meddela dig när en punkt blir ledig, och raderar dem sedan. Aviseringen levereras av Firebase Cloud Messaging, en tjänst från Google.</p>
+
+<h2>Android Auto</h2>
+
+<p>I bilen läser appen batterinivån och räckvidden som bilen rapporterar, för att sortera laddarna efter vad du har kvar. Värdena stannar på telefonen. När du söker efter en ort eller adress skickas texten du skriver till geokodningstjänsten hos IGN, den franska kartmyndigheten (Géoplateforme, data.geopf.fr).</p>
+
+<h2>Verifiering av appen och StopWise+-prenumeration</h2>
+
+<p>För att servern bara ska svara den äkta StopWise-appen bevisar appen sin äkthet när den startar: på Android med Play Integrity (Google bekräftar att appen kommer från Google Play, på en vanlig enhet), på iPhone med App Attest (en nyckel som skapas i telefonens säkra chip och certifieras av Apple). Servern sparar den publika App Attest-nyckeln och en slumpmässig installationsidentifierare; den utfärdar en sessionstoken som gäller i 7 dagar och sparas på telefonen.</p>
+
+<p>Om du prenumererar på StopWise+ går betalningen helt genom Google Play eller App Store: BrainBoiled ser aldrig dina betalningsuppgifter eller ditt Google- eller Apple-konto. Appen skickar köpbeviset från butiken till servern; servern kontrollerar det hos Google eller via Apples signatur, räknar ut prenumerationens slutdatum, skriver in det i din sessionstoken och sparar inte köpbeviset.</p>
+
+<h2>Vad som stannar på telefonen</h2>
+
+<p>Dina inställningar (utseende, språk, filter, platser i närheten) sparas på telefonen. De raderas när du avinstallerar appen eller rensar dess data.</p>
+
+<h2>Tjänster som används</h2>
+
+<ul>
+  <li>StopWise-servern: drivs av BrainBoiled i Frankrike, bakom Cloudflares nätverk, som ser anslutningar (IP-adress) som vilken värd som helst.</li>
+  <li>Baskartan OpenFreeMap: appen laddar ned kartbilderna för det visade området.</li>
+  <li>Firebase Cloud Messaging (Google): för aviseringar, bara om du slår på dem.</li>
+  <li>IGN Géoplateforme: för adressökning i bilen och flygfotona i satellitvyn.</li>
+</ul>
+
+<h2>Vad appen inte gör</h2>
+
+<ul>
+  <li>Inget konto att skapa.</li>
+  <li>Ingen reklam.</li>
+  <li>Ingen analys eller spårning.</li>
+  <li>Ingen position i bakgrunden.</li>
+  <li>Ingen försäljning eller delning av uppgifter.</li>
+</ul>
+
+<h2>Barn</h2>
+
+<p>Appen är avsedd för bilförare och samlar inte medvetet in uppgifter från barn.</p>
+
+<h2>Dina rättigheter</h2>
+
+<p>Servern sparar varken din position eller, efter 2 timmar, din aviseringstoken. Den sparar bara den slumpmässiga installationsidentifieraren och, på iPhone, den publika App Attest-nyckeln, som inte kan identifiera dig. Skriv till oss om du har frågor, även enligt dataskyddsförordningen (GDPR).</p>
+
+<h2>Ändringar</h2>
+
+<p>Om den här policyn ändras publiceras den nya versionen på den här sidan med datum.</p>
+
+<h2>Kontakt</h2>
+
+<p>BrainBoiled — <a href="mailto:stopwise@brainboiled.com">stopwise@brainboiled.com</a></p>

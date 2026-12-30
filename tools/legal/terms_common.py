@@ -571,5 +571,9 @@ SUB = {
             d_sub_h="Twoja subskrypcja",
             d_sub="Usunięcie danych aplikacji ani jej odinstalowanie nie anuluje subskrypcji. Aby ją zatrzymać: na Androidzie Google Play > twój profil > Płatności i subskrypcje > Subskrypcje; na iPhonie Ustawienia > twoje imię > Subskrypcje. Historią płatności zarządza Google lub Apple."),
 }
+# Langues ajoutées pour StopWise (30 décembre 2026) : lituanien complet, abonnement en nb, fi, el, lt.
+from stopwise_extra_terms import C_LT, SUB_EXTRA
+C['lt'] = dict(C_LT)
+SUB.update(SUB_EXTRA)
 for _l, _s in SUB.items():
     C[_l].update(_s)

@@ -97,11 +97,11 @@ from apps import PAGES, LABELS as APP_LABELS, ENDONYMS
 OWN_PAGES = set(PAGES)  # applis qui ont leur vraie page (tools/apps/<appli>.py) : pas de page d'attente
 # Langues des applis au-delà des 9 langues du site (MorseTree, DrawWise) : page de l'appli et pages légales.
 # Le bandeau et le pied de page communs restent en anglais.
-EXTRA_LANGS = ["ru", "el", "bg", "id", "fi", "ca", "sv", "da", "nb", "sk"]
+EXTRA_LANGS = ["ru", "el", "bg", "id", "fi", "ca", "sv", "da", "nb", "sk", "lt"]
 # Pages légales reprises de l'ancien site (FlowDay) : /<appli>/<langue>/<page>/ dans les 9 langues
 MIGRATED_LEGAL = {"flowday": ["terms", "delete-account"]}
 LANG_NAMES = dict(LANG_NAMES, ru="Русский", el="Ελληνικά", bg="Български", id="Bahasa Indonesia",
-                  fi="Suomi", ca="Català", sv="Svenska", da="Dansk", nb="Norsk bokmål", sk="Slovenčina")
+                  fi="Suomi", ca="Català", sv="Svenska", da="Dansk", nb="Norsk bokmål", sk="Slovenčina", lt="Lietuvių")
 ALL_LANGS = LANGS + EXTRA_LANGS
 
 

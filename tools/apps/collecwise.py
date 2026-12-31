@@ -2,10 +2,10 @@
 """CollecWise (com.BrainBoiled.CollecWise) — d'après le code de l'appli (dépôt brainboiled/CollecWise) :
 lib/ui/ (collections, ajout par scan ou recherche, éditions, séries tome par tome, collections créées avec la
 banque d'icônes), lib/ui/stats_page.dart et lib/ui/pro_page.dart (CollecWise Pro, abonnement mensuel ou annuel avec essai :
-statistiques d'achat et synchronisation), lib/i18n.dart (français et anglais)."""
+statistiques d'achat et synchronisation), lib/i18n.dart (9 langues)."""
 
 PAGE = dict(
-    langs=['fr', 'en', 'de', 'it'], extra=[],
+    langs=['fr', 'en', 'de', 'es', 'it', 'pt', 'nl', 'pl', 'ja'], extra=[],
     play=None, appstore="https://apps.apple.com/app/id6848688989", paid='sub', trial='7_14',
     emoji=['📷', '📚', '🧩', '🎨', '🎮', '📊'],
     L={
